@@ -1,0 +1,11 @@
+{
+  "name": "@pik/package-io",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@pik/core": "0.1.0",
+    "sharp": "0.35.6"
+  }
+}

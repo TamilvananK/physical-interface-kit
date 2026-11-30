@@ -1,0 +1,40 @@
+# Physical Interface Kit
+
+Explore an illustrated device panel, identify each control by position or text, then follow an observation-by-observation guide. Milestone A includes one fictional Practice Panel, Studio 01. Each instruction, control region and source comes from its [versioned definition](registry/devices/demo.example.practice-panel/0.1.0/device.json).
+
+## Run locally
+
+Use Node 24 with npm. Run these from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite and select **Inspect panel**. Choose **Identify the panel controls**, confirm the model and variant, then start. Try **My observation differs** to stop the session. Refreshing clears the session. The panel illustration is an original static drawing.
+
+## Validate a package
+
+```sh
+npm run validate -- registry/devices/demo.example.practice-panel/0.1.0
+npm run validate -- registry/devices/demo.example.practice-panel/0.1.0/device.json --json
+npm run validate:catalog
+```
+
+Both CLI forms check the full directory and exit nonzero on failure. Each issue has a code, path and message. Catalog compilation also checks identity and a separately stored demo digest. See the [schema notes](docs/schema.md) and [implementation plan](docs/implementation-plan.md).
+
+## Reproduce the checks
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run preview
+```
+
+The browser smoke starts an ephemeral loopback production preview and saves screenshots in test-results/screens. Keyboard and axe results and assistive-technology testing limitations are recorded in [Milestone A](docs/milestone-reports/A.md).
+
+The editor, real-device catalog and offline downloads belong to later milestones. The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).

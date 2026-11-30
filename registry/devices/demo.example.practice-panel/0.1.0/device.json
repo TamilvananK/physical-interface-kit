@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "0.1.0",
+  "packageVersion": "0.1.0",
+  "device": {
+    "id": "demo.example.practice-panel",
+    "manufacturer": "Example (fictional)",
+    "model": "Practice Panel",
+    "variant": "Studio 01",
+    "category": "demo",
+    "locales": [
+      "en"
+    ],
+    "defaultLocale": "en"
+  },
+  "sources": [
+    {
+      "id": "original-plate",
+      "kind": "original-demo",
+      "title": "Practice Panel illustration",
+      "locator": "Front view and original labels in the accompanying diagram.",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": {
+        "en": "Front panel"
+      },
+      "asset": "assets/front.png",
+      "width": 1200,
+      "height": 600,
+      "alt": {
+        "en": "Practice panel with a rectangular locator key on the left and a round signal lens on the right."
+      },
+      "sourceIds": [
+        "original-plate"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "controls": [
+    {
+      "id": "locator",
+      "kind": "button",
+      "panelId": "front",
+      "label": {
+        "en": "Locator button"
+      },
+      "description": {
+        "en": "A rectangular blue key marked with a raised line."
+      },
+      "location": {
+        "en": "Left half, below the LOCATOR label."
+      },
+      "bounds": {
+        "x": 0.18,
+        "y": 0.42,
+        "w": 0.26,
+        "h": 0.26
+      },
+      "sourceIds": [
+        "original-plate"
+      ]
+    },
+    {
+      "id": "signal",
+      "kind": "indicator",
+      "panelId": "front",
+      "label": {
+        "en": "Signal indicator"
+      },
+      "description": {
+        "en": "A circular green lens marked with a white dot."
+      },
+      "location": {
+        "en": "Right half, below the SIGNAL label."
+      },
+      "bounds": {
+        "x": 0.69,
+        "y": 0.45,
+        "w": 0.1,
+        "h": 0.2
+      },
+      "sourceIds": [
+        "original-plate"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "ready",
+      "label": {
+        "en": "Ready to inspect the diagram"
+      }
+    },
+    {
+      "id": "key-located",
+      "label": {
+        "en": "Locator key identified"
+      }
+    },
+    {
+      "id": "lens-located",
+      "label": {
+        "en": "Signal lens identified"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "identify-controls",
+      "title": {
+        "en": "Identify the panel controls"
+      },
+      "risk": "demo",
+      "prerequisites": [
+        {
+          "en": "Use the illustrated Practice Panel, Studio 01."
+        }
+      ],
+      "sourceIds": [
+        "original-plate"
+      ],
+      "initialState": "ready",
+      "startStepId": "find-key",
+      "steps": [
+        {
+          "id": "find-key",
+          "fromState": "ready",
+          "toState": "key-located",
+          "controlIds": [
+            "locator"
+          ],
+          "instruction": {
+            "en": "Find the rectangular locator key on the left."
+          },
+          "expectedObservation": {
+            "en": "A raised horizontal line marks the blue key."
+          },
+          "sourceIds": [
+            "original-plate"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "find-lens"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "find-lens",
+          "fromState": "key-located",
+          "toState": "lens-located",
+          "controlIds": [
+            "signal"
+          ],
+          "instruction": {
+            "en": "Find the round signal lens on the right."
+          },
+          "expectedObservation": {
+            "en": "A white dot marks the green lens."
+          },
+          "sourceIds": [
+            "original-plate"
+          ],
+          "onConfirmed": {
+            "kind": "finish"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        }
+      ]
+    }
+  ]
+}

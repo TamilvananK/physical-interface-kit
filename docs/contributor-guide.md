@@ -1,0 +1,7 @@
+# Reading the example package
+
+Open registry/devices/demo.example.practice-panel/0.1.0/device.json beside assets/front.png. The locator key occupies the rectangle starting at 18% of the natural image width and 42% of its height. Its entry links the control meaning to original-plate. The first workflow step references that control by ID. The expected observation describes the raised line visible on the key.
+
+To try a change, copy the whole package to a scratch directory and edit the copy. Run npm run validate -- followed by its directory path. An unknown control ID produces E_REF at its reference. Change a step's confirmation edge to point back to itself to see E_GRAPH_CYCLE. Keep experimental packages outside registry/devices. For a new source or illustration, record the locator, rights and credit alongside it. The owner has selected fictional material only for this milestone.
+
+The catalog pin covers the manifest, image and attribution. A package-level validity check does not approve a catalog change. See [verification policy](verification-policy.md).

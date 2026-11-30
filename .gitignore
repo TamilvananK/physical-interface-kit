@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+coverage/
+dist/
+test-results/
+playwright-report/
+apps/web/src/generated/
+apps/web/public/catalog/

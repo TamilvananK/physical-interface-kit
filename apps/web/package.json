@@ -1,0 +1,12 @@
+{
+  "name": "@pik/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@pik/core": "0.1.0"
+  }
+}
