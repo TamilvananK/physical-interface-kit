@@ -12,7 +12,7 @@ Local release candidate for PID schema 0.1.0. Package versions and schema versio
 
 ### Known issues
 
-An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. The catalog contains fictional examples only. D browser captures, manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
+An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. The catalog contains fictional examples only. The library shows storage quota in KiB instead of larger units. Manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
 
 ### Roadmap
 

@@ -9,4 +9,4 @@ Run `npm run build` and `npm run test:e2e` from the repository root on a host wh
 | `editor.png` | The contributor’s three-control map before creating the workflow |
 | `library.png` | A verified saved version in the phone-width library |
 
-Chromium launch was blocked during the agent’s D run. The separate `panel-C.png` is the existing 1280-pixel Playwright detail capture from the pre-D working directory. It shows the earlier attribution footer. It illustrates the README and does not count as a D capture.
+The external reviewer captured all four images with `npm run test:e2e` on Chromium 159.0.8154.6 on 2026-12-01, because Chromium launch was blocked in the agent's sandbox. The README uses `guide.png`.

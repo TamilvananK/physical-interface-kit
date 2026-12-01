@@ -4,7 +4,7 @@ Explore an illustrated device panel, identify each control by position or text, 
 
 A static manual can identify a control without helping a reader decide when to stop. This prototype tests whether an exact-model map and a portable observation guide help with that decision. The comparison is a hypothesis awaiting user testing. [Related projects and limits](docs/research/competitive-gap.md)
 
-![Earlier production preview showing the fictional Practice Panel, numbered controls and text directory](docs/screenshots/panel-C.png)
+![Guide player on the fictional Practice Panel, step 1 of 2, with numbered controls and text directory](docs/screenshots/guide.png)
 
 *Practice Panel detail in the pre-D Chromium capture. The current page links to the package’s attribution.*
 

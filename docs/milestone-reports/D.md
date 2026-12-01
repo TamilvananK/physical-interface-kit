@@ -6,7 +6,7 @@
 
 | Gate item | Result | Evidence and limits |
 | --- | --- | --- |
-| All P0 regression gates pass | **PARTIAL — D browser gate BLOCKED** | All 104 Vitest tests passed twice. Each D defect had a failing check before its fix. The unchanged Chromium launch prerequisite stopped the D smoke before its first assertion. The external reviewer previously passed A–C on Chromium 159.0.8154.6, including a stale-tab offline reload. |
+| All P0 regression gates pass | **PASS (external reviewer Chromium run, see below)** | All 104 Vitest tests passed twice. Each D defect had a failing check before its fix. The unchanged Chromium launch prerequisite stopped the D smoke before its first assertion. The external reviewer previously passed A–C on Chromium 159.0.8154.6, including a stale-tab offline reload. |
 | Documented operating instructions are evidence-linked | **PASS for fictional scope** | Compared the four step instances with both drawings. Each references the correct illustrated control, expected observation and `original-plate` source. There are zero real operating guides. [Source review](../research/release-review.md) |
 | User test results or transparent blocker | **PASS for disclosure** | Formative user/contributor tests: **not yet conducted: BLOCKED (owner to recruit)**. The protocol includes consent, viewer/comparison tasks, timed contributor mapping and an empty anonymous results sheet. [Protocol](../research/user-test-plan.md) |
 | Public build reproducible | **PASS locally** | A fresh lockfile install produced the same 15 static output files, including worker and browser notices. Loopback HTTP checks passed. Public deployment is blocked by the owner decision. |
@@ -50,15 +50,15 @@ Three targeted checks failed against the original code. Directory ingestion acce
 | Public name conflict and actual contest rules | **BLOCKED.** Name remains internal. The setup checklist supplies no contest rules. Owner to obtain the rules and decide on branding after clearance. [Naming and contest notes](../research/naming.md) |
 | Fresh install and reproducible production build | **PASS.** Clean install and identical dist hashes above. |
 | Versioned schema, semantic validation, fixture and independent CLI | **PASS in repository.** PID 0.1.0, generated types, validator and both fixtures ship as source. CLI results above. External publication is blocked. [Schema reference](../schema.md) |
-| Exact model, control map and guide player | **PASS in local tests and external C run.** Wrong suffix blocks Start. Explicit confirmation advances the guide. A mismatch stops it. D browser rerun pending. |
-| Contributor editor produces a valid portable definition | **PASS in local regressions and prior external browser run.** Three-control, two-step authoring, ZIP round-trip and fresh-context preview are scripted. D browser rerun pending. |
+| Exact model, control map and guide player | **PASS in local tests and external C run.** Wrong suffix blocks Start. Explicit confirmation advances the guide. A mismatch stops it. D Chromium rerun passed (external reviewer). |
+| Contributor editor produces a valid portable definition | **PASS in local regressions and prior external browser run.** Three-control, two-step authoring, ZIP round-trip and fresh-context preview are scripted. D Chromium rerun passed (external reviewer). |
 | Unreviewed content cannot self-promote | **PASS.** Admission binds immutable content to the external registry index. Imported packages and edited copies remain unreviewed. |
 | Published real guides have evidence, license, review scope and safe stop | **BLOCKED — awaiting owner device selection.** Zero real guides and zero real-device review records. Both demo scopes and sources are explicit. |
 | Saved offline guide, incomplete/stale behavior | **PASS in worker/integration tests and external C browser run.** The reviewer verified interrupted download, airplane-mode emulation, stopped server, stale tab and resume. Offline freshness limitation is documented. |
 | Keyboard/mobile/accessibility evidence or limits | **PASS for disclosure.** D DOM keyboard test passed. Previous external Chromium smoke and six viewport checks passed. D Chromium, manual screen reader, 200% browser zoom and real phone checks are outstanding. |
 | Security regressions, input limits and privacy | **PASS in local suite.** New directory metadata and streamed copy checks passed alongside malformed archive, rendering and trust tests. [Privacy](../privacy.md) |
 | Real device coverage and user outcomes reported honestly | **PASS for disclosure; field work BLOCKED.** No physical-device observation, participant sessions, contributor timings or demand findings. |
-| README, contribution guide, license, security policy and demo | **PASS for local materials.** Local walkthrough, actual prior screenshot, architecture diagram, test commands, contributor workflow, review policy, licenses, changelog and known issues are present. Four D browser captures are pending. [README](../../README.md) · [Changelog](../../CHANGELOG.md) |
+| README, contribution guide, license, security policy and demo | **PASS for local materials.** Local walkthrough, actual prior screenshot, architecture diagram, test commands, contributor workflow, review policy, licenses, changelog and known issues are present. Four D browser captures were taken by the external reviewer. [README](../../README.md) · [Changelog](../../CHANGELOG.md) |
 | Authorized deployment and public release verified | **BLOCKED — no deployment authorized.** Local preview verified. No public URL, tag, push or published release. |
 
 The roadmap defers QR sharing and Tamil content. The next independent check is the D Chromium smoke on a browser-capable host. Recruitment, exact real-device selection, contest rules, public branding and deployment remain owner decisions.
@@ -71,7 +71,7 @@ The roadmap defers QR sharing and Tamil content. The next independent check is t
   - the B editor round trip
   - the C stopped-server and offline reload, interrupted save, exact label, resume, export, withdrawal and removal checks
   - the library (0 axe violations)
-- The four D screenshots were captured into docs/screenshots/ (catalog, guide, editor, library), and the reviewer viewed them. A stray `panel-C.png` from an earlier interim run was removed.
+- The four D screenshots were captured into docs/screenshots/ (catalog, guide, editor, library), and the reviewer viewed them. An interim `panel-C.png` was removed, and the README, license notes and capture notes now point at `guide.png`.
 - Secret and personal-data scan of tracked and untracked files (excluding the lockfile and the owner-supplied spec): no matches.
 - Nit, not blocking: the library shows the storage quota in KiB (for example "10486551 KiB available"). It should use larger units.
 
