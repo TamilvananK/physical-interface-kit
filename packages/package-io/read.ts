@@ -1,23 +1,11 @@
-import { createHash } from "node:crypto";
 import { lstat, open, readdir } from "node:fs/promises";
 import { extname, join } from "node:path";
 import sharp from "sharp";
 import { validate } from "../core/src/validate.ts";
-import type { Issue, Code } from "../core/src/issues.ts";
+import { canonical, packageDigest, PackageError, fail } from "./shared.ts";
+export { PackageError, fail } from "./shared.ts";
 import type { PID } from "../schema/types.ts";
 
-export class PackageError extends Error {
-  issues: Issue[];
-  constructor(issues: Issue[]) {
-    super(
-      issues.map((e) => e.code + " " + e.path + " " + e.message).join("\n"),
-    );
-    this.issues = issues;
-  }
-}
-export function fail(code: Code, path: string, message: string): never {
-  throw new PackageError([{ code, path, message }]);
-}
 async function directory(path: string) {
   const stat = await lstat(path).catch(() => null);
   if (!stat?.isDirectory())
@@ -47,21 +35,6 @@ async function bytes(path: string, limit: number, field: string) {
   } finally {
     await handle.close();
   }
-}
-function canonical(value: unknown): string {
-  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
-  if (value && typeof value === "object") {
-    const record = value as Record<string, unknown>;
-    return (
-      "{" +
-      Object.keys(record)
-        .sort()
-        .map((k) => JSON.stringify(k) + ":" + canonical(record[k]))
-        .join(",") +
-      "}"
-    );
-  }
-  return JSON.stringify(value);
 }
 export async function readPackage(root: string) {
   await directory(root);
@@ -132,14 +105,6 @@ export async function readPackage(root: string) {
   for (const path of await readdir(join(root, "assets")))
     if (!files.has("assets/" + path))
       fail("E_ASSET", path, "Unreferenced asset.");
-  const hashes = [...files.keys()]
-    .sort()
-    .map((path) => [
-      path,
-      createHash("sha256").update(files.get(path)!).digest("hex"),
-    ]);
-  const digest = createHash("sha256")
-    .update(JSON.stringify(hashes))
-    .digest("hex");
+  const digest = await packageDigest(files);
   return { manifest, files, digest };
 }

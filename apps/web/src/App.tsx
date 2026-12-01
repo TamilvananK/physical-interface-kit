@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { PID } from "../../../packages/schema/types.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import index from "./generated/catalog.json";
@@ -9,6 +9,7 @@ import { ui } from "./strings.ts";
 import "./style.css";
 
 const entries = index as Entry[];
+const Editor = lazy(() => import("./editor/Editor.tsx"));
 const reviews: Readonly<Record<string, { status: string }>> = reviewIndex;
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
 
@@ -99,6 +100,11 @@ function Detail({ entry }: { entry: Entry }) {
             <Sources m={m} ids={m.sources.map((s) => s.id)} />
             <p>{ui.credit}</p>
             <a href={base + "device.json"}>{ui.package}</a>
+            <p>
+              <a href={"#/editor/" + m.device.id + "/" + m.packageVersion}>
+                {ui.editCopy}
+              </a>
+            </p>
           </section>
         </aside>
       </div>
@@ -113,6 +119,12 @@ export function App() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   const home = ["", "#", "#/"].includes(hash);
+  const seed = entries.find(
+    (e) =>
+      hash ===
+      "#/editor/" + e.manifest.device.id + "/" + e.manifest.packageVersion,
+  );
+  const editor = hash === "#/editor" || Boolean(seed);
   const entry = entries.find(
     (e) =>
       hash === route(e.manifest) ||
@@ -128,15 +140,17 @@ export function App() {
         ? ui.catalog
         : w
           ? w.title[entry!.manifest.device.defaultLocale]
-          : detail
-            ? entry!.manifest.device.model
-            : ui.unavailable) +
+          : editor
+            ? ui.editorTitle
+            : detail
+              ? entry!.manifest.device.model
+              : ui.unavailable) +
       " · " +
       ui.name;
     const heading = document.querySelector<HTMLElement>("h1");
     heading?.setAttribute("tabindex", "-1");
     heading?.focus();
-  }, [hash, entry, home, detail, w]);
+  }, [hash, entry, home, detail, w, editor]);
   return (
     <>
       <a
@@ -161,6 +175,7 @@ export function App() {
           </a>
           <nav aria-label={ui.catalog}>
             <a href="#/">{ui.catalog}</a>
+            <a href="#/editor">{ui.editor}</a>
           </nav>
         </div>
       </header>
@@ -175,6 +190,10 @@ export function App() {
         )}
         {home ? (
           <Catalog />
+        ) : editor ? (
+          <Suspense fallback={<p role="status">{ui.loadingEditor}</p>}>
+            <Editor key={hash} {...(seed ? { seed } : {})} />
+          </Suspense>
         ) : detail ? (
           <Detail entry={entry} />
         ) : w && entry ? (

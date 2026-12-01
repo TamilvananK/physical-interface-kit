@@ -1,0 +1,131 @@
+.editor {
+  max-width: 980px;
+  margin-inline: auto;
+}
+.editor h1 {
+  margin-block: 20px 8px;
+}
+.editor h2 {
+  margin-block: 18px 14px;
+}
+.ed-body {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ed-tools,
+.ed-content {
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.ed-tools summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.ed-sections,
+.ed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.ed-sections [aria-pressed="true"] {
+  background: var(--wash);
+  border-color: var(--accent);
+}
+.ed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 4px 16px;
+}
+.ed-field {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 14px;
+  font-weight: 600;
+}
+.ed-field input,
+.ed-field select,
+.ed-field textarea {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px;
+  min-height: 44px;
+}
+.ed-field textarea {
+  min-height: 6rem;
+}
+.ed-content fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 6px;
+}
+.ed-refs label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 14px;
+}
+.ed-surface {
+  position: relative;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  margin-bottom: 12px;
+}
+.ed-surface img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ed-region {
+  position: absolute;
+  border: 2px dashed #fff;
+  background: #143e3c44;
+  outline: 1px solid #193532;
+  min-height: 0;
+  padding: 0;
+  border-radius: 2px;
+  touch-action: none;
+}
+.ed-region[aria-pressed="true"] {
+  border-style: solid;
+  border-color: #fff;
+  background: #143e3c77;
+}
+.ed-region span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #193532;
+  color: white;
+  padding: 1px 4px;
+}
+.ed-region i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border: 2px solid #193532;
+  cursor: nwse-resize;
+}
+.ed-result,
+.editor code {
+  overflow-wrap: anywhere;
+}

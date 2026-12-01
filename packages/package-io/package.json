@@ -6,6 +6,8 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@pik/core": "0.1.0",
+    "@zip.js/zip.js": "^2.25.1",
+    "image-size": "^2.3.0",
     "sharp": "0.35.6"
   }
 }

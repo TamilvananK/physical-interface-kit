@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { chromium, expect, type Locator } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { preview } from "vite";
+import { editorSmoke } from "./editor.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.0/device.json" with { type: "json" };
 
 const server = await preview({
@@ -165,6 +166,7 @@ try {
         ".",
     );
     await context.close();
+    await editorSmoke(browser, origin);
   } finally {
     await browser.close();
   }

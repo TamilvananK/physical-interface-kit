@@ -39,7 +39,7 @@ export function Panel({
 }: {
   m: PID;
   p: PanelData;
-  base: string;
+  base: string | ReadonlyMap<string, string>;
   focus?: string[];
 }) {
   const controls = m.controls.filter((c) => c.panelId === p.id);
@@ -69,7 +69,7 @@ export function Panel({
       >
         <div className={"diagram" + (zoom ? " enlarged" : "")}>
           <img
-            src={base + p.asset}
+            src={typeof base === "string" ? base + p.asset : base.get(p.asset)}
             alt={t(p.alt)}
             width={p.width}
             height={p.height}

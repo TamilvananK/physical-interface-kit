@@ -12,7 +12,15 @@ import {
 import { Panel, Sources } from "./Panel.tsx";
 import { ui } from "./strings.ts";
 
-export function Guide({ m, w, base }: { m: PID; w: Workflow; base: string }) {
+export function Guide({
+  m,
+  w,
+  base,
+}: {
+  m: PID;
+  w: Workflow;
+  base: string | ReadonlyMap<string, string>;
+}) {
   const [session, setSession] = useState(() => createSession(m, w, Date.now()));
   const [model, setModel] = useState(false),
     [state, setState] = useState(false);

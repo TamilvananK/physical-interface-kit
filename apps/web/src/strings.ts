@@ -2,6 +2,10 @@ export const ui = {
   name: "Physical Interface Kit",
   skip: "Skip to content",
   catalog: "Panel catalog",
+  editor: "Editor",
+  editorTitle: "Device editor",
+  editCopy: "Edit a local copy",
+  loadingEditor: "Loading editor…",
   demo: "Demo — fictional device, not operating instructions",
   reviewStatus: {
     unreviewed: "Unreviewed",

@@ -5,8 +5,9 @@
   "type": "module",
   "license": "Apache-2.0",
   "dependencies": {
+    "@pik/core": "0.1.0",
+    "@pik/package-io": "0.1.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "@pik/core": "0.1.0"
+    "react-dom": "^19.1.0"
   }
 }

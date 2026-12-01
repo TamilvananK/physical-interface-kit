@@ -1,4 +1,4 @@
-name: Validate Milestone A
+name: Validate Physical Interface Kit
 on: [push, pull_request]
 permissions:
   contents: read

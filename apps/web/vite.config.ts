@@ -14,6 +14,7 @@ export default defineConfig(async (): Promise<UserConfig> => {
   const { files } = await loadCatalog();
   return {
     base: "./",
+    build: { manifest: true },
     publicDir: false,
     plugins: [
       {

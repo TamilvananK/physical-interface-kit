@@ -5,3 +5,11 @@ Open registry/devices/demo.example.practice-panel/0.1.0/device.json beside asset
 To try a change, copy the whole package to a scratch directory and edit the copy. Run npm run validate -- followed by its directory path. An unknown control ID produces E_REF at its reference. Change a step's confirmation edge to point back to itself to see E_GRAPH_CYCLE. Keep experimental packages outside registry/devices. For a new source or illustration, record the locator, rights and credit alongside it. The owner has selected fictional material only for this milestone.
 
 The catalog pin covers the manifest, image and attribution. A package-level validity check does not approve a catalog change. See [verification policy](verification-policy.md).
+
+## Author from a blank draft
+
+1. Open **Editor**. Enter a stable device ID, exact model and variant. Give the source a title, locator and rights statement. Write the credit that should travel in ATTRIBUTION.md.
+2. In **Panel and controls**, choose an original or permitted image after checking the visible content for private information. Supply its label, alternative text and license. Add a control, draw its rectangle or enter left, top, width and height. Choose its kind, describe its physical location and attach evidence.
+3. In **Workflows**, add any observable states, a workflow and its prerequisites. Give each step an instruction, expected observation, evidence and control selection. A new step follows the previous finishing step by default. Use the state and confirmation selectors to adjust the path. Mismatch always stops.
+4. Use **Validate package** to find field paths that need correction. **Preview** opens the control map or a guide in memory. **Export ZIP** repeats validation, includes the sanitized image bytes and records the digest.
+5. Choose **Save local draft** for work in progress. Use a distinct draft name to keep another copy. A concurrent edit to a saved draft produces a conflict message. Opening a ZIP in another browser creates an unreviewed local copy. Save it explicitly to keep it after reload.
