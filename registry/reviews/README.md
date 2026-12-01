@@ -1,5 +1,21 @@
-# Registry reviews
+# Catalog trust records
 
-Milestone A contains a fictional demo. No real-device reviews have been recorded. Review records belong here only after a human checks the package digest, scope and evidence.
+The catalog contains two fictional demos. The owner has yet to select a real device. No human review records have been supplied.
 
-The viewer reads index.json from this registry at build time. Each key is the SHA-256 package digest and its record supplies the review status. A non-demo package without a matching record displays as unreviewed.
+The compiler validates each package and computes its SHA-256 digest from the canonical manifest, attribution and media. A fictional demo needs a matching entry in `../demo-digests.json`, keyed by device ID and version. A real guide needs a digest key in `index.json` with a record containing these fields.
+
+| Field | Meaning |
+| --- | --- |
+| status | `source-reviewed` or `device-tested`. The latter requires observation on the exact device. |
+| reviewer | Consented reviewer name or public handle |
+| date | Review date in YYYY-MM-DD form |
+| scope | What the reviewer checked |
+| evidence | Reference identifying the supporting source or observations |
+
+Changing package bytes requires a new version and digest review. The viewer resolves review badges against the registry digest. Imports and edited copies open as unreviewed in the editor.
+
+## Withdrawals and aliases
+
+Each item in `../withdrawals.json` has a `deviceId` and a `packageVersion`. The production build emits that list at `registry/withdrawals.json` under the app scope. Retain withdrawn identities after removing packages. A browser that learns about a withdrawal blocks that version even if the next visit is offline. A browser that has stayed disconnected can miss a withdrawal.
+
+`../aliases.json` maps each device ID/version pair to alternate search terms. Search can return several candidates. Starting or resuming a public guide requires the manifest’s exact model and variant. Aliases do not satisfy that check.

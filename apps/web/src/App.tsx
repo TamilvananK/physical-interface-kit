@@ -1,3 +1,4 @@
+import { catalogUi } from "./catalog-strings.ts";
 import { lazy, Suspense, useEffect, useState } from "react";
 import type { PID } from "../../../packages/schema/types.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
@@ -8,6 +9,10 @@ import { Guide } from "./Guide.tsx";
 import { ui } from "./strings.ts";
 import "./style.css";
 
+import { searchCatalog } from "../../../packages/core/src/catalog.ts";
+import { SaveOffline, Library, CopyLink } from "./offline/Library.tsx";
+import { isWithdrawn, refreshWithdrawals } from "./offline/withdrawals.ts";
+import { SavedPanel } from "./offline/SavedPanel.tsx";
 const entries = index as Entry[];
 const Editor = lazy(() => import("./editor/Editor.tsx"));
 const reviews: Readonly<Record<string, { status: string }>> = reviewIndex;
@@ -32,41 +37,97 @@ function DeviceStatus({
   );
 }
 
-function Catalog() {
+function Thumbnail({ entry }: { entry: Entry }) {
+  const [missing, setMissing] = useState(false);
+  const panel = entry.manifest.panels[0]!;
+  return missing ? (
+    <p className="thumbnail-missing">{catalogUi.thumbnailUnavailable}</p>
+  ) : (
+    <img
+      src={entry.base + panel.asset}
+      alt={panel.alt[entry.manifest.device.defaultLocale]}
+      onError={() => setMissing(true)}
+    />
+  );
+}
+function Catalog({ unknown }: { unknown: boolean }) {
+  const [query, setQuery] = useState(""),
+    [category, setCategory] = useState("");
+  const matches = searchCatalog(entries, query, category);
+
   return (
     <>
       <h1>{ui.catalog}</h1>
       <p className="intro">{ui.intro}</p>
-      {entries.map(({ manifest: m, base, digest }) => (
-        <article key={route(m)} className="catalog-card">
-          <img
-            src={base + m.panels[0]!.asset}
-            alt={m.panels[0]!.alt[m.device.defaultLocale]}
+      {unknown && <p role="status">{catalogUi.unknownLabel}</p>}
+      <div className="catalog-filters">
+        <label>
+          {catalogUi.search}
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={catalogUi.searchHint}
           />
-          <div className="catalog-data">
-            <p className="kicker">{m.device.manufacturer}</p>
-            <h2>{m.device.model}</h2>
-            <p>
-              {m.device.variant} · v{m.packageVersion}
-            </p>
-            <DeviceStatus manifest={m} digest={digest} />
-            <p className="facts">
-              {ui.counts(
-                m.panels.length,
-                m.controls.length,
-                m.workflows.length,
-              )}
-            </p>
-            <a className="primary" href={route(m)}>
-              {ui.open} <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-      ))}
+        </label>
+        <label>
+          {catalogUi.category}
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="">{catalogUi.allCategories}</option>
+            {["demo", "remote", "printer", "washer"].map((x) => (
+              <option key={x} value={x}>
+                {x}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {!matches.length && <p role="status">{catalogUi.noResults}</p>}
+      <p>
+        <a href="#/contribute">{catalogUi.contributeMissing}</a>
+      </p>
+      {matches.map((entry) => {
+        const { manifest: m, digest } = entry;
+        return (
+          <article key={route(m)} className="catalog-card">
+            <Thumbnail key={String(navigator.onLine)} entry={entry} />
+            <div className="catalog-data">
+              <p className="kicker">{m.device.manufacturer}</p>
+              <h2>{m.device.model}</h2>
+              <p>
+                {m.device.variant} · v{m.packageVersion}
+              </p>
+              <DeviceStatus manifest={m} digest={digest} />
+              {isWithdrawn(entry) && <p>{catalogUi.withdrawnCard}</p>}
+              <p className="facts">
+                {ui.counts(
+                  m.panels.length,
+                  m.controls.length,
+                  m.workflows.length,
+                )}
+              </p>
+              <a className="primary" href={route(m)}>
+                {ui.open} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
     </>
   );
 }
-function Detail({ entry }: { entry: Entry }) {
+function Detail({
+  entry,
+  online,
+  blocked,
+}: {
+  entry: Entry;
+  online: boolean;
+  blocked: boolean;
+}) {
   const { manifest: m, base } = entry;
   return (
     <>
@@ -84,17 +145,27 @@ function Detail({ entry }: { entry: Entry }) {
         <aside>
           <section className="sheet">
             <h2>{ui.guides}</h2>
-            {m.workflows.map((w) => (
-              <a
-                className="guide-link"
-                key={w.id}
-                href={route(m) + "/guide/" + w.id}
-              >
-                {w.title[m.device.defaultLocale]}{" "}
-                <span aria-hidden="true">→</span>
-              </a>
-            ))}
+            <p>{catalogUi.compareLabel}</p>
+            <p>
+              <a href="#/identify">{catalogUi.unknownModel}</a>
+            </p>
+            {blocked ? (
+              <p>{catalogUi.noSessions}</p>
+            ) : (
+              m.workflows.map((w) => (
+                <a
+                  className="guide-link"
+                  key={w.id}
+                  href={route(m) + "/guide/" + w.id}
+                >
+                  {w.title[m.device.defaultLocale]}{" "}
+                  <span aria-hidden="true">→</span>
+                </a>
+              ))
+            )}
           </section>
+          {!blocked && <SaveOffline entry={entry} online={online} />}
+          <CopyLink hash={route(m)} />
           <section className="sheet">
             <h2>{ui.sources}</h2>
             <Sources m={m} ids={m.sources.map((s) => s.id)} />
@@ -118,7 +189,41 @@ export function App() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  const home = ["", "#", "#/"].includes(hash);
+  const home = ["", "#", "#/", "#/identify"].includes(hash);
+  const library = hash === "#/library",
+    contribute = hash === "#/contribute";
+  const [online, setOnline] = useState(navigator.onLine);
+  const [feedError, setFeedError] = useState("");
+  const [, invalidate] = useState(0);
+  useEffect(() => {
+    let live = true;
+    async function check() {
+      setOnline(navigator.onLine);
+      if (!navigator.onLine || hash.startsWith("#/editor")) return;
+      try {
+        await refreshWithdrawals();
+        if (live) {
+          setFeedError("");
+          invalidate((i) => i + 1);
+        }
+      } catch {
+        if (live) setFeedError(catalogUi.feedUnavailable);
+      }
+    }
+    const storage = () => invalidate((i) => i + 1);
+    check();
+    for (const event of ["online", "offline", "focus"])
+      window.addEventListener(event, check);
+    window.addEventListener("storage", storage);
+    window.addEventListener("pik-withdrawals", storage);
+    return () => {
+      live = false;
+      for (const event of ["online", "offline", "focus"])
+        window.removeEventListener(event, check);
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("pik-withdrawals", storage);
+    };
+  }, [hash]);
   const seed = entries.find(
     (e) =>
       hash ===
@@ -134,23 +239,36 @@ export function App() {
     (w) => hash === route(entry.manifest) + "/guide/" + w.id,
   );
   const detail = entry && hash === route(entry.manifest);
+  const withdrawn = entry && isWithdrawn(entry);
+  const review = entry && reviews[entry.digest]?.status;
+  const blocked = Boolean(
+    withdrawn ||
+    review === "withdrawn" ||
+    (entry &&
+      entry.manifest.device.category !== "demo" &&
+      !["source-reviewed", "device-tested"].includes(review ?? "")),
+  );
   useEffect(() => {
     document.title =
-      (home
-        ? ui.catalog
-        : w
-          ? w.title[entry!.manifest.device.defaultLocale]
-          : editor
-            ? ui.editorTitle
-            : detail
-              ? entry!.manifest.device.model
-              : ui.unavailable) +
+      (library
+        ? catalogUi.libraryTitle
+        : contribute
+          ? catalogUi.contributeTitle
+          : home
+            ? ui.catalog
+            : w
+              ? w.title[entry!.manifest.device.defaultLocale]
+              : editor
+                ? ui.editorTitle
+                : detail
+                  ? entry!.manifest.device.model
+                  : ui.unavailable) +
       " · " +
       ui.name;
     const heading = document.querySelector<HTMLElement>("h1");
     heading?.setAttribute("tabindex", "-1");
     heading?.focus();
-  }, [hash, entry, home, detail, w, editor]);
+  }, [hash, entry, home, detail, w, editor, library, contribute]);
   return (
     <>
       <a
@@ -175,11 +293,21 @@ export function App() {
           </a>
           <nav aria-label={ui.catalog}>
             <a href="#/">{ui.catalog}</a>
+            <a href="#/library">{catalogUi.library}</a>
             <a href="#/editor">{ui.editor}</a>
           </nav>
         </div>
       </header>
       <main className="wrap" id="main" tabIndex={-1}>
+        {!online && (
+          <p className="notice">
+            {catalogUi.offline} {catalogUi.staleNotice} {catalogUi.savedOnly}
+          </p>
+        )}
+        {online && !editor && feedError && <p role="status">{feedError}</p>}
+        {withdrawn && (detail || w) && (
+          <p role="alert">{catalogUi.withdrawnVersion}</p>
+        )}
         {entry && (detail || w) && (
           <DeviceStatus manifest={entry.manifest} digest={entry.digest} />
         )}
@@ -189,20 +317,42 @@ export function App() {
           </a>
         )}
         {home ? (
-          <Catalog />
+          <Catalog unknown={hash === "#/identify"} />
+        ) : library ? (
+          <Library entries={entries} />
+        ) : contribute ? (
+          <>
+            <h1>{catalogUi.contributeTitle}</h1>
+            <p>{catalogUi.contributeHelp}</p>
+            <a href="#/editor">{catalogUi.createDraft}</a>
+          </>
         ) : editor ? (
           <Suspense fallback={<p role="status">{ui.loadingEditor}</p>}>
             <Editor key={hash} {...(seed ? { seed } : {})} />
           </Suspense>
         ) : detail ? (
-          <Detail entry={entry} />
-        ) : w && entry ? (
-          <Guide key={hash} m={entry.manifest} w={w} base={entry.base} />
+          <SavedPanel key={entry.digest} entry={entry} online={online}>
+            <Detail entry={entry} online={online} blocked={blocked} />
+          </SavedPanel>
+        ) : w && entry && !blocked ? (
+          <SavedPanel key={entry.digest} entry={entry} online={online}>
+            <Guide
+              key={hash}
+              entry={entry}
+              m={entry.manifest}
+              w={w}
+              base={entry.base}
+            />
+            <CopyLink key={"link" + hash} hash={hash} />
+          </SavedPanel>
         ) : (
           <>
             <h1>{ui.unavailable}</h1>
             <p>{ui.recovery}</p>
             <a href="#/">{ui.recover}</a>
+            <p>
+              <a href="#/contribute">{catalogUi.contributeMissing}</a>
+            </p>
           </>
         )}
       </main>

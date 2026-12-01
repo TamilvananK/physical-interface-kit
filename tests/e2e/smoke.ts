@@ -3,10 +3,46 @@ import { mkdir } from "node:fs/promises";
 import { chromium, expect, type Locator } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { preview } from "vite";
+import { offlineSmoke, stoppedOriginSmoke } from "./offline.ts";
 import { editorSmoke } from "./editor.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.0/device.json" with { type: "json" };
 
+let interruptImage = false,
+  withdrawFixture = false;
 const server = await preview({
+  plugins: [
+    {
+      name: "offline-test-network",
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (
+            interruptImage &&
+            req.url?.endsWith("/" + sample.panels[0]!.asset)
+          ) {
+            res.writeHead(200, {
+              "Content-Type": "image/png",
+              "Content-Length": 100,
+            });
+            res.write(Buffer.from([137]), () => res.destroy());
+            return;
+          }
+          if (withdrawFixture && req.url === "/registry/withdrawals.json") {
+            res.setHeader("Content-Type", "application/json");
+            res.end(
+              JSON.stringify([
+                {
+                  deviceId: sample.device.id,
+                  packageVersion: sample.packageVersion,
+                },
+              ]),
+            );
+            return;
+          }
+          next();
+        });
+      },
+    },
+  ],
   root: "apps/web",
   preview: { host: "127.0.0.1", port: 0 },
   logLevel: "error",
@@ -59,8 +95,16 @@ try {
     }
     const button = (name: string) =>
       page.getByRole("button", { name, exact: true });
-    const checkModel = () =>
-      keyTo(page.getByRole("checkbox", { name: /confirm the model/ }), "Space");
+    const checkModel = async () => {
+      await keyTo(page.getByLabel("Model on label"), "Home");
+      await page.keyboard.type(model);
+      await page.keyboard.press("Tab");
+      await page.keyboard.type(sample.device.variant);
+      await keyTo(
+        page.getByRole("checkbox", { name: /confirm the model/ }),
+        "Space",
+      );
+    };
     const begin = async () => {
       await checkModel();
       await keyTo(button("Start guide"));
@@ -72,9 +116,16 @@ try {
     ).toBeVisible();
     await expect(
       page.getByText("Demo — fictional device, not operating instructions"),
-    ).toBeVisible();
+    ).toHaveCount(2);
     await audit("catalog");
-    await keyTo(page.getByRole("link", { name: "Inspect panel" }));
+    await keyTo(
+      page
+        .getByRole("article")
+        .filter({
+          has: page.getByRole("heading", { name: model, exact: true }),
+        })
+        .getByRole("link", { name: "Inspect panel" }),
+    );
     await expect(
       page.getByRole("heading", { name: model, exact: true }),
     ).toBeFocused();
@@ -167,6 +218,17 @@ try {
     );
     await context.close();
     await editorSmoke(browser, origin);
+    await stoppedOriginSmoke(browser);
+    await offlineSmoke(
+      browser,
+      origin,
+      (active) => {
+        interruptImage = active;
+      },
+      () => {
+        withdrawFixture = true;
+      },
+    );
   } finally {
     await browser.close();
   }

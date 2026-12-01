@@ -3,10 +3,13 @@ import { join } from "node:path";
 import { readPackage, fail } from "../package-io/read.ts";
 import type { PID } from "../schema/types.ts";
 
+import { keyOf, parseWithdrawals } from "../core/src/catalog.ts";
 export interface Entry {
   manifest: PID;
   digest: string;
-  status: "demo";
+  status: "demo" | "source-reviewed" | "device-tested" | "withdrawn";
+  aliases?: string[];
+  reviewedAt?: string;
   base: string;
 }
 
@@ -17,6 +20,18 @@ export async function loadCatalog(root = "registry") {
   );
   const catalog: Entry[] = [];
   const files = new Map<string, Buffer>();
+  const duplicate = new Set<string>();
+  const feed = await readFile(join(root, "withdrawals.json"));
+  const withdrawn = new Set(
+    parseWithdrawals(JSON.parse(feed.toString("utf8"))),
+  );
+  files.set("registry/withdrawals.json", feed);
+  const reviews = JSON.parse(
+    await readFile(join(root, "reviews/index.json"), "utf8"),
+  );
+  const aliases = JSON.parse(
+    await readFile(join(root, "aliases.json"), "utf8"),
+  );
   for (const device of await readdir(registry, { withFileTypes: true })) {
     if (!device.isDirectory())
       fail("E_ASSET", device.name, "Expected a regular device directory.");
@@ -27,22 +42,48 @@ export async function loadCatalog(root = "registry") {
       if (!version.isDirectory())
         fail("E_ASSET", key, "Expected a regular version directory.");
       const pkg = await readPackage(join(registry, key));
+      const id = keyOf(pkg.manifest);
+      if (duplicate.has(id))
+        fail("E_DUPLICATE", id, "Duplicate device ID and version.");
+      duplicate.add(id);
       if (
         pkg.manifest.device.id !== device.name ||
         pkg.manifest.packageVersion !== version.name
       )
         fail("E_REF", key, "Directory must match the exact package identity.");
-      if (pkg.manifest.device.category !== "demo" || pins[key] !== pkg.digest)
+      const demo = pkg.manifest.device.category === "demo";
+      const review = reviews[pkg.digest];
+      const approved =
+        review &&
+        ["source-reviewed", "device-tested"].includes(review.status) &&
+        ["reviewer", "scope", "evidence", "date"].every(
+          (field) => typeof review[field] === "string" && review[field].trim(),
+        ) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(review.date) &&
+        Number.isFinite(Date.parse(review.date));
+      if (demo ? pins[key] !== pkg.digest : !approved)
         fail(
           "E_REVIEW_DIGEST",
           key,
-          "Only digest-pinned fictional demos can enter the A catalog.",
+          "Supply the catalog demo pin or an independent review for this exact package digest.",
         );
       const base = "catalog/" + key + "/";
+      const names: unknown = aliases[key] ?? [];
+      if (
+        !Array.isArray(names) ||
+        names.some((s) => typeof s !== "string" || !s.trim())
+      )
+        fail("E_SCHEMA", key, "Supply text aliases.");
       catalog.push({
         manifest: pkg.manifest,
         digest: pkg.digest,
-        status: "demo",
+        status: withdrawn.has(key)
+          ? "withdrawn"
+          : demo
+            ? "demo"
+            : review.status,
+        aliases: names,
+        ...(!demo ? { reviewedAt: review.date } : {}),
         base,
       });
       for (const [name, data] of pkg.files) files.set(base + name, data);
@@ -50,7 +91,11 @@ export async function loadCatalog(root = "registry") {
   }
   if (!catalog.length) fail("E_REF", "/registry", "Supply at least one demo.");
   return {
-    catalog: catalog.sort((a, b) => a.base.localeCompare(b.base, "en")),
+    catalog: catalog.sort(
+      (a, b) =>
+        a.manifest.device.id.localeCompare(b.manifest.device.id, "en") ||
+        a.base.localeCompare(b.base, "en"),
+    ),
     files,
   };
 }

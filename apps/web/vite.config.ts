@@ -18,6 +18,23 @@ export default defineConfig(async (): Promise<UserConfig> => {
     publicDir: false,
     plugins: [
       {
+        name: "production-content-policy",
+        apply: "build",
+        transformIndexHtml() {
+          return [
+            {
+              tag: "meta",
+              injectTo: "head-prepend",
+              attrs: {
+                "http-equiv": "Content-Security-Policy",
+                content:
+                  "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'",
+              },
+            },
+          ];
+        },
+      },
+      {
         name: "validated-device-files",
         configureServer(server) {
           server.middlewares.use((req, res, next) => {

@@ -22,7 +22,7 @@
     "validate": "node packages/catalog-tools/cli.ts",
     "validate:catalog": "node packages/catalog-tools/catalog.ts",
     "catalog:build": "node packages/catalog-tools/catalog.ts --emit",
-    "build": "npm run catalog:build && vite build apps/web && node tests/shell-size.mjs",
+    "build": "npm run catalog:build && vite build apps/web && node apps/web/make-worker.mjs && node tests/shell-size.mjs",
     "test:e2e": "node tests/e2e/smoke.ts",
     "pretest": "npm run catalog:build"
   },

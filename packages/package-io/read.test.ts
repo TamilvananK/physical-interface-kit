@@ -60,3 +60,15 @@ it("computes a stable digest across manifest formatting", async () => {
   await writeFile(join(dir, "device.json"), JSON.stringify(pkg.manifest));
   expect((await readPackage(dir)).digest).toBe(pkg.digest);
 });
+
+it.each([Buffer.from("  "), Buffer.from([255])])(
+  "rejects missing or unreadable rights text",
+  async (value) => {
+    await writeFile(join(dir, "ATTRIBUTION.md"), value);
+    await expect(readPackage(dir)).rejects.toMatchObject({
+      issues: [
+        expect.objectContaining({ code: "E_SOURCE", path: "/ATTRIBUTION.md" }),
+      ],
+    });
+  },
+);

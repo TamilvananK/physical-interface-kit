@@ -1,4 +1,11 @@
-import { cp, mkdtemp, writeFile, rm, appendFile } from "node:fs/promises";
+import {
+  cp,
+  mkdtemp,
+  readFile,
+  writeFile,
+  rm,
+  appendFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
@@ -25,4 +32,37 @@ it("rejects a package that has no catalog-controlled demo pin", async () => {
   await expect(loadCatalog(root)).rejects.toMatchObject({
     issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST" })],
   });
+});
+
+const identity = "demo.example.practice-panel/0.1.0";
+it("rejects duplicate logical versions under different directories", async () => {
+  await cp(
+    join(root, "devices", identity),
+    join(root, "devices/zz-copy/0.1.0"),
+    { recursive: true },
+  );
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_DUPLICATE" })],
+  });
+});
+it("requires an independent review for a non-demo package", async () => {
+  const path = join(root, "devices", identity, "device.json");
+  const m = JSON.parse(await readFile(path, "utf8"));
+  m.device.category = "printer";
+  m.workflows[0].risk = "routine-low-risk";
+  await writeFile(path, JSON.stringify(m));
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST" })],
+  });
+});
+it("marks only the exact revoked version and serves its withdrawal feed", async () => {
+  const value = [
+    { deviceId: "demo.example.practice-panel", packageVersion: "0.1.0" },
+  ];
+  await writeFile(join(root, "withdrawals.json"), JSON.stringify(value));
+  const result = await loadCatalog(root);
+  expect(result.catalog.map((e) => e.status)).toEqual(["withdrawn", "demo"]);
+  expect(
+    JSON.parse(result.files.get("registry/withdrawals.json")!.toString()),
+  ).toEqual(value);
 });

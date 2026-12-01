@@ -1,3 +1,4 @@
+import { catalogUi } from "./catalog-strings.ts";
 import { useEffect, useRef, useState } from "react";
 import type {
   PID,
@@ -9,6 +10,11 @@ import {
   reduce,
   type GuideEvent,
 } from "../../../packages/core/src/guide.ts";
+import { restoreProgress } from "../../../packages/core/src/progress.ts";
+import { exactLabel } from "../../../packages/core/src/catalog.ts";
+import type { Entry } from "../../../packages/catalog-tools/registry.ts";
+import { progressKey } from "./offline/shell.ts";
+import { allowSession } from "./offline/withdrawals.ts";
 import { Panel, Sources } from "./Panel.tsx";
 import { ui } from "./strings.ts";
 
@@ -16,12 +22,55 @@ export function Guide({
   m,
   w,
   base,
+  entry,
 }: {
+  entry?: Entry;
   m: PID;
   w: Workflow;
   base: string | ReadonlyMap<string, string>;
 }) {
-  const [session, setSession] = useState(() => createSession(m, w, Date.now()));
+  const key = entry ? progressKey(entry.digest, w.id) : null;
+  const [session, setSession] = useState(() => {
+    if (key && entry) {
+      try {
+        const restored = restoreProgress(
+          m,
+          w,
+          entry.digest,
+          JSON.parse(localStorage.getItem(key) ?? "null"),
+        );
+        if (restored) return restored;
+      } catch {
+        /* Invalid or unavailable local history starts at the preflight. */
+      }
+    }
+    return createSession(m, w, Date.now());
+  });
+  const [inputModel, setInputModel] = useState(""),
+    [variant, setVariant] = useState("");
+  const [error, setError] = useState(""),
+    [checking, setChecking] = useState(false);
+  const matches = !entry || exactLabel(m, inputModel, variant);
+  const live = useRef(true);
+  useEffect(() => {
+    live.current = true;
+    return () => {
+      live.current = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!key || !entry) return;
+    try {
+      if (["awaiting-confirmation", "paused"].includes(session.status))
+        localStorage.setItem(
+          key,
+          JSON.stringify({ ...session, digest: entry.digest }),
+        );
+      else localStorage.removeItem(key);
+    } catch {
+      setError(catalogUi.progressUnavailable);
+    }
+  }, [key, entry, session]);
   const [model, setModel] = useState(false),
     [state, setState] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
@@ -29,7 +78,29 @@ export function Guide({
     const at = Date.now();
     setSession((s) => reduce(m, w, s, event, at));
   };
+  async function enter(resume: boolean) {
+    if (!matches || !model || (resume && !state)) return;
+    setChecking(true);
+    setError("");
+    try {
+      if (entry) await allowSession(entry);
+      if (!live.current) return;
+      if (resume) send({ type: "RESUME", model, state });
+      else {
+        send({ type: "CONFIRM_MODEL" });
+        send({ type: "START" });
+      }
+    } catch (e) {
+      if (live.current)
+        setError(e instanceof Error ? e.message : catalogUi.verificationFailed);
+    } finally {
+      if (live.current) setChecking(false);
+    }
+  }
   const restart = () => {
+    setInputModel("");
+    setVariant("");
+    setError("");
     setModel(false);
     setState(false);
     send({ type: "RESTART" });
@@ -67,6 +138,37 @@ export function Guide({
       <p className="identity">
         {m.device.model} · {m.device.variant} · v{m.packageVersion}
       </p>
+      {error && <p role="alert">{error}</p>}
+      {(before || paused) && entry && (
+        <fieldset className="sheet" disabled={checking}>
+          <legend>{catalogUi.matchLabel}</legend>
+          <p>{catalogUi.findLabel}</p>
+          <label>
+            {catalogUi.model}
+            <input
+              value={inputModel}
+              onChange={(e) => {
+                setInputModel(e.target.value);
+                setModel(false);
+              }}
+            />
+          </label>
+          <label>
+            {catalogUi.variant}
+            <input
+              value={variant}
+              onChange={(e) => {
+                setVariant(e.target.value);
+                setModel(false);
+              }}
+            />
+          </label>
+          {inputModel && variant && !matches && (
+            <p role="status">{catalogUi.labelMismatch}</p>
+          )}
+          <a href="#/identify">{catalogUi.differentModel}</a>
+        </fieldset>
+      )}
       {before && (
         <section className="sheet">
           <h2>{ui.prereq}</h2>
@@ -79,6 +181,7 @@ export function Guide({
           <label>
             <input
               type="checkbox"
+              disabled={checking}
               checked={model}
               onChange={(e) => setModel(e.target.checked)}
             />
@@ -86,11 +189,8 @@ export function Guide({
           </label>
           <button
             className="primary"
-            disabled={!model}
-            onClick={() => {
-              send({ type: "CONFIRM_MODEL" });
-              send({ type: "START" });
-            }}
+            disabled={!model || !matches || checking}
+            onClick={() => enter(false)}
           >
             {ui.start}
           </button>
@@ -125,6 +225,8 @@ export function Guide({
               </button>
               <button
                 onClick={() => {
+                  setInputModel("");
+                  setVariant("");
                   setModel(false);
                   setState(false);
                   send({ type: "PAUSE" });
@@ -168,6 +270,7 @@ export function Guide({
           <label>
             <input
               type="checkbox"
+              disabled={checking}
               checked={model}
               onChange={(e) => setModel(e.target.checked)}
             />
@@ -176,6 +279,7 @@ export function Guide({
           <label>
             <input
               type="checkbox"
+              disabled={checking}
               checked={state}
               onChange={(e) => setState(e.target.checked)}
             />
@@ -184,8 +288,8 @@ export function Guide({
           <div className="buttons">
             <button
               className="primary"
-              disabled={!(model && state)}
-              onClick={() => send({ type: "RESUME", model, state })}
+              disabled={!(model && state && matches) || checking}
+              onClick={() => enter(true)}
             >
               {ui.resume}
             </button>

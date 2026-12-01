@@ -1,10 +1,5 @@
-import {
-  BlobReader,
-  BlobWriter,
-  ZipReader,
-  ZipWriter,
-  Uint8ArrayReader,
-} from "@zip.js/zip.js/lib/zip-core-native.js";
+import { BlobReader, ZipReader } from "@zip.js/zip.js/lib/zip-core-native.js";
+import { writePackageFiles } from "./write-zip.ts";
 import { validate } from "../core/src/validate.ts";
 import type { PID } from "../schema/types.ts";
 import { canonical, fail, packageDigest, PackageError } from "./shared.ts";
@@ -113,16 +108,7 @@ export async function exportZip(
   pkg: DevicePackage,
   verify: PixelCheck = verifyPixels,
 ) {
-  const files = await packageFiles(pkg, verify);
-  const digest = await packageDigest(files);
-  const writer = new ZipWriter(new BlobWriter("application/zip"), {
-    useWebWorkers: false,
-    level: 0,
-    dataDescriptor: false,
-  });
-  for (const name of [...files.keys()].sort())
-    await writer.add(name, new Uint8ArrayReader(files.get(name)!));
-  return writer.close(Uint8Array.from(encoder.encode("pid-sha256=" + digest)));
+  return writePackageFiles(await packageFiles(pkg, verify));
 }
 export async function importZip(blob: Blob, verify: PixelCheck = verifyPixels) {
   if (blob.size > 26 * MiB)

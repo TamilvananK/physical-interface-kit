@@ -50,10 +50,24 @@ export async function readPackage(root: string) {
   const manifest = data as PID;
   const files = new Map<string, Buffer>();
   files.set("device.json", Buffer.from(canonical(manifest)));
-  files.set(
-    "ATTRIBUTION.md",
-    await bytes(join(root, "ATTRIBUTION.md"), 1024 ** 2, "/ATTRIBUTION.md"),
+  const attribution = await bytes(
+    join(root, "ATTRIBUTION.md"),
+    1024 ** 2,
+    "/ATTRIBUTION.md",
   );
+  let rights: string;
+  try {
+    rights = new TextDecoder("utf-8", { fatal: true }).decode(attribution);
+  } catch {
+    fail("E_SOURCE", "/ATTRIBUTION.md", "Supply attribution as UTF-8 text.");
+  }
+  if (!rights.trim())
+    fail(
+      "E_SOURCE",
+      "/ATTRIBUTION.md",
+      "Add the package attribution and rights declaration.",
+    );
+  files.set("ATTRIBUTION.md", attribution);
   await directory(join(root, "assets"));
   let total = raw.length + files.get("ATTRIBUTION.md")!.length;
   for (const [i, p] of manifest.panels.entries()) {

@@ -190,6 +190,11 @@ p {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
 }
+.thumbnail-missing {
+  margin: auto;
+  padding: 1rem;
+  color: var(--muted);
+}
 .catalog-card > img {
   width: 100%;
   height: 100%;
@@ -404,4 +409,38 @@ p {
   .mark {
     background: #285841;
   }
+}
+
+.catalog-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.catalog-filters label,
+fieldset.sheet label {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+.catalog-filters input,
+.catalog-filters select,
+fieldset.sheet input {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  font: inherit;
+}
+fieldset.sheet {
+  min-width: 0;
+  margin-block: 1rem;
+}
+.mast {
+  flex-wrap: wrap;
+}
+fieldset.sheet input {
+  width: min(100%, 28rem);
+}
+.catalog-card + .catalog-card {
+  margin-block-start: 1.5rem;
 }

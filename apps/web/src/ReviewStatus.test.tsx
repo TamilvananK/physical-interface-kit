@@ -6,8 +6,9 @@ import catalog from "./generated/catalog.json";
 
 // Non-demo entries exist only in this renderer test. Keep the actual registry fictional.
 vi.mock("./generated/catalog.json", async (importOriginal) => {
-  const { default: entries } =
-    await importOriginal<{ default: typeof catalog }>();
+  const { default: entries } = await importOriginal<{
+    default: typeof catalog;
+  }>();
   const demo = entries[0]!;
   const samples = ["unreviewed", "reviewed"].map((name) => ({
     ...demo,
@@ -54,5 +55,11 @@ it.each(["detail", "guide", "unavailable"])(
     if (page === "unavailable")
       expect(screen.queryByText("Unreviewed")).toBeNull();
     else expect(screen.getByText("Unreviewed")).toBeTruthy();
+    if (page === "guide") {
+      expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
+      expect(
+        screen.getByRole("link", { name: "Return to panel catalog" }),
+      ).toBeTruthy();
+    }
   },
 );
