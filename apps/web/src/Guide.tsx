@@ -50,7 +50,8 @@ export function Guide({
     [variant, setVariant] = useState("");
   const [error, setError] = useState(""),
     [checking, setChecking] = useState(false);
-  const matches = !entry || exactLabel(m, inputModel, variant);
+  const needsLabel = Boolean(entry) || m.device.category !== "demo";
+  const matches = !needsLabel || exactLabel(m, inputModel, variant);
   const live = useRef(true);
   useEffect(() => {
     live.current = true;
@@ -139,7 +140,7 @@ export function Guide({
         {m.device.model} · {m.device.variant} · v{m.packageVersion}
       </p>
       {error && <p role="alert">{error}</p>}
-      {(before || paused) && entry && (
+      {(before || paused) && needsLabel && (
         <fieldset className="sheet" disabled={checking}>
           <legend>{catalogUi.matchLabel}</legend>
           <p>{catalogUi.findLabel}</p>

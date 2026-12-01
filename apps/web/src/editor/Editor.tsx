@@ -87,7 +87,9 @@ function useAssetUrls(assets: Map<string, Blob>) {
 }
 export default function Editor({ seed }: { seed?: Entry }) {
   const [pkg, setPkg] = useState(blank),
-    [section, setSection] = useState<(typeof sections)[number]>(sections[0]);
+    [section, setSection] = useState<(typeof sections)[number]>(
+      seed?.status === "unreviewed" ? copy.preview : sections[0],
+    );
   const [draftName, nameDraft] = useState(""),
     [saved, setSaved] = useState<string[]>([]),
     [savedKey, pickSaved] = useState("");

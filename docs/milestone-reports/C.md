@@ -1,6 +1,6 @@
 # Milestone C — catalog and offline library
 
-The local build contains two fictional fixtures, Practice Panel (Studio 01) and Practice Panel X (Studio 01-X). The external Chromium run failed on offline reload. The worker fix awaits browser verification. Real-device coverage is blocked pending owner selection.
+The original C build contained two fictional Practice Panel variants. Claude Code verified the offline reload fix on Chromium at commit 66c734f. The current catalog also lists the LG washer as an unreviewed contributor preview. The Voltas remote remains blocked at source intake.
 
 ## Acceptance gate C
 
@@ -8,8 +8,8 @@ The local build contains two fictional fixtures, Practice Panel (Studio 01) and 
 | --- | --- | --- |
 | Static catalog generated only from valid packages | PASS | The compiler validated both directories, decoded their panel images and matched the package digests to the registry pins. Tests rejected duplicate identities, missing review records, changed content and invalid attribution. The production preview served both packages with their pinned digests. |
 | Exact-model mismatch handled | PASS | Search matched manufacturer, model and aliases offline. Category filters and empty results passed. Entering Practice Panel for the X model kept Start disabled. A wrong variant also failed the identity check. An unknown version kept its original URL and offered catalog and contribution links. |
-| Two reviewed real-model definitions with source evidence and review scope | **BLOCKED — awaiting owner device selection** | Both fixtures are labeled fictional. The registry review index is empty. Physical observations, real-device rights and independent reviews remain outstanding. |
-| Saved guide works offline | **FAIL in external review; fix awaiting Chromium rerun** | Claude Code observed a network error on reload after a verified save. The DOM integration test resumed at step two with zero fetch calls. The revised worker harness passes reload, network failure and revision-change cases. |
+| Two reviewed real-model definitions with source evidence and review scope | **BLOCKED.** LG T65SKSF4Z: authored from the manufacturer manual, UNREVIEWED, awaiting owner device check. Voltas 183INV CAN: exact-model manual unavailable. | LG has two contributor-only workflows and an approximate panel diagram. Neither model has a trusted review record. |
+| Saved guide works offline | **PASS after external Chromium retest** | Claude Code reproduced the original error, then verified both stopped-server reload and stale-tab recovery after the worker fix. See the dated retest below. |
 | Incomplete downloads fail safely | **PASS, including external Chromium review** | Claude Code confirmed that the interrupted download stayed out of the library and the retry reached “Verified and saved offline.” Local tests also cover quota failure, a corrupt cache write, eviction, repair and deletion. |
 | No unreviewed item presented as safe real instructions | PASS | The compiler refused a non-demo test package without independent review. The public renderer blocked a direct guide link with no matching review. The editor import and review-reset regression tests passed. Online starts rechecked the withdrawal list, failed closed on malformed data, and blocked a newly withdrawn version. |
 
@@ -57,4 +57,30 @@ The DOM keyboard walkthrough passed. I inspected the X fixture image and checked
   - Local library: 0 axe violations.
 - Manual retest of the earlier failure case. A Chromium tab had been controlled by the previous worker build. After loading the new build, the new and previous shell revisions were both retained. With the preview server stopped, `location.reload()` rendered the device page and its saved panel image offline, showing the "Withdrawal check unavailable" notice.
 
-**Gate C: PASS, except the real-device item.** Real-device coverage remains BLOCKED pending the owner's device selection.
+**Gate C at the external retest: PASS, except the real-device item.** Device selection was pending at that review.
+
+## Selected-device follow-up · 2026-12-02
+
+**LG T65SKSF4Z — authored from the manual, UNREVIEWED, awaiting owner device check.** LG India lists the English *Owner’s Manual — Washing Machine* (MFL68486525 Rev.01_150722) for this exact model. It covers the T65SK family. Pages 12, 16, 17 and 31 support selection feedback, the representative panel, Normal and the model-family features. The owner’s washer dates to 2021 and this manual revision dates to 2022. The original 1200 × 470 diagram is approximate. The checklist covers seven controls and all seven steps across two workflows. Setup ends before Start/Pause. [LG India support](https://www.lg.com/in/support/product-support/cs-T65SKSF4Z.ASFQEIL/) · [Manufacturer PDF](https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q) · [Owner checklist](../research/device-review-lg.t65sksf4z.md)
+
+**Voltas 183INV CAN — blocked before authoring.** The owner selected product code 4504114 and its supplied remote. The manufacturer’s public support and search results did not establish an official manual for that exact combination. There is no Voltas entry in the catalog. The owner can supply the official manual and the remote’s model or part code. [Source search and open items](../research/device-review-voltas.183inv-can.md)
+
+Search for “LG 6.5 kg top load” to inspect the washer. The catalog labels it **Unreviewed**. A separate contributor-preview digest pin permits inspection in the editor. The public guide route remains blocked and the detail page offers no offline session download. Contributor preview requires the exact model and variant before Start. No review record was added. Both physical and manual check columns remain blank for the owner.
+
+| Local command | Exit | Result |
+| --- | ---: | --- |
+| `npm run lint` | 0 | ESLint passed with zero warnings. |
+| `npm run typecheck` | 0 | Generated declarations and strict TypeScript passed. |
+| `npm test` | 0 | 107 tests passed in 19 files. Core branches 95.54%. The DOM keyboard walkthrough passed. Regressions cover the preview pin, alias search, blocked public route and exact model in contributor preview. |
+| `npm run validate:catalog` | 0 | Three packages validated: two fictional demos and the LG contributor preview. |
+| `npm run build` | 0 | Initial shell 133,298 gzip bytes (130.17 KiB). |
+| `npm run test:e2e` | 1 | Chromium launch failed with `spawn EPERM` before browser assertions. No browser walkthrough of the new preview was verified here. |
+
+A separate clean source copy installed from the lockfile with `npm ci` (234 packages added, exit 0). Lint, typecheck, all 107 tests, catalog validation and the production build also passed there.
+
+### External reviewer verification (Claude Code, 2026-12-02)
+
+- Outside the sandbox, all of these exited 0: lint, typecheck, test (107 passed), validate:catalog, build (shell 130.17 KiB gzip) and `npm run test:e2e` on Chromium 159. The e2e covered the catalog, guide, editor and offline suites, with 0 axe violations. The existing e2e does not open the LG contributor preview; that path is covered by unit tests only.
+- I inspected the LG diagram. It is original, carries no logos and is labelled approximate. The catalog status is Unreviewed, the warning shows, the setup workflow ends before Start/Pause and no review record exists.
+- The LG manual PDF downloaded from the cited LG URL (about 20 MB). Its text layer is empty and I could not render its pages here, so the cited page numbers and claims are **not independently verified** by the reviewer. The owner checklist's "matches manual?" column covers this.
+- I accept the Voltas block. No retailer or other-model source was used.

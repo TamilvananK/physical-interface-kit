@@ -32,7 +32,14 @@ function DeviceStatus({
   return (
     <div className="notice">
       <span aria-hidden="true">◇</span>
-      {manifest.device.category === "demo" ? ui.demo : reviewLabel}
+      {manifest.device.category === "demo" ? (
+        ui.demo
+      ) : (
+        <>
+          <strong>{reviewLabel}</strong>
+          {reviewLabel === ui.reviewStatus.unreviewed && ui.unreviewedWarning}
+        </>
+      )}
     </div>
   );
 }
@@ -175,7 +182,7 @@ function Detail({
             <a href={base + "device.json"}>{ui.package}</a>
             <p>
               <a href={"#/editor/" + m.device.id + "/" + m.packageVersion}>
-                {ui.editCopy}
+                {entry.status === "unreviewed" ? ui.previewLink : ui.editCopy}
               </a>
             </p>
           </section>

@@ -61,8 +61,32 @@ it("marks only the exact revoked version and serves its withdrawal feed", async 
   ];
   await writeFile(join(root, "withdrawals.json"), JSON.stringify(value));
   const result = await loadCatalog(root);
-  expect(result.catalog.map((e) => e.status)).toEqual(["withdrawn", "demo"]);
+  expect(result.catalog.map((e) => e.status)).toEqual([
+    "withdrawn",
+    "demo",
+    "unreviewed",
+  ]);
   expect(
     JSON.parse(result.files.get("registry/withdrawals.json")!.toString()),
   ).toEqual(value);
+});
+
+it("lists the LG washer only as a pinned contributor preview", async () => {
+  const key = "lg.t65sksf4z/0.1.0";
+  const result = await loadCatalog(root);
+  const entry = result.catalog.find(
+    ({ manifest }) => manifest.device.model === "T65SKSF4Z",
+  );
+  expect(entry).toMatchObject({
+    status: "unreviewed",
+    aliases: expect.arrayContaining(["LG 6.5 kg top load"]),
+  });
+  expect(entry?.reviewedAt).toBeUndefined();
+  await appendFile(
+    join(root, "devices", key, "ATTRIBUTION.md"),
+    "Changed panel credit.",
+  );
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST" })],
+  });
 });

@@ -1,8 +1,8 @@
 # Catalog trust records
 
-The catalog contains two fictional demos. The owner has yet to select a real device. No human review records have been supplied.
+The catalog contains two fictional demos and a contributor preview for the LG T65SKSF4Z. Voltas 183INV CAN awaits an exact-model manual. No human review records have been supplied.
 
-The compiler validates each package and computes its SHA-256 digest from the canonical manifest, attribution and media. A fictional demo needs a matching entry in `../demo-digests.json`, keyed by device ID and version. A real guide needs a digest key in `index.json` with a record containing these fields.
+The compiler validates each package and computes its SHA-256 digest from the canonical manifest, attribution and media. A fictional demo needs a matching entry in `../demo-digests.json`, keyed by device ID and version. A real guide admitted to public sessions needs a digest key in `index.json` with a record containing these fields.
 
 | Field | Meaning |
 | --- | --- |
@@ -19,3 +19,5 @@ Changing package bytes requires a new version and digest review. The viewer reso
 Each item in `../withdrawals.json` has a `deviceId` and a `packageVersion`. The production build emits that list at `registry/withdrawals.json` under the app scope. Retain withdrawn identities after removing packages. A browser that learns about a withdrawal blocks that version even if the next visit is offline. A browser that has stayed disconnected can miss a withdrawal.
 
 `../aliases.json` maps each device ID/version pair to alternate search terms. Search can return several candidates. Starting or resuming a public guide requires the manifest’s exact model and variant. Aliases do not satisfy that check.
+
+A matching ID/version and digest in `../contributor-previews.json` admits an unreviewed package for contributor inspection only. It grants no review status. Check each manual citation and complete the owner’s device checklist before creating any review record.

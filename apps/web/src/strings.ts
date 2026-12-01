@@ -4,6 +4,8 @@ export const ui = {
   catalog: "Panel catalog",
   editor: "Editor",
   editorTitle: "Device editor",
+  previewLink: "Open contributor preview",
+  unreviewedWarning: "Contributor preview only. The controls and steps await verification on the exact device. Do not use this draft as operating instructions.",
   editCopy: "Edit a local copy",
   loadingEditor: "Loading editor…",
   demo: "Demo — fictional device, not operating instructions",

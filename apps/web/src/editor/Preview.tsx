@@ -1,3 +1,4 @@
+import { ui } from "../strings.ts";
 import { editorText as copy } from "./strings.ts";
 import { useState } from "react";
 import type { PID } from "../../../../packages/schema/types.ts";
@@ -22,10 +23,12 @@ export function Preview({
       <p>
         {m.device.model} · {m.device.variant}
       </p>
-      {m.device.category === "demo" && (
+      {m.device.category === "demo" ? (
         <p className="notice">
           {copy.demoFictionalDeviceNotOperatingInstructions}
         </p>
+      ) : (
+        <p className="notice">{ui.unreviewedWarning}</p>
       )}
       <label className="ed-field">
         {copy.previewView}

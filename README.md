@@ -54,7 +54,7 @@ npm run preview
 
 The browser smoke starts its own loopback production preview. It exercises keyboard navigation, axe scans, model mismatch, ZIP exchange, verified offline reload and withdrawals. Release screenshot paths are in [the capture guide](docs/screenshots/README.md). A supported Chromium host is required.
 
-Real-device coverage is blocked pending owner selection. See the [Milestone C report](docs/milestone-reports/C.md). The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+Search **LG 6.5 kg top load** for the unreviewed T65SKSF4Z panel. **Open contributor preview** opens the draft for comparison. Public operating sessions are blocked pending review. The Voltas remote awaits an exact-model official manual. See the [Milestone C report](docs/milestone-reports/C.md). The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 ## Self-host the static build
 

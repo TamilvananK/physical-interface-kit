@@ -100,3 +100,25 @@ it("follows the generated catalog, verifies the variant and completes by keyboar
       ),
   ).toHaveLength(2);
 });
+
+it("finds the LG contributor preview by alias and keeps public sessions unavailable", async () => {
+  window.history.replaceState(null, "", "#/");
+  vi.stubGlobal("fetch", async () => Response.json([]));
+  const user = userEvent.setup();
+  render(<App />);
+  await user.type(screen.getByRole("searchbox"), "LG 6.5 kg top load");
+  const card = within(screen.getByRole("article"));
+  expect(card.getByText("Unreviewed")).toBeTruthy();
+  expect(card.getByRole("heading", { name: "T65SKSF4Z" })).toBeTruthy();
+  await user.click(card.getByRole("link", { name: /Inspect panel/ }));
+  expect(
+    await screen.findByRole("link", { name: "Open contributor preview" }),
+  ).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Save offline" })).toBeNull();
+  window.location.hash = "#/device/lg.t65sksf4z/0.1.0/guide/select-normal";
+  expect(
+    await screen.findByRole("heading", { name: "Panel or guide unavailable" }),
+  ).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
+  window.history.replaceState(null, "", "#/");
+});

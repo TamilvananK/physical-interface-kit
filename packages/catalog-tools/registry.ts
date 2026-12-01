@@ -7,7 +7,8 @@ import { keyOf, parseWithdrawals } from "../core/src/catalog.ts";
 export interface Entry {
   manifest: PID;
   digest: string;
-  status: "demo" | "source-reviewed" | "device-tested" | "withdrawn";
+  status:
+    "demo" | "unreviewed" | "source-reviewed" | "device-tested" | "withdrawn";
   aliases?: string[];
   reviewedAt?: string;
   base: string;
@@ -17,6 +18,9 @@ export async function loadCatalog(root = "registry") {
   const registry = join(root, "devices");
   const pins: Record<string, string> = JSON.parse(
     await readFile(join(root, "demo-digests.json"), "utf8"),
+  );
+  const previews: Record<string, string> = JSON.parse(
+    await readFile(join(root, "contributor-previews.json"), "utf8"),
   );
   const catalog: Entry[] = [];
   const files = new Map<string, Buffer>();
@@ -61,11 +65,13 @@ export async function loadCatalog(root = "registry") {
         ) &&
         /^\d{4}-\d{2}-\d{2}$/.test(review.date) &&
         Number.isFinite(Date.parse(review.date));
-      if (demo ? pins[key] !== pkg.digest : !approved)
+      const preview =
+        !demo && review === undefined && previews[key] === pkg.digest;
+      if (demo ? pins[key] !== pkg.digest : !approved && !preview)
         fail(
           "E_REVIEW_DIGEST",
           key,
-          "Supply the catalog demo pin or an independent review for this exact package digest.",
+          "Supply the matching demo or contributor-preview pin, or an independent review for this digest.",
         );
       const base = "catalog/" + key + "/";
       const names: unknown = aliases[key] ?? [];
@@ -81,9 +87,11 @@ export async function loadCatalog(root = "registry") {
           ? "withdrawn"
           : demo
             ? "demo"
-            : review.status,
+            : preview
+              ? "unreviewed"
+              : review.status,
         aliases: names,
-        ...(!demo ? { reviewedAt: review.date } : {}),
+        ...(approved && !demo ? { reviewedAt: review.date } : {}),
         base,
       });
       for (const [name, data] of pkg.files) files.set(base + name, data);
