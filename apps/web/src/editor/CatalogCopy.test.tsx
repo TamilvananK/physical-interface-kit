@@ -5,6 +5,9 @@ import { webcrypto } from "node:crypto";
 import { Blob as NodeBlob } from "node:buffer";
 import { IDBFactory } from "fake-indexeddb";
 import sharp from "sharp";
+import Editor from "./Editor.tsx";
+import sample from "../../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import type { PID } from "../../../../packages/schema/types.ts";
 import { App } from "../App.tsx";
 import type { Entry } from "../../../../packages/catalog-tools/registry.ts";
 import { readPackage } from "../../../../packages/package-io/read.ts";
@@ -25,6 +28,25 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   window.history.replaceState(null, "", "/");
+});
+it("stops an oversized catalog attribution before requesting panel files", async () => {
+  vi.stubGlobal("indexedDB", new IDBFactory());
+  const bytes = new Uint8Array(1024 ** 2 + 1);
+  const download = vi.fn(async () => new Response(bytes));
+  vi.stubGlobal("fetch", download);
+  render(
+    <Editor
+      seed={{
+        base: "catalog/test/",
+        digest: "0".repeat(64),
+        status: "demo",
+        manifest: sample as PID,
+      }}
+    />,
+  );
+  await screen.findByText("Corrections needed");
+  expect(download).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(/exceeds the size limit/)).toBeTruthy();
 });
 it("drops a catalog review when opening the package for editing", async () => {
   vi.stubGlobal("crypto", webcrypto);

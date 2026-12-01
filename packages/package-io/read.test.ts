@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it } from "vitest";
 import { cp, mkdtemp, readFile, rm, writeFile, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import sharp from "sharp";
 import { readPackage } from "./read.ts";
 const fixture = "registry/devices/demo.example.practice-panel/0.1.0";
 let dir: string;
@@ -11,6 +12,20 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
+});
+it("rejects embedded image metadata on the registry directory path", async () => {
+  const path = join(dir, "assets/front.png");
+  const bytes = await sharp(await readFile(path))
+    .withMetadata()
+    .png()
+    .toBuffer();
+  expect((await sharp(bytes).metadata()).exif).toBeDefined();
+  await writeFile(path, bytes);
+  await expect(readPackage(dir).then(() => undefined)).rejects.toMatchObject({
+    issues: [
+      expect.objectContaining({ code: "E_ASSET", path: "/panels/0/asset" }),
+    ],
+  });
 });
 it("rejects a missing image", async () => {
   await unlink(join(dir, "assets/front.png"));

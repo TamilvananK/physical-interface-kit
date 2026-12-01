@@ -134,6 +134,10 @@ export async function editorSmoke(browser: Browser, origin: string) {
         .getByLabel("Control kind")
         .selectOption(["button", "indicator", "label"][i]!);
     }
+    await page.screenshot({
+      path: "docs/screenshots/editor.png",
+      fullPage: true,
+    });
     await button("Workflows").click();
     await button("Add state").click();
     await fill("State label · state-2", "Key found");

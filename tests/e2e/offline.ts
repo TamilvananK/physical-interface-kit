@@ -150,6 +150,10 @@ export async function offlineSmoke(
       path: "test-results/screens/offline-library-375.png",
       fullPage: true,
     });
+    await page.screenshot({
+      path: "docs/screenshots/library.png",
+      fullPage: true,
+    });
     const audit = await new AxeBuilder({ page }).analyze();
     assert.deepEqual(
       audit.violations.map((v) => v.id),

@@ -54,7 +54,7 @@ export const ui = {
   zoom: "Enlarge diagram",
   resetZoom: "Fit diagram",
   back: "Back to panel",
-  credit: "Artwork and guide · CC BY 4.0",
+  credit: "Package attribution and rights",
   workflow: "Practice guide",
   focus: "In this step",
   package: "Device package",

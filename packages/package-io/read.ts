@@ -1,6 +1,7 @@
 import { lstat, open, readdir } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { join } from "node:path";
 import sharp from "sharp";
+import { inspectRasterBytes } from "./raster.ts";
 import { validate } from "../core/src/validate.ts";
 import { canonical, packageDigest, PackageError, fail } from "./shared.ts";
 export { PackageError, fail } from "./shared.ts";
@@ -78,17 +79,7 @@ export async function readPackage(root: string) {
     if (!cached) total += asset.length;
     if (total > 25 * 1024 ** 2)
       fail("E_LIMIT", field, "Package exceeds 25 MiB.");
-    const extension = extname(p.asset).slice(1);
-    const format = extension === "jpg" ? "jpeg" : extension;
-    const signatureMatches =
-      format === "png"
-        ? asset.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex"))
-        : format === "jpeg"
-          ? asset[0] === 255 && asset[1] === 216 && asset[2] === 255
-          : asset.toString("ascii", 0, 4) === "RIFF" &&
-            asset.toString("ascii", 8, 12) === "WEBP";
-    if (!signatureMatches)
-      fail("E_ASSET", field, "Raster signature does not match its filename.");
+    const { type } = inspectRasterBytes(asset, p.asset, field);
     try {
       const image = sharp(asset, {
         limitInputPixels: 4096 ** 2,
@@ -96,7 +87,7 @@ export async function readPackage(root: string) {
       });
       const meta = await image.metadata();
       if (
-        meta.format !== format ||
+        type !== "image/" + meta.format ||
         meta.width !== p.width ||
         meta.height !== p.height ||
         (meta.pages ?? 1) !== 1 ||

@@ -2,6 +2,12 @@
 
 Explore an illustrated device panel, identify each control by position or text, then follow an observation-by-observation guide. The catalog contains two fictional models, Practice Panel (Studio 01) and Practice Panel X (Studio 01-X). Each diagram and workflow comes from its own versioned definition.
 
+A static manual can identify a control without helping a reader decide when to stop. This prototype tests whether an exact-model map and a portable observation guide help with that decision. The comparison is a hypothesis awaiting user testing. [Related projects and limits](docs/research/competitive-gap.md)
+
+![Earlier production preview showing the fictional Practice Panel, numbered controls and text directory](docs/screenshots/panel-C.png)
+
+*Practice Panel detail in the pre-D Chromium capture. The current page links to the package’s attribution.*
+
 ## Run locally
 
 Use Node 24 with npm. Run these from the repository root.
@@ -39,12 +45,30 @@ Under **Local drafts and packages**, save a named draft in IndexedDB or open a Z
 npm run lint
 npm run typecheck
 npm test
+npm run validate:catalog
 npm run build
 npx playwright install chromium
 npm run test:e2e
 npm run preview
 ```
 
-The browser smoke starts an ephemeral loopback production preview and saves screenshots in test-results/screens. Keyboard and axe results and assistive-technology testing limitations are recorded in [Milestone A](docs/milestone-reports/A.md).
+The browser smoke starts its own loopback production preview. It exercises keyboard navigation, axe scans, model mismatch, ZIP exchange, verified offline reload and withdrawals. Release screenshot paths are in [the capture guide](docs/screenshots/README.md). A supported Chromium host is required.
 
 Real-device coverage is blocked pending owner selection. See the [Milestone C report](docs/milestone-reports/C.md). The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+
+## Self-host the static build
+
+For the local production demo run `npm run build && npm run preview` in a shell that supports `&&`. In Windows PowerShell 5, run each command on its own line and continue after a successful build. Open the loopback URL printed by Vite. Run this from the repository root after `npm ci`.
+
+For a separately authorized static host, copy the **contents** of `apps/web/dist/` together under one stable directory on a dedicated HTTPS origin (loopback HTTP works locally). Include the worker, hashed assets, device directories, browser dependency notices and `registry/withdrawals.json`. Include the repository LICENSE and NOTICE alongside them. Serve JS, CSS, JSON and raster files with their proper media types and `.md` as plain UTF-8 text. Use the directory URL with a trailing slash. Device and guide routes use fragments. Serve real files at their own URLs and return an error for missing assets.
+
+Keep `index.html`, `sw.js` and the withdrawal feed revalidatable. Long-lived immutable caching is suitable for fingerprinted JS/CSS. Stage a complete build before switching the host to it. Keep prior fingerprinted assets available during updates. Check the production content policy and host headers, then try a deep link, a verified offline save, a disconnected reload, and an online withdrawal in a disposable test registry. No public host has been configured. [Host security requirements](SECURITY.md)
+
+## Two-minute local walkthrough
+
+1. Search for **Practice Panel X** and compare the suffix and **Studio 01-X** against the printed fictional plate. Try the unsuffixed model at confirmation and observe that Start stays disabled.
+2. Confirm the exact label. Find the rectangular key using the directory and read the expected mark and source. Choose **My observation differs** to stop. Restart to see both observations.
+3. Choose **Edit a local copy**, change a control label, validate and export. Import the ZIP in a fresh profile and see the changed label in Preview with an unreviewed status. Validate the original directory independently with the CLI above.
+4. Save the public guide, wait for verification, disconnect and reload from the library. Note the withdrawal warning and the required state check on resume. End with the two fictional fixtures and the outstanding real-device and user tests. [Milestone D evidence](docs/milestone-reports/D.md)
+
+[Architecture diagram](docs/architecture.md) · [Accessibility](docs/accessibility.md) · [Privacy](docs/privacy.md) · [Licenses](docs/licenses.md) · [Known issues and roadmap](CHANGELOG.md)

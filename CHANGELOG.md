@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.1.0-rc.1 (unreleased)
+
+Local release candidate for PID schema 0.1.0. Package versions and schema versions identify different things. Both fictional fixtures remain at package version 0.1.0.
+
+- Explore two labeled Practice Panel variants, compare the exact model, and follow an observation guide with explicit mismatch and resume checks.
+- Author a local definition using a sanitized image, keyboard or numeric mapping, source references and state-linked steps. Validate, export and re-import a bounded ZIP. Edits and imports open unreviewed.
+- Save a version, verify its bytes, export or remove it from the local library. The worker retains a complete prior shell across updates. Known withdrawals block new sessions.
+- The registry reader now checks packaged images for embedded metadata. Copying a catalog package into the editor enforces its size limits while downloading. The detail page links to each package’s own attribution.
+- The build emits browser dependency notices. The repository includes a local demo, study protocol, license inventory and release review. [D report](docs/milestone-reports/D.md)
+
+### Known issues
+
+An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. The catalog contains fictional examples only. D browser captures, manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
+
+### Roadmap
+
+1. Rerun the D browser suite on a Chromium-capable host. Test screen-reader output, zoom, touch and measured mobile LCP. Recruit users and contributors for the formative study.
+2. After owner selection and permission, source original or permitted media for two exact real models, check every step and record review scope for their digests.
+3. Resolve the public name and contest rules. Public hosting and release require a separate owner decision.
+4. **Outside Milestone D:** P1 QR sharing and Tamil content. A Tamil guide needs a qualified language reviewer and the same evidence checks as the original. Neither feature ships in this candidate.

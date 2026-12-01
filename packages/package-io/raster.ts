@@ -14,13 +14,29 @@ export async function inspectRaster(
 ) {
   if (blob.size > 8 * MiB)
     fail("E_LIMIT", path, "Choose an image of at most 8 MiB.");
-  const suffix = path.split(".").pop()?.toLowerCase() ?? "";
+  return inspectRasterBytes(
+    new Uint8Array(await blob.arrayBuffer()),
+    path,
+    path,
+    blob.type,
+    willReencode,
+  );
+}
+export function inspectRasterBytes(
+  data: Uint8Array,
+  filename: string,
+  path: string,
+  mime = "",
+  willReencode = false,
+) {
+  if (data.length > 8 * MiB)
+    fail("E_LIMIT", path, "Choose an image of at most 8 MiB.");
+  const suffix = filename.split(".").pop()?.toLowerCase() ?? "";
   const format = Object.hasOwn(formatTypes, suffix)
     ? formatTypes[suffix]
     : undefined;
-  if (!format || (blob.type && blob.type !== "image/" + format))
+  if (!format || (mime && mime !== "image/" + format))
     fail("E_ASSET", path, "Use a PNG, JPEG or WebP with a matching file type.");
-  const data = new Uint8Array(await blob.arrayBuffer());
   const ascii = (start: number, n: number) =>
     String.fromCharCode(...data.subarray(start, start + n));
   const signature =
@@ -48,7 +64,7 @@ export async function inspectRaster(
       "Use an image between 1 and 4096 pixels on each side.",
     );
   // Walk chunk boundaries before decoding. Restrict animated containers to a single static image.
-  const view = new DataView(data.buffer);
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const metadata = () =>
     fail(
       "E_ASSET",

@@ -110,6 +110,7 @@ try {
       await keyTo(button("Start guide"));
     };
     await mkdir("test-results/screens", { recursive: true });
+    await mkdir("docs/screenshots", { recursive: true });
     await page.goto(origin);
     await expect(
       page.getByRole("heading", { name: "Panel catalog" }),
@@ -118,6 +119,10 @@ try {
       page.getByText("Demo — fictional device, not operating instructions"),
     ).toHaveCount(2);
     await audit("catalog");
+    await page.screenshot({
+      path: "docs/screenshots/catalog.png",
+      fullPage: true,
+    });
     await keyTo(
       page
         .getByRole("article")
@@ -168,6 +173,10 @@ try {
       page.getByRole("heading", { name: first.instruction.en }),
     ).toBeFocused();
     await audit("active guide");
+    await page.screenshot({
+      path: "docs/screenshots/guide.png",
+      fullPage: true,
+    });
     await keyTo(button("My observation differs"));
     await expect(
       page.getByRole("heading", { name: "Stopped on a mismatch" }),

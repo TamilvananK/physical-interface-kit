@@ -10,7 +10,12 @@ import {
   type DevicePackage,
 } from "../../../../packages/package-io/archive.ts";
 import { importImage, MiB } from "../../../../packages/package-io/raster.ts";
-import { PackageError, fail } from "../../../../packages/package-io/shared.ts";
+import { limited } from "../offline/store.ts";
+import {
+  canonical,
+  PackageError,
+  fail,
+} from "../../../../packages/package-io/shared.ts";
 import { blank, nextId, type Update } from "./model.ts";
 import { loadDraft, listDrafts, saveDraft } from "./drafts.ts";
 import { Field, References } from "./Fields.tsx";
@@ -36,19 +41,35 @@ async function copyEntry(
   entry: Entry,
   signal: AbortSignal,
 ): Promise<DevicePackage> {
-  async function file(name: string) {
-    const resp = await fetch(entry.base + name, { signal });
+  let remaining =
+    25 * MiB - new TextEncoder().encode(canonical(entry.manifest)).length;
+  async function file(name: string, limit: number) {
+    const resp = await fetch(entry.base + name, {
+      signal,
+      redirect: "error",
+      credentials: "same-origin",
+    });
     if (!resp.ok) throw new Error(copy.catalogFileError + name + ".");
-    return resp;
+    const bytes = await limited(resp, Math.min(remaining, limit));
+    remaining -= bytes.length;
+    return {
+      bytes,
+      type: resp.headers.get("content-type")?.split(";")[0] ?? "",
+    };
   }
   const content: DevicePackage = {
     manifest: structuredClone(entry.manifest),
     assets: new Map(),
-    attribution: await (await file("ATTRIBUTION.md")).text(),
+    attribution: new TextDecoder("utf-8", {
+      fatal: true,
+      ignoreBOM: true,
+    }).decode((await file("ATTRIBUTION.md", MiB)).bytes),
   };
   for (const p of entry.manifest.panels)
-    if (!content.assets.has(p.asset))
-      content.assets.set(p.asset, await (await file(p.asset)).blob());
+    if (!content.assets.has(p.asset)) {
+      const { bytes, type } = await file(p.asset, 8 * MiB);
+      content.assets.set(p.asset, new Blob([bytes], { type }));
+    }
   if ((await validatePackage(content)) !== entry.digest)
     fail("E_REVIEW_DIGEST", "/", copy.reloadBeforeCopy);
   return content;

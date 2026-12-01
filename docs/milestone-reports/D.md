@@ -1,0 +1,78 @@
+# Milestone D — local release-candidate review
+
+**Disposition: local candidate ready for external D review.** The required build and local regression checks passed in the working tree and in an isolated source copy. The D Chromium run failed at launch. It produced no browser assertions or new screenshots. The implementing agent performed this review. It was not an independent review. The last independently verified browser revision is Gate C, commit `66c734f`. [External reviewer’s Gate C notes](C.md#external-reviewer-verification-after-the-offline-fix-claude-code-2026-12-01)
+
+## Section 13 acceptance gate D
+
+| Gate item | Result | Evidence and limits |
+| --- | --- | --- |
+| All P0 regression gates pass | **PARTIAL — D browser gate BLOCKED** | All 104 Vitest tests passed twice. Each D defect had a failing check before its fix. The unchanged Chromium launch prerequisite stopped the D smoke before its first assertion. The external reviewer previously passed A–C on Chromium 159.0.8154.6, including a stale-tab offline reload. |
+| Documented operating instructions are evidence-linked | **PASS for fictional scope** | Compared the four step instances with both drawings. Each references the correct illustrated control, expected observation and `original-plate` source. There are zero real operating guides. [Source review](../research/release-review.md) |
+| User test results or transparent blocker | **PASS for disclosure** | Formative user/contributor tests: **not yet conducted: BLOCKED (owner to recruit)**. The protocol includes consent, viewer/comparison tasks, timed contributor mapping and an empty anonymous results sheet. [Protocol](../research/user-test-plan.md) |
+| Public build reproducible | **PASS locally** | A fresh lockfile install produced the same 15 static output files, including worker and browser notices. Loopback HTTP checks passed. Public deployment is blocked by the owner decision. |
+| Name clearance research complete | **PASS for preliminary research; public name BLOCKED** | Recorded an existing OpenPanel project, exact GitHub/npm lookups and their limits. Owner selection, domain and similarity searches and legal review remain open. No availability or trademark conclusion. [Naming notes](../research/naming.md) |
+| Dependency and asset licenses reviewed | **PASS for local inventory** | Read 229 installed package manifests and notice filenames, both fixture credits and the documentation image provenance. Seven dev-package rows need an upstream notice check before redistributing those tools. The native Sharp binary and its bundled libraries need separate redistribution review. Vite emitted notices for nine browser dependencies. [Inventory](../licenses.md) |
+| Repository has no secrets | **PASS for the stated scan** | Scanned repository files, production output and reachable history. No matches for the checked signatures or suspect filenames. See method below. |
+| Report separates measured evidence from proposals | **PASS** | Command exits, earlier reviewer observations, calculated CSS contrast, participant targets and open checks are identified separately. |
+
+## Commands, measures and reproduction
+
+Windows 11, Node 24.22.1, npm 11.19.1, Vite 8.4.0. The isolated run copied tracked files and nonignored new files into a new temporary directory. It inherited no Git metadata, installed dependencies, generated catalog, coverage or dist. npm used its package download cache and the repository lockfile. The following are actual command results.
+
+| Command | Working tree | Fresh copy |
+| --- | --- | --- |
+| `npm ci` | Existing install used | Exit 0. Added 234 packages, audited 240, reported 0 vulnerabilities. |
+| `npm run lint` | Exit 0, zero warnings | Exit 0 |
+| `npm run typecheck` | Exit 0, generated declarations matched the schema and strict TS passed | Exit 0 |
+| `npm test` | Exit 0, 104 passed in 19 files | Exit 0, 104 passed in 19 files |
+| `npm run validate:catalog` | Exit 0, two packages | Exit 0, two packages |
+| `npm run build` | Exit 0, 204 modules, 130,878 bytes gzipped initial shell (127.81 KiB, limit 250 KiB) | Exit 0, same measurement |
+| `npm run test:e2e` | Exit 1, `browserType.launch: spawn EPERM` | Exit 1, same launch error |
+| `node scripts/license-inventory.mjs` | Exit 0, 229 installed paths, two catalog images | Exit 0, same inventory |
+
+The initial shell measurement excludes diagram images and the lazy editor. Branch coverage was **95.54% (150/157)** for core, **95.34%** for the guide reducer and **100%** for the semantic validator. The 85% branch gates passed. The DOM keyboard interaction test ran with this suite. Browser mobile LCP, the 2.5-second target, screen-reader behavior and hands-on phone use remain unmeasured.
+
+The production directory comparison used sorted relative paths and SHA-256 of every file. The SHA-256 of the compact sorted JSON path-to-hash map was `74677cfffb876a7048c1fe6854b304dd0fcf9bf256d2f29d4ad9c0bbcf2299bf` for both builds. A loopback production preview returned HTTP 200 for the app document, worker, browser notices, withdrawal feed and six package files. The feed and package response bodies matched the compiler bytes. The independent CLI accepted both fixture directories, returned empty issue lists and matched both registry digest pins. [Local preview and self-hosting instructions](../../README.md#self-host-the-static-build)
+
+The Chromium installer (`npx --no-install playwright install chromium`) exited 1 when Windows denied the Playwright directory lock. Headless build 1255 existed. The smoke command in each checkout reached browser launch and failed with `EPERM`. Four `page.screenshot` calls capture the catalog, active guide, mapped editor and verified library on a host that can run Chromium. The README uses a separately labeled pre-D panel capture. The D review visually inspected that capture, the existing 375-pixel library capture and both source drawings. No fresh D screenshots, axe results or live browser walkthrough are claimed. [Capture paths](../screenshots/README.md) · [WCAG 2.2 AA checklist](../accessibility.md)
+
+## Security and source review
+
+Three targeted checks failed against the original code. Directory ingestion accepted a metadata-bearing PNG. Copying oversized catalog attribution requested the next asset. The detail page advertised CC BY 4.0 independent of the package credit. After the fixes all 17 tests in the three affected files passed. The full suite also covered hostile ZIP entries, trust spoofing, plain text rendering, wrong-model handling, offline integrity and withdrawals. [Boundary-by-boundary review](../research/release-review.md)
+
+`npm audit --audit-level=high` exited 0 and reported zero known vulnerabilities at check time. A local scan searched for PEM private keys, common provider tokens, credential-bearing HTTP URLs, and quoted credential assignments. It checked tracked and nonignored new files plus all 15 production files, and the 155 unique blobs in the three reachable commits. It also checked worktree filenames for environment files, private keys and keystores. Zero matches. This signature scan cannot identify all secrets or replace human review of future contributions.
+
+## Section 18 definition of done
+
+| Item | Status at D |
+| --- | --- |
+| Competitive gap with sources and limitations | **PASS.** Primary references and the untested differentiation hypothesis are documented. [Comparison](../research/competitive-gap.md) |
+| Public name conflict and actual contest rules | **BLOCKED.** Name remains internal. The setup checklist supplies no contest rules. Owner to obtain the rules and decide on branding after clearance. [Naming and contest notes](../research/naming.md) |
+| Fresh install and reproducible production build | **PASS.** Clean install and identical dist hashes above. |
+| Versioned schema, semantic validation, fixture and independent CLI | **PASS in repository.** PID 0.1.0, generated types, validator and both fixtures ship as source. CLI results above. External publication is blocked. [Schema reference](../schema.md) |
+| Exact model, control map and guide player | **PASS in local tests and external C run.** Wrong suffix blocks Start. Explicit confirmation advances the guide. A mismatch stops it. D browser rerun pending. |
+| Contributor editor produces a valid portable definition | **PASS in local regressions and prior external browser run.** Three-control, two-step authoring, ZIP round-trip and fresh-context preview are scripted. D browser rerun pending. |
+| Unreviewed content cannot self-promote | **PASS.** Admission binds immutable content to the external registry index. Imported packages and edited copies remain unreviewed. |
+| Published real guides have evidence, license, review scope and safe stop | **BLOCKED — awaiting owner device selection.** Zero real guides and zero real-device review records. Both demo scopes and sources are explicit. |
+| Saved offline guide, incomplete/stale behavior | **PASS in worker/integration tests and external C browser run.** The reviewer verified interrupted download, airplane-mode emulation, stopped server, stale tab and resume. Offline freshness limitation is documented. |
+| Keyboard/mobile/accessibility evidence or limits | **PASS for disclosure.** D DOM keyboard test passed. Previous external Chromium smoke and six viewport checks passed. D Chromium, manual screen reader, 200% browser zoom and real phone checks are outstanding. |
+| Security regressions, input limits and privacy | **PASS in local suite.** New directory metadata and streamed copy checks passed alongside malformed archive, rendering and trust tests. [Privacy](../privacy.md) |
+| Real device coverage and user outcomes reported honestly | **PASS for disclosure; field work BLOCKED.** No physical-device observation, participant sessions, contributor timings or demand findings. |
+| README, contribution guide, license, security policy and demo | **PASS for local materials.** Local walkthrough, actual prior screenshot, architecture diagram, test commands, contributor workflow, review policy, licenses, changelog and known issues are present. Four D browser captures are pending. [README](../../README.md) · [Changelog](../../CHANGELOG.md) |
+| Authorized deployment and public release verified | **BLOCKED — no deployment authorized.** Local preview verified. No public URL, tag, push or published release. |
+
+The roadmap defers QR sharing and Tamil content. The next independent check is the D Chromium smoke on a browser-capable host. Recruitment, exact real-device selection, contest rules, public branding and deployment remain owner decisions.
+
+## External reviewer verification (Claude Code, 2026-12-01)
+
+- lint, typecheck, `npm test` (104 passed, core branches 95.54%), validate:catalog and build: all exit 0.
+- `npm run test:e2e` exits 0 on Chromium 159.0.8154.6. All of the following passed on this D tree:
+  - the A smoke (0 axe violations in 6 states)
+  - the B editor round trip
+  - the C stopped-server and offline reload, interrupted save, exact label, resume, export, withdrawal and removal checks
+  - the library (0 axe violations)
+- The four D screenshots were captured into docs/screenshots/ (catalog, guide, editor, library), and the reviewer viewed them. A stray `panel-C.png` from an earlier interim run was removed.
+- Secret and personal-data scan of tracked and untracked files (excluding the lockfile and the owner-supplied spec): no matches.
+- Nit, not blocking: the library shows the storage quota in KiB (for example "10486551 KiB available"). It should use larger units.
+
+**Gate D: PASS for everything verifiable locally.** The "D browser gate" row above is now verified. Real devices, formative user tests, contest rules, the public name and deployment remain BLOCKED on owner action. No tag, push or deploy has been done.

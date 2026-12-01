@@ -2,7 +2,7 @@
 
 Open registry/devices/demo.example.practice-panel/0.1.0/device.json beside assets/front.png. The locator key occupies the rectangle starting at 18% of the natural image width and 42% of its height. Its entry links the control meaning to original-plate. The first workflow step references that control by ID. The expected observation describes the raised line visible on the key.
 
-To try a change, copy the whole package to a scratch directory and edit the copy. Run npm run validate -- followed by its directory path. An unknown control ID produces E_REF at its reference. Change a step's confirmation edge to point back to itself to see E_GRAPH_CYCLE. Keep experimental packages outside registry/devices. For a new source or illustration, record the locator, rights and credit alongside it. The owner has selected fictional material only for this milestone.
+To try a change, copy the whole package to a scratch directory and edit the copy. Run npm run validate -- followed by its directory path. An unknown control ID produces E_REF at its reference. Change a step's confirmation edge to point back to itself to see E_GRAPH_CYCLE. Keep experimental packages outside registry/devices. For a new source or illustration, record the locator, rights and credit alongside it. Both supplied fixtures are fictional. Real-device selection and review are pending.
 
 The catalog pin covers the manifest, image and attribution. A package-level validity check does not approve a catalog change. See [verification policy](verification-policy.md).
 
@@ -13,3 +13,9 @@ The catalog pin covers the manifest, image and attribution. A package-level vali
 3. In **Workflows**, add any observable states, a workflow and its prerequisites. Give each step an instruction, expected observation, evidence and control selection. A new step follows the previous finishing step by default. Use the state and confirmation selectors to adjust the path. Mismatch always stops.
 4. Use **Validate package** to find field paths that need correction. **Preview** opens the control map or a guide in memory. **Export ZIP** repeats validation, includes the sanitized image bytes and records the digest.
 5. Choose **Save local draft** for work in progress. Use a distinct draft name to keep another copy. A concurrent edit to a saved draft produces a conflict message. Opening a ZIP in another browser creates an unreviewed local copy. Save it explicitly to keep it after reload.
+
+## Check the portable result
+
+Open the exported ZIP in a fresh browser profile. Compare the diagram and its numbered directory, source locator, exact variant and step order. Trigger a mismatch, then restart and finish. Review status should read unreviewed even if the original was reviewed. For an independent check, validate an unpacked copy of **your own** export with the Node CLI. For an unfamiliar archive, use the bounded editor import first. Keep the ZIP as a backup before clearing the origin’s storage.
+
+For a correction to a catalog version, provide its ID, version, step and evidence. A maintainer decides whether to withdraw it and reviews any replacement under a new version. [Contribution template](../.github/pull_request_template.md) · [Withdrawal procedure](verification-policy.md)

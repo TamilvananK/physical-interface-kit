@@ -169,7 +169,9 @@ function Detail({
           <section className="sheet">
             <h2>{ui.sources}</h2>
             <Sources m={m} ids={m.sources.map((s) => s.id)} />
-            <p>{ui.credit}</p>
+            <p>
+              <a href={base + "ATTRIBUTION.md"}>{ui.credit}</a>
+            </p>
             <a href={base + "device.json"}>{ui.package}</a>
             <p>
               <a href={"#/editor/" + m.device.id + "/" + m.packageVersion}>

@@ -55,6 +55,14 @@ it.each(["detail", "guide", "unavailable"])(
     if (page === "unavailable")
       expect(screen.queryByText("Unreviewed")).toBeNull();
     else expect(screen.getByText("Unreviewed")).toBeTruthy();
+    if (page === "detail") {
+      expect(
+        screen
+          .getByRole("link", { name: "Package attribution and rights" })
+          .getAttribute("href"),
+      ).toBe(catalog[1]!.base + "ATTRIBUTION.md");
+      expect(screen.queryByText("Artwork and guide · CC BY 4.0")).toBeNull();
+    }
     if (page === "guide") {
       expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
       expect(
