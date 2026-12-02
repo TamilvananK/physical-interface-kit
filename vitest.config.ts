@@ -2,7 +2,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     pool: "threads",
-    include: ["packages/**/*.test.ts", "apps/web/**/*.test.tsx"],
+    include: [
+      "packages/**/*.test.ts",
+      "apps/web/**/*.test.tsx",
+      "tests/docs/**/*.test.ts",
+    ],
     coverage: {
       provider: "v8",
       include: ["packages/core/src/*.ts"],

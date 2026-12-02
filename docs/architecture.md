@@ -1,5 +1,7 @@
 # How a definition reaches a guide
 
+![A local draft can travel as an unreviewed ZIP. The catalog compiler checks registry pins, reviews and withdrawals before routing a version to the app. Exact-label checks guard guide sessions, and digest verification makes saved packages available offline.](architecture.svg)
+
 ```mermaid
 flowchart LR
     Dir[Local package directory] --> Reader[Node reader and image decode]

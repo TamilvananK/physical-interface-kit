@@ -25,6 +25,8 @@ aom 3.15.3, archive 3.8.11, cairo 1.18.6, cgif 0.5.4, exif 0.6.26, expat 2.11.0,
 
 ## Documentation artwork
 
+The [architecture diagram](architecture.svg) is an original hand-drawn SVG by Physical Interface Kit contributors, licensed under CC BY 4.0.
+
 The README uses the Milestone D Playwright capture [guide.png](screenshots/guide.png). It reproduces the project interface and Practice Panel drawing. Credit Physical Interface Kit contributors under CC BY 4.0. Future documentation captures from the fictional smoke scenarios use the same original artwork. [Capture provenance](screenshots/README.md)
 
 ## Installed npm packages

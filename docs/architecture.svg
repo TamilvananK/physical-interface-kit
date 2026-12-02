@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1170" viewBox="0 0 1240 1170" role="img" aria-labelledby="title description">
+  <title id="title">Physical Interface Kit — from device definition to guide</title>
+  <desc id="description">A contributor edits a local draft and exchanges unreviewed ZIPs. A maintainer places files in the registry. The CLI validates the directory. The compiler also checks its digest against independent registry records before emitting a catalog entry. At runtime, search leads to a panel or an eligible guide. Exact identity gates the guide reducer. Offline, the service worker caches the shell, while an explicit save verifies package bytes before making them available to the library.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#365665"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, "Segoe UI", Arial, sans-serif; fill: #20353d; font-size: 16px }
+      .title { font-size: 32px; font-weight: 700 }
+      .section { font-size: 21px; font-weight: 700 }
+      .name { font-size: 19px; font-weight: 700 }
+      .file { font: 14px Consolas, "Liberation Mono", monospace; fill: #304e5a }
+      .note { font-size: 14px; fill: #39535d }
+      .boundary-label { font-size: 15px; font-weight: 700; fill: #784719 }
+      .card { fill: #ffffff; stroke: #617984; stroke-width: 1.5 }
+      .artifact { fill: #e8f2ee; stroke: #3d6a5d; stroke-width: 1.5 }
+      .rule { stroke: #b3c6c6; stroke-width: 1 }
+      .flow, .exchange, .branch { fill: none; stroke: #365665; stroke-width: 2 }
+      .flow, .exchange { marker-end: url(#arrow) }
+      .exchange { marker-start: url(#arrow) }
+      .boundary { fill: none; stroke: #855125; stroke-width: 2.5; stroke-dasharray: 8 5 }
+    </style>
+  </defs>
+
+  <rect width="1240" height="1170" fill="#f7f8f5"/>
+  <text class="title" x="40" y="47">Physical Interface Kit</text>
+  <text x="41" y="76">How a device definition reaches the guide player</text>
+  <g aria-label="Legend">
+    <path class="flow" d="M666 38h36"/><text class="note" x="714" y="43">Flow</text>
+    <path class="exchange" d="M780 38h34"/><text class="note" x="826" y="43">Exchange</text>
+    <path class="boundary" d="M930 38h36"/><text class="note" x="978" y="43">Trust boundary</text>
+    <text class="note" x="666" y="71">Green boxes hold data. White boxes name the code that handles it.</text>
+  </g>
+  <path class="rule" d="M40 96h1160"/>
+
+  <g aria-label="Local authoring">
+    <text class="section" x="40" y="127">Local authoring</text>
+    <text class="note" x="208" y="127">Drafts and imported files are untrusted input.</text>
+    <rect class="artifact" x="40" y="146" width="242" height="104" rx="8"/>
+    <text class="name" x="56" y="175">IndexedDB drafts</text>
+    <text class="file" x="56" y="200">editor/drafts.ts</text>
+    <text class="note" x="56" y="229">Named drafts with revisions</text>
+
+    <path class="exchange" d="M285 197h53"/>
+    <rect class="card" x="341" y="146" width="242" height="104" rx="8"/>
+    <text class="name" x="357" y="175">Local editor</text>
+    <text class="file" x="357" y="200">Editor.tsx · Preview.tsx</text>
+    <text class="note" x="357" y="229">Previews with Panel and Guide</text>
+
+    <path class="exchange" d="M586 197h53"/>
+    <rect class="card" x="642" y="146" width="242" height="104" rx="8"/>
+    <text class="name" x="658" y="175">Bounded ZIP I/O</text>
+    <text class="file" x="658" y="200">package-io/archive.ts</text>
+    <text class="note" x="658" y="229">Checks paths, sizes and digest</text>
+
+    <path class="exchange" d="M887 197h53"/>
+    <rect class="artifact" x="943" y="146" width="257" height="104" rx="8"/>
+    <text class="name" x="959" y="175">Portable unreviewed ZIP</text>
+    <text class="file" x="959" y="200">device.json · ATTRIBUTION.md</text>
+    <text class="note" x="959" y="229">Carries panel images and credits</text>
+  </g>
+
+  <g aria-label="Registry validation and build">
+    <text class="section" x="40" y="298">Registry and build</text>
+    <path class="flow" d="M1028 250v70"/>
+    <text class="note" x="1041" y="279">Manual package</text>
+    <text class="note" x="1041" y="298">contribution</text>
+
+    <rect class="artifact" x="856" y="324" width="344" height="119" rx="8"/>
+    <text class="name" x="873" y="354">Versioned device packages</text>
+    <text class="file" x="873" y="381">registry/devices/…/device.json</text>
+    <text x="873" y="411">Manifest, attribution and panel images</text>
+    <path class="flow" d="M856 379h-61"/>
+
+    <rect class="card" x="448" y="324" width="344" height="119" rx="8"/>
+    <text class="name" x="465" y="351">Package reader and validator</text>
+    <text class="file" x="465" y="376">package-io/read.ts · validate.ts</text>
+    <text class="file" x="465" y="399">pid-0.1.schema.json · semantic.ts</text>
+    <text class="note" x="465" y="424">Checks structure, graph and decoded media.</text>
+
+    <path class="flow" d="M448 379h-61"/>
+    <rect class="card" x="40" y="324" width="344" height="119" rx="8"/>
+    <text class="name" x="57" y="354">Validation CLI</text>
+    <text class="file" x="57" y="381">packages/catalog-tools/cli.ts</text>
+    <text x="57" y="411">Reports issues or the package digest.</text>
+
+    <path class="boundary" d="M40 474h245m305 0h610"/>
+    <text class="boundary-label" x="298" y="479">Only registry records grant review</text>
+    <path class="flow" d="M620 443v62"/>
+    <text class="note" x="632" y="464">Validated files + digest</text>
+
+    <rect class="artifact" x="40" y="509" width="344" height="177" rx="8"/>
+    <text class="name" x="57" y="538">Registry-controlled records</text>
+    <text class="file" x="57" y="564">registry/demo-digests.json</text>
+    <text class="file" x="57" y="588">registry/contributor-previews.json</text>
+    <text class="file" x="57" y="612">registry/reviews/index.json</text>
+    <text class="file" x="57" y="636">registry/aliases.json</text>
+    <text class="file" x="57" y="660">registry/withdrawals.json</text>
+    <path class="flow" d="M384 600h61"/>
+
+    <rect class="card" x="448" y="509" width="344" height="177" rx="8"/>
+    <text class="name" x="465" y="538">Catalog compiler</text>
+    <text class="file" x="465" y="562">catalog-tools/registry.ts · catalog.ts</text>
+    <text class="note" x="465" y="588">Demo pin → demo</text>
+    <text class="note" x="465" y="610">Preview pin → unreviewed</text>
+    <text class="note" x="465" y="632">Review digest → source-reviewed / device-tested</text>
+    <text class="note" x="465" y="654">Withdrawal by ID and version → withdrawn</text>
+    <path class="flow" d="M792 600h61"/>
+
+    <rect class="artifact" x="856" y="509" width="344" height="177" rx="8"/>
+    <text class="name" x="873" y="538">Static catalog and app build</text>
+    <text class="file" x="873" y="562">apps/web/src/generated/catalog.json</text>
+    <text class="file" x="873" y="586">vite.config.ts · make-worker.mjs</text>
+    <text x="873" y="615">Vite bundles the index and emits files</text>
+    <text x="873" y="638">for each version and the withdrawal feed.</text>
+    <text class="note" x="873" y="663">The build also writes the scoped sw.js.</text>
+  </g>
+
+  <!-- The built index, version files and worker have separate consumers. -->
+  <path class="branch" d="M1028 686v33H212"/>
+  <circle cx="620" cy="719" r="3.5" fill="#365665"/>
+  <path class="flow" d="M212 719v65"/>
+  <path class="flow" d="M620 719v65"/>
+  <path class="flow" d="M1028 719v65"/>
+  <g aria-label="Browser runtime">
+    <text class="section" x="40" y="761">Runtime</text>
+    <rect class="card" x="40" y="790" width="344" height="93" rx="8"/>
+    <text class="name" x="57" y="817">Catalog search and routing</text>
+    <text class="file" x="57" y="839">App.tsx · core/src/catalog.ts</text>
+    <text class="note" x="57" y="858">Search by model, manufacturer or alias.</text>
+    <text class="note" x="57" y="875">Unreviewed entries open in contributor preview.</text>
+    <path class="flow" d="M212 883v32"/>
+
+    <rect class="card" x="40" y="920" width="344" height="113" rx="8"/>
+    <text class="name" x="57" y="948">Panel and guide player</text>
+    <text class="file" x="57" y="973">Panel.tsx · Guide.tsx · exactLabel()</text>
+    <text class="note" x="57" y="998">Start/resume checks the exact model and variant.</text>
+    <text class="note" x="57" y="1018">withdrawals.ts blocks known withdrawn versions.</text>
+
+    <path class="exchange" d="M212 1037v26"/>
+    <rect class="card" x="40" y="1068" width="344" height="80" rx="8"/>
+    <text class="name" x="57" y="1095">Pure guide reducer</text>
+    <text class="file" x="57" y="1117">packages/core/src/guide.ts</text>
+    <text class="note" x="57" y="1138">Mismatch events stop the session.</text>
+  </g>
+
+  <g aria-label="Offline storage and local library">
+    <text class="section" x="448" y="761">Offline</text>
+    <rect class="card" x="448" y="790" width="344" height="93" rx="8"/>
+    <text class="name" x="465" y="817">Save offline</text>
+    <text class="file" x="465" y="841">offline/Library.tsx · store.ts</text>
+    <text class="note" x="465" y="864">Downloads only the version the reader selects.</text>
+    <path class="exchange" d="M620 887v28"/>
+
+    <rect class="artifact" x="448" y="920" width="344" height="113" rx="8"/>
+    <text class="name" x="465" y="948">Package cache</text>
+    <text class="file" x="465" y="973">offline/store.ts · .offline-ready</text>
+    <text class="note" x="465" y="998">Read back files and verify the package digest.</text>
+    <text class="note" x="465" y="1018">Write the ready marker after a match.</text>
+    <path class="exchange" d="M620 1037v26"/>
+
+    <rect class="card" x="448" y="1068" width="344" height="80" rx="8"/>
+    <text class="name" x="465" y="1095">Local library</text>
+    <text class="file" x="465" y="1117">offline/Library.tsx</text>
+    <text class="note" x="465" y="1138">List, verify, export or remove saved versions.</text>
+
+    <rect class="card" x="856" y="790" width="344" height="93" rx="8"/>
+    <text class="name" x="873" y="817">Service worker</text>
+    <text class="file" x="873" y="841">apps/web/worker.js → dist/sw.js</text>
+    <text class="note" x="873" y="864">Serves shell assets and ready package files.</text>
+    <path class="flow" d="M792 963h33V838h28"/>
+    <path class="exchange" d="M1028 887v28"/>
+
+    <rect class="artifact" x="856" y="920" width="344" height="113" rx="8"/>
+    <text class="name" x="873" y="948">Revisioned shell cache</text>
+    <text class="file" x="873" y="973">worker.js · index.html</text>
+    <text class="note" x="873" y="998">Integrity-checked boot files and hashed assets.</text>
+    <text class="note" x="873" y="1018">Retains a complete prior shell across updates.</text>
+    <text class="note" x="857" y="1098">A disconnected guide uses the withdrawals</text>
+    <text class="note" x="857" y="1119">already known to this browser.</text>
+  </g>
+</svg>

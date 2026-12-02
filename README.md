@@ -39,6 +39,10 @@ Select **Editor** to start with an empty definition or **Edit a local copy** on 
 
 Under **Local drafts and packages**, save a named draft in IndexedDB or open a ZIP. **Export ZIP** validates the package and downloads a portable copy. Every import opens as unreviewed. See the [authoring walkthrough](docs/contributor-guide.md) and the [Milestone B report](docs/milestone-reports/B.md).
 
+## Architecture
+
+Follow a device definition from the editor through registry review to the guide player and offline library. [Open the architecture diagram (SVG)](docs/architecture.svg) · [Read the architecture notes](docs/architecture.md)
+
 ## Reproduce the checks
 
 ```sh
@@ -71,4 +75,4 @@ Keep `index.html`, `sw.js` and the withdrawal feed revalidatable. Long-lived imm
 3. Choose **Edit a local copy**, change a control label, validate and export. Import the ZIP in a fresh profile and see the changed label in Preview with an unreviewed status. Validate the original directory independently with the CLI above.
 4. Save the public guide, wait for verification, disconnect and reload from the library. Note the withdrawal warning and the required state check on resume. End with the two fictional fixtures and the outstanding real-device and user tests. [Milestone D evidence](docs/milestone-reports/D.md)
 
-[Architecture diagram](docs/architecture.md) · [Accessibility](docs/accessibility.md) · [Privacy](docs/privacy.md) · [Licenses](docs/licenses.md) · [Known issues and roadmap](CHANGELOG.md)
+[Accessibility](docs/accessibility.md) · [Privacy](docs/privacy.md) · [Licenses](docs/licenses.md) · [Known issues and roadmap](CHANGELOG.md)
