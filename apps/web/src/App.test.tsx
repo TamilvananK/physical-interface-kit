@@ -101,24 +101,40 @@ it("follows the generated catalog, verifies the variant and completes by keyboar
   ).toHaveLength(2);
 });
 
-it("finds the LG contributor preview by alias and keeps public sessions unavailable", async () => {
-  window.history.replaceState(null, "", "#/");
-  vi.stubGlobal("fetch", async () => Response.json([]));
-  const user = userEvent.setup();
-  render(<App />);
-  await user.type(screen.getByRole("searchbox"), "LG 6.5 kg top load");
-  const card = within(screen.getByRole("article"));
-  expect(card.getByText("Unreviewed")).toBeTruthy();
-  expect(card.getByRole("heading", { name: "T65SKSF4Z" })).toBeTruthy();
-  await user.click(card.getByRole("link", { name: /Inspect panel/ }));
-  expect(
-    await screen.findByRole("link", { name: "Open contributor preview" }),
-  ).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Save offline" })).toBeNull();
-  window.location.hash = "#/device/lg.t65sksf4z/0.1.0/guide/select-normal";
-  expect(
-    await screen.findByRole("heading", { name: "Panel or guide unavailable" }),
-  ).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
-  window.history.replaceState(null, "", "#/");
-});
+it.each([
+  {
+    model: "T65SKSF4Z",
+    alias: "LG 6.5 kg top load",
+    guide: "lg.t65sksf4z/0.1.0/guide/select-normal",
+  },
+  {
+    model: "183INV CAN",
+    alias: "Voltas 1.5 ton inverter AC",
+    guide: "voltas.183inv-can/0.1.0/guide/find-buttons",
+  },
+])(
+  "finds $model by alias and keeps its preview out of public sessions",
+  async ({ model, alias, guide }) => {
+    window.history.replaceState(null, "", "#/");
+    vi.stubGlobal("fetch", async () => Response.json([]));
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(screen.getByRole("searchbox"), alias);
+    const card = within(screen.getByRole("article"));
+    expect(card.getByText("Unreviewed")).toBeTruthy();
+    expect(card.getByRole("heading", { name: model })).toBeTruthy();
+    await user.click(card.getByRole("link", { name: /Inspect panel/ }));
+    expect(
+      await screen.findByRole("link", { name: "Open contributor preview" }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Save offline" })).toBeNull();
+    window.location.hash = "#/device/" + guide;
+    expect(
+      await screen.findByRole("heading", {
+        name: "Panel or guide unavailable",
+      }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
+    window.history.replaceState(null, "", "#/");
+  },
+);

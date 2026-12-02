@@ -12,11 +12,11 @@ Local release candidate for PID schema 0.1.0. Package versions and schema versio
 
 ### Known issues
 
-An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. LG T65SKSF4Z has an unreviewed, manual-based contributor preview. Its approximate diagram and both workflows await the owner’s check on the 2021 washer. Voltas 183INV CAN (4504114) remains blocked pending an exact-model official manual and identification of the supplied remote. The library shows storage quota in KiB instead of larger units. Manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
+An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. LG T65SKSF4Z has an unreviewed, manual-based contributor preview. Its approximate diagram and both workflows await the owner’s check on the 2021 washer. The Voltas 183INV CAN (4504114) preview maps the labels on supplied remote PUS000EF036U from an owner photo. Its approximate diagram and single no-press workflow await the owner’s device check. The Cool-mode workflow awaits an official manual. The library shows storage quota in KiB instead of larger units. Manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
 
 ### Roadmap
 
 1. Rerun the D browser suite on a Chromium-capable host. Test screen-reader output, zoom, touch and measured mobile LCP. Recruit users and contributors for the formative study.
-2. Complete the LG owner checklist and obtain the Voltas manual and remote code. A reviewer can then assess the checked material and record the supported scope against each package digest.
+2. Complete the LG and Voltas owner checklists. Keep Voltas operating steps deferred until an official manual supports them. A reviewer can then assess the checked material and record the supported scope against each package digest.
 3. Resolve the public name and contest rules. Public hosting and release require a separate owner decision.
 4. **Outside Milestone D:** P1 QR sharing and Tamil content. A Tamil guide needs a qualified language reviewer and the same evidence checks as the original. Neither feature ships in this candidate.

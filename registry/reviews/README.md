@@ -1,6 +1,6 @@
 # Catalog trust records
 
-The catalog contains two fictional demos and a contributor preview for the LG T65SKSF4Z. Voltas 183INV CAN awaits an exact-model manual. No human review records have been supplied.
+The catalog contains two fictional demos and contributor previews for LG T65SKSF4Z and the PUS000EF036U remote supplied with Voltas 183INV CAN. No human review records have been supplied.
 
 The compiler validates each package and computes its SHA-256 digest from the canonical manifest, attribution and media. A fictional demo needs a matching entry in `../demo-digests.json`, keyed by device ID and version. A real guide admitted to public sessions needs a digest key in `index.json` with a record containing these fields.
 

@@ -1,5 +1,6 @@
 {
   "demo.example.practice-panel/0.1.0": ["Studio 01", "Paper Panel"],
   "demo.example.practice-panel-x/0.1.0": ["Studio 01-X", "Paper Panel X"],
-  "lg.t65sksf4z/0.1.0": ["LG 6.5 kg top load", "LG T65SKSF4Z"]
+  "lg.t65sksf4z/0.1.0": ["LG 6.5 kg top load", "LG T65SKSF4Z"],
+  "voltas.183inv-can/0.1.0": ["Voltas 1.5 ton inverter AC", "4504114", "PUS000EF036U"]
 }

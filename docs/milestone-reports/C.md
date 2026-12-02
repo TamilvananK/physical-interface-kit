@@ -1,6 +1,6 @@
 # Milestone C — catalog and offline library
 
-The original C build contained two fictional Practice Panel variants. Claude Code verified the offline reload fix on Chromium at commit 66c734f. The current catalog also lists the LG washer as an unreviewed contributor preview. The Voltas remote remains blocked at source intake.
+The original C build contained two fictional Practice Panel variants. Claude Code verified the offline reload fix on Chromium at commit 66c734f. The current catalog also lists the LG washer and the Voltas remote as unreviewed contributor previews.
 
 ## Acceptance gate C
 
@@ -8,7 +8,7 @@ The original C build contained two fictional Practice Panel variants. Claude Cod
 | --- | --- | --- |
 | Static catalog generated only from valid packages | PASS | The compiler validated both directories, decoded their panel images and matched the package digests to the registry pins. Tests rejected duplicate identities, missing review records, changed content and invalid attribution. The production preview served both packages with their pinned digests. |
 | Exact-model mismatch handled | PASS | Search matched manufacturer, model and aliases offline. Category filters and empty results passed. Entering Practice Panel for the X model kept Start disabled. A wrong variant also failed the identity check. An unknown version kept its original URL and offered catalog and contribution links. |
-| Two reviewed real-model definitions with source evidence and review scope | **BLOCKED.** LG T65SKSF4Z: authored from the manufacturer manual, UNREVIEWED, awaiting owner device check. Voltas 183INV CAN: exact-model manual unavailable. | LG has two contributor-only workflows and an approximate panel diagram. Neither model has a trusted review record. |
+| Two reviewed real-model definitions with source evidence and review scope | **BLOCKED.** LG T65SKSF4Z: authored from the manufacturer manual, UNREVIEWED, awaiting owner device check. Voltas 183INV CAN: authored from owner photo, labels only, UNREVIEWED, awaiting owner device check. | LG has two contributor workflows. Voltas has one identification workflow. Neither model has a trusted review record. |
 | Saved guide works offline | **PASS after external Chromium retest** | Claude Code reproduced the original error, then verified both stopped-server reload and stale-tab recovery after the worker fix. See the dated retest below. |
 | Incomplete downloads fail safely | **PASS, including external Chromium review** | Claude Code confirmed that the interrupted download stayed out of the library and the retry reached “Verified and saved offline.” Local tests also cover quota failure, a corrupt cache write, eviction, repair and deletion. |
 | No unreviewed item presented as safe real instructions | PASS | The compiler refused a non-demo test package without independent review. The public renderer blocked a direct guide link with no matching review. The editor import and review-reset regression tests passed. Online starts rechecked the withdrawal list, failed closed on malformed data, and blocked a newly withdrawn version. |
@@ -63,7 +63,7 @@ The DOM keyboard walkthrough passed. I inspected the X fixture image and checked
 
 **LG T65SKSF4Z — authored from the manual, UNREVIEWED, awaiting owner device check.** LG India lists the English *Owner’s Manual — Washing Machine* (MFL68486525 Rev.01_150722) for this exact model. It covers the T65SK family. Pages 12, 16, 17 and 31 support selection feedback, the representative panel, Normal and the model-family features. The owner’s washer dates to 2021 and this manual revision dates to 2022. The original 1200 × 470 diagram is approximate. The checklist covers seven controls and all seven steps across two workflows. Setup ends before Start/Pause. [LG India support](https://www.lg.com/in/support/product-support/cs-T65SKSF4Z.ASFQEIL/) · [Manufacturer PDF](https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q) · [Owner checklist](../research/device-review-lg.t65sksf4z.md)
 
-**Voltas 183INV CAN — blocked before authoring.** The owner selected product code 4504114 and its supplied remote. The manufacturer’s public support and search results did not establish an official manual for that exact combination. There is no Voltas entry in the catalog. The owner can supply the official manual and the remote’s model or part code. [Source search and open items](../research/device-review-voltas.183inv-can.md)
+**Voltas 183INV CAN at the initial intake (before the owner supplied photos).** The owner selected product code 4504114 and its supplied remote. The manufacturer’s public support and search results did not establish an official manual for that exact combination. Authoring stopped there until the owner supplied the remote code and authorized the photo-only scope documented below. [Source search and open items](../research/device-review-voltas.183inv-can.md)
 
 Search for “LG 6.5 kg top load” to inspect the washer. The catalog labels it **Unreviewed**. A separate contributor-preview digest pin permits inspection in the editor. The public guide route remains blocked and the detail page offers no offline session download. Contributor preview requires the exact model and variant before Start. No review record was added. Both physical and manual check columns remain blank for the owner.
 
@@ -84,3 +84,18 @@ A separate clean source copy installed from the lockfile with `npm ci` (234 pack
 - I inspected the LG diagram. It is original, carries no logos and is labelled approximate. The catalog status is Unreviewed, the warning shows, the setup workflow ends before Start/Pause and no review record exists.
 - The LG manual PDF downloaded from the cited LG URL (about 20 MB). Its text layer is empty and I could not render its pages here, so the cited page numbers and claims are **not independently verified** by the reviewer. The owner checklist's "matches manual?" column covers this.
 - I accept the Voltas block. No retailer or other-model source was used.
+
+
+## Voltas remote follow-up · 2026-12-02
+
+**Voltas 183INV CAN (4504114): authored from owner photo, labels only, UNREVIEWED, awaiting owner device check.** The catalog alias “Voltas 1.5 ton inverter AC” opens the entry for the supplied remote. Contributor preview requires the exact model **183INV CAN** and remote code **PUS000EF036U**. The catalog pins the draft digest separately from the review index. No device or manual review has been recorded.
+
+The original 680 × 1480 PNG maps the LCD and 17 keys. Its caption marks the layout approximate and the LCD reading illustrative. Each of the six steps asks the reader to identify one row without pressing anything. Every control and step cites the same front-photo observation dated 2026-12-02. A mismatch stops the workflow. The owner checklist has 24 rows and retains the reviewer’s photo notes. The Cool-mode workflow remains open pending an official manual. [Owner checklist](../research/device-review-voltas.183inv-can.md) · [Drawing and source rights](../../registry/devices/voltas.183inv-can/0.1.0/ATTRIBUTION.md)
+
+Lint, typecheck, tests, catalog validation and build each exited 0. Vitest passed **108 tests in 19 files** with **95.54% core branch coverage**. Four packages validated. The production shell measured **134,948 gzip bytes (131.79 KiB)**. The catalog interaction test found the Voltas alias, showed the Unreviewed label and blocked a direct public guide link. A separate check accepted the exact model and remote code and rejected the alias as a model and a truncated remote code. The DOM keyboard walkthrough passed. Playwright exited 1 before assertions because Chromium launch returned `spawn EPERM`.
+
+### External reviewer verification, Voltas (Claude Code, 2026-12-02)
+
+- Outside the sandbox, all of these exited 0: lint, typecheck, test (108 passed), validate:catalog, build (shell 131.79 KiB gzip) and `npm run test:e2e` on Chromium 159, with 0 axe violations. The e2e does not open the Voltas preview.
+- I compared the diagram with the owner's front photo. It is original, has the same labels and row order, and carries no logo. The owner photo is not in the repo, and the label's serial line appears nowhere in it.
+- The single source is a device-observation. The descriptions name printed labels only, and every step reads "press nothing" and stops on mismatch.

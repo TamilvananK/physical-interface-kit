@@ -1,16 +1,60 @@
-# Owner intake · Voltas 183INV CAN · 4504114
+# Owner checklist · Voltas 183INV CAN · 4504114
 
-**Blocked at the manual check, 2026-12-02.** The owner identifies a 2026 1.5 ton, 3-star inverter split AC. The proposed panel is the **remote supplied with Voltas 183INV CAN**. The remote's own model or part code is unknown.
+**Unreviewed contributor preview, 2026-12-02.** The owner identifies a 2026 1.5 ton, 3-star inverter split AC. The guide maps the **remote supplied with Voltas 183INV CAN**, code **PUS000EF036U**. The owner authorized a visual identification exercise from the front photo. The Cool-mode workflow awaits an official manual for this combination.
 
 Voltas’s contact page lists product support. Searching its public site for product code 4504114 returned no product, article or page suggestions. Searching for 183INV CAN suggested other named models. Searches of the manufacturer domain for the exact model, code and manual did not establish a manual covering this remote. No retailer or different-model manual was used. [Voltas product support](https://www.voltas.com/pages/contact)
 
 | Owner evidence needed | Value / locator |
 | --- | --- |
 | Official Voltas manual URL or manufacturer-supplied manual and applicable model list | |
-| Remote model or part code from the casing or supplied documentation (omit serials) | |
+| Remote model or part code from the casing or supplied documentation (omit serials) | **PUS000EF036U**, from the label on the back of the remote (owner photo, 2026-12-02). The second label line looks like a serial, so it is not recorded. |
 | Manual revision and pages for the supplied remote layout, Cool mode and set-temperature display | |
 
-Authoring stopped before drawing the remote or writing a control or step. Once exact documentation is available, add a row for each sourced control and step below. Proposed search alias after authoring: “Voltas 1.5 ton inverter AC”.
+## Compare with the remote
 
-| Control or step | Manufacturer page / section | Matches device? | Matches manual? | Evidence / differences |
+Search **Voltas 1.5 ton inverter AC** and open the contributor preview. Confirm model **183INV CAN** and remote code **PUS000EF036U**. Compare the approximate diagram and the physical remote from top to bottom. The LCD number is illustrative. Check its window position only. Read all six rows without pressing anything. If a label or position differs, stop and record the difference.
+
+Package version **0.1.0** · Digest `a0fdcd9e7e152f5dbcb8d2a9bf32d21892bd117826ed4e81ccac035caf3e44eb`
+
+Owner or consented handle: ________   Date checked: ________
+
+| Control or step | What to compare | Matches device? | Matches manual? | Notes / differences |
 | --- | --- | --- | --- | --- |
+| Control · LCD | Upper section, above the TEMP pair. | | n/a, no manual | |
+| Control · TEMP − | Left key in button row 1, counting down from the LCD. | | n/a, no manual | |
+| Control · TEMP + | Right key in button row 1, counting down from the LCD. | | n/a, no manual | |
+| Control · MODE | Left key in button row 2, counting down from the LCD. | | n/a, no manual | |
+| Control · power (round) | Middle key in button row 2, counting down from the LCD. | | n/a, no manual | |
+| Control · FAN | Right key in button row 2, counting down from the LCD. | | n/a, no manual | |
+| Control · V.SWING | Left key in button row 3, counting down from the LCD. | | n/a, no manual | |
+| Control · SLEEP | Middle key in button row 3, counting down from the LCD. | | n/a, no manual | |
+| Control · H.SWING | Right key in button row 3, counting down from the LCD. | | n/a, no manual | |
+| Control · SAVER | Left key in button row 4, counting down from the LCD. | | n/a, no manual | |
+| Control · LAMP | Middle key in button row 4, counting down from the LCD. | | n/a, no manual | |
+| Control · TURBO | Right key in button row 4, counting down from the LCD. | | n/a, no manual | |
+| Control · TIMER ON | Left key in button row 5, counting down from the LCD. | | n/a, no manual | |
+| Control · SET | Middle key in button row 5, counting down from the LCD. | | n/a, no manual | |
+| Control · TIMER OFF | Right key in button row 5, counting down from the LCD. | | n/a, no manual | |
+| Control · TEMP | Left key in button row 6, counting down from the LCD. | | n/a, no manual | |
+| Control · AQi | Middle key in button row 6, counting down from the LCD. | | n/a, no manual | |
+| Control · WiFi/ADJ | Right key in button row 6, counting down from the LCD. | | n/a, no manual | |
+| Step 1 · temp-pair | Under TEMP, the marks are − and +, from left to right. | | n/a, no manual | |
+| Step 2 · mode-row | MODE, the power symbol on a round orange key, then FAN. | | n/a, no manual | |
+| Step 3 · swing-row | V.SWING, SLEEP, H.SWING. | | n/a, no manual | |
+| Step 4 · saver-row | SAVER, LAMP, TURBO. | | n/a, no manual | |
+| Step 5 · timer-row | TIMER ON, SET, TIMER OFF. | | n/a, no manual | |
+| Step 6 · bottom-row | TEMP, AQi, WiFi/ADJ. | | n/a, no manual | |
+
+## Owner photo of the remote · 2026-12-02
+
+The owner photographed the front of the remote. The photo is not stored in the repo because the back label carries a serial. These are the labels the owner's photo shows, top to bottom. They are observations of labels only, not meanings:
+
+- LCD screen. The photo shows "27 °C", "SET TEMP" and "AUTO" with a fan symbol.
+- TEMP group: − and +.
+- Row: MODE, power (orange, round), FAN.
+- Row: V.SWING, SLEEP, H.SWING.
+- Row: SAVER, LAMP, TURBO.
+- Row: TIMER ON, SET, TIMER OFF.
+- Row: TEMP, AQi, WiFi/ADJ.
+
+A second search on 2026-12-02 for the remote code and the AQi and WiFi/ADJ labels found only retailer listings and third-party manual mirrors. No official Voltas manual was found, so meanings and the Cool-mode steps remain unsourced.

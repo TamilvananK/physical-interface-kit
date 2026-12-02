@@ -65,6 +65,7 @@ it("marks only the exact revoked version and serves its withdrawal feed", async 
     "withdrawn",
     "demo",
     "unreviewed",
+    "unreviewed",
   ]);
   expect(
     JSON.parse(result.files.get("registry/withdrawals.json")!.toString()),

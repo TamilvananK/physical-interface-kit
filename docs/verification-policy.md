@@ -1,6 +1,6 @@
 # Review, correction and withdrawal
 
-Two packages are pinned fictional demos. The separately pinned LG washer is an unreviewed contributor preview. The owner has supplied zero real-device reviews. “Verified saved version” in the library means that the saved bytes matched their digest. Human review has a separate status and date.
+Two packages are pinned fictional demos. The separately pinned LG washer and Voltas remote are unreviewed contributor previews. The owner has supplied zero real-device reviews. “Verified saved version” in the library means that the saved bytes matched their digest. Human review has a separate status and date.
 
 | Status | Who assigns it and what it covers |
 | --- | --- |
