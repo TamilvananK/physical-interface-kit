@@ -177,7 +177,10 @@
     <text class="file" x="873" y="973">worker.js · index.html</text>
     <text class="note" x="873" y="998">Integrity-checked boot files and hashed assets.</text>
     <text class="note" x="873" y="1018">Retains a complete prior shell across updates.</text>
-    <text class="note" x="857" y="1098">A disconnected guide uses the withdrawals</text>
-    <text class="note" x="857" y="1119">already known to this browser.</text>
+    <path class="exchange" d="M1204 838h16v269h-16"/>
+    <rect class="card" x="856" y="1068" width="344" height="80" rx="8"/>
+    <text class="name" x="873" y="1095">Update an open tab</text>
+    <text class="file" x="873" y="1117">offline/UpdateBanner.tsx · shell.ts</text>
+    <text class="note" x="873" y="1138">Only the requesting tab reloads on activation.</text>
   </g>
 </svg>

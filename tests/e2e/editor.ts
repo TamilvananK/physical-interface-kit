@@ -157,7 +157,9 @@ export async function editorSmoke(browser: Browser, origin: string) {
     await refs.getByLabel("control-1").uncheck();
     await refs.getByLabel("control-2").check();
     await button("Validate package").click();
-    const status = page.getByRole("status");
+    const editorResult = (tab: Page) =>
+      tab.getByRole("status").and(tab.locator(".editor .ed-result"));
+    const status = editorResult(page);
     await expect(status).toContainText("Valid package");
     const digest = (await status.innerText()).match(/[0-9a-f]{64}/)?.[0];
     assert(digest);
@@ -195,7 +197,7 @@ export async function editorSmoke(browser: Browser, origin: string) {
       .getByText("Local drafts and packages", { exact: true })
       .click();
     await imported.getByLabel("Import package ZIP").setInputFiles(path);
-    await expect(imported.getByRole("status")).toContainText(digest);
+    await expect(editorResult(imported)).toContainText(digest);
     await expect(imported.locator(".editor .identity").first()).toContainText(
       "Imported package · Unreviewed",
     );

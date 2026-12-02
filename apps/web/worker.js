@@ -79,6 +79,12 @@ self.addEventListener("install", (event) => {
     })(),
   );
 });
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING" &&
+      event.source instanceof Client && event.origin === new URL(scope).origin) {
+    event.waitUntil(self.skipWaiting());
+  }
+});
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {

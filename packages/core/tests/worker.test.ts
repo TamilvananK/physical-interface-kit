@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { readPackage } from "../../package-io/read.ts";
 import {
   saveVersion,
@@ -74,6 +74,9 @@ function harness() {
     },
   };
   type WorkerEvent = {
+    data?: unknown;
+    origin?: string;
+    source?: object | null;
     request?: { url: string; method: string; cache: string; mode: string };
     waitUntil?: (p: Promise<void>) => void;
     respondWith?: (p: Promise<Response>) => void;
@@ -87,8 +90,11 @@ function harness() {
       new TextEncoder().encode(shell[1]!),
     );
     const listeners = new Map<string, (e: WorkerEvent) => void>();
+    class Client {}
+    const skipWaiting = vi.fn(async () => {});
     const worker = {
       registration: { scope },
+      skipWaiting,
       clients: {
         claim: async () => {
           claimed = true;
@@ -100,6 +106,7 @@ function harness() {
     runInNewContext(source, {
       Response,
       self: worker,
+      Client,
       caches,
       URL,
       Request,
@@ -138,7 +145,12 @@ function harness() {
       });
       return response;
     }
-    return { shell, lifecycle, serve };
+    async function message(data: unknown, origin: string, source: object | null) {
+      let task: Promise<void> | undefined;
+      listeners.get("message")?.({ data, origin, source, waitUntil: (p) => { task = p; } });
+      await task;
+    }
+    return { shell, lifecycle, serve, message, client: new Client(), skipWaiting };
   }
   return {
     revisionWorker,
@@ -152,6 +164,20 @@ function harness() {
     claimed: () => claimed,
   };
 }
+it("waits for an explicit activation request from a same-origin client", async () => {
+  const worker = harness().revisionWorker("waiting");
+  const { origin } = new URL(scope);
+  const request = { type: "SKIP_WAITING" };
+  await worker.lifecycle("install");
+  await worker.message({ type: "OTHER" }, origin, worker.client);
+  await worker.message(request, "https://other.invalid", worker.client);
+  await worker.message(request, origin, null);
+  await worker.message(request, origin, {});
+  expect(worker.skipWaiting).not.toHaveBeenCalled();
+  await worker.message(request, origin, worker.client);
+  expect(worker.skipWaiting).toHaveBeenCalledOnce();
+});
+
 it("serves a scoped shell and explicitly verified package after network loss", async () => {
   const env = harness(),
     { caches, network } = env;

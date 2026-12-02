@@ -13,7 +13,9 @@ import { searchCatalog } from "../../../packages/core/src/catalog.ts";
 import { SaveOffline, Library, CopyLink } from "./offline/Library.tsx";
 import { isWithdrawn, refreshWithdrawals } from "./offline/withdrawals.ts";
 import { SavedPanel } from "./offline/SavedPanel.tsx";
+import { UpdateBanner, GuideActivityContext, type GuideActivity } from "./offline/UpdateBanner.tsx";
 const entries = index as Entry[];
+const categories = [...new Set(entries.map(({ manifest }) => manifest.device.category))].sort();
 const Editor = lazy(() => import("./editor/Editor.tsx"));
 const reviews: Readonly<Record<string, { status: string }>> = reviewIndex;
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
@@ -84,7 +86,7 @@ function Catalog({ unknown }: { unknown: boolean }) {
             onChange={(e) => setCategory(e.target.value)}
           >
             <option value="">{catalogUi.allCategories}</option>
-            {["demo", "remote", "printer", "washer"].map((x) => (
+            {categories.map((x) => (
               <option key={x} value={x}>
                 {x}
               </option>
@@ -192,6 +194,7 @@ function Detail({
   );
 }
 export function App() {
+  const [activity, setActivity] = useState<GuideActivity>(null);
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
     const change = () => setHash(window.location.hash);
@@ -307,7 +310,9 @@ export function App() {
           </nav>
         </div>
       </header>
+      <GuideActivityContext.Provider value={setActivity}>
       <main className="wrap" id="main" tabIndex={-1}>
+        <UpdateBanner activity={activity} />
         {!online && (
           <p className="notice">
             {catalogUi.offline} {catalogUi.staleNotice} {catalogUi.savedOnly}
@@ -365,6 +370,7 @@ export function App() {
           </>
         )}
       </main>
+      </GuideActivityContext.Provider>
     </>
   );
 }

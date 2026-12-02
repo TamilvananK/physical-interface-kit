@@ -1,6 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-const dist = new URL("dist/", import.meta.url);
+import { resolve, sep } from "node:path";
+import { pathToFileURL } from "node:url";
+const dist = process.argv[2]
+  ? pathToFileURL(resolve(process.argv[2]) + sep)
+  : new URL("dist/", import.meta.url);
 const manifest = JSON.parse(
   await readFile(new URL(".vite/manifest.json", dist), "utf8"),
 );

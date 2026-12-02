@@ -15,6 +15,15 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
+it("offers only categories present in the catalog, in stable order", async () => {
+  window.history.replaceState(null, "", "#/");
+  vi.stubGlobal("fetch", async () => Response.json([]));
+  render(<App />);
+  await waitFor(() => expect(screen.getByRole("combobox")).toBeTruthy());
+  expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual([
+    "All categories", "demo", "remote", "washer",
+  ]);
+});
 it("follows the generated catalog, verifies the variant and completes by keyboard", async () => {
   const user = userEvent.setup();
   async function activate(element: HTMLElement, key = "{Enter}") {

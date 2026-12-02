@@ -134,6 +134,12 @@ main {
 .notice span {
   font-size: 1.4rem;
 }
+.update-banner {
+  flex-wrap: wrap;
+}
+.update-banner span {
+  font-size: inherit;
+}
 .kicker,
 .facts {
   font:

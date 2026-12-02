@@ -1,4 +1,9 @@
 export const catalogUi = {
+  updateAvailable: "A new version is available.",
+  finishUpdate: "Reload to finish the update",
+  reload: "Reload",
+  updateGuide: "Reloading pauses the guide. To resume, re-confirm the current state and exact label.",
+  updatePreview: "Reloading closes this local guide preview. Save your draft before reloading.",
   thumbnailUnavailable: "Panel image unavailable",
   unknownLabel:
     "Your model has not been confirmed. Search for the exact label or contribute the missing model.",

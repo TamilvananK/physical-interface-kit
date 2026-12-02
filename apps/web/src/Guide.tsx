@@ -1,5 +1,6 @@
 import { catalogUi } from "./catalog-strings.ts";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { GuideActivityContext } from "./offline/UpdateBanner.tsx";
 import type {
   PID,
   Workflow,
@@ -111,6 +112,11 @@ export function Guide({
   const active = session.status === "awaiting-confirmation",
     before = session.status === "not-started",
     paused = session.status === "paused";
+  const reportActivity = useContext(GuideActivityContext);
+  useEffect(() => {
+    reportActivity(active || paused ? (entry ? "guide" : "preview") : null);
+    return () => reportActivity(null);
+  }, [active, paused, entry, reportActivity]);
   const heading = before
     ? t(w.title)
     : active

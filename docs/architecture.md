@@ -14,6 +14,8 @@ flowchart LR
     Save --> Cache[Local package cache]
     Cache --> Viewer
     Worker[Scoped service worker] --> Shell[Revisioned app shell]
+    Banner[UpdateBanner and shell.ts] -->|Reload requests activation| Worker
+    Worker -->|controllerchange in each open tab| Banner
     File[Local raster or ZIP] --> Editor[Lazy editor and bounded package I/O]
     Editor <--> Drafts[IndexedDB drafts]
     Editor --> Viewer
@@ -26,3 +28,9 @@ flowchart LR
 The catalog compiler reads a directory under `registry/devices/<id>/<version>/`. It checks identity and the package digest against records controlled by the registry. The CLI can validate the same directory without admitting it to the catalog. The build emits static files, a compiled index and the withdrawal feed. The worker caches the initial shell and fingerprinted application assets. Saving a device copies its versioned content into a separate cache and marks it ready only after readback and digest verification.
 
 The guide reducer accepts explicit observations. The public player stores a replayable sequence for pause/resume and rechecks the exact label and current state. Editor preview uses the same panel and player with local blob URLs. Saving a draft, exporting or reopening a ZIP stays on the contributor side of the review boundary. [Architecture decisions](adr/0001-architecture.md) · [Review policy](verification-policy.md)
+
+### Updating an open tab
+
+The active worker serves its complete cached shell on ordinary reloads. A newer worker installs its integrity-checked boot files in a separate revision cache and waits. In a controlled tab, `offline/shell.ts` detects an already-waiting worker or an installation that finishes later. It checks on load, when the tab becomes visible and every 15 minutes while visible, with at least a minute between network checks.
+
+**Reload** sends `SKIP_WAITING` to the waiting worker. The worker accepts the message from a same-origin client, activates, retains one complete previous shell and claims the open tabs. The tab that requested activation reloads once on `controllerchange`. Other tabs keep their running bundle and offer **Reload to finish the update**. The first worker claim is silent. Public guide progress is keyed by package digest and workflow, so reloading the same guide restores its saved step paused and requires the exact label and current state before resuming.

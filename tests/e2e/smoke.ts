@@ -5,6 +5,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { preview } from "vite";
 import { offlineSmoke, stoppedOriginSmoke } from "./offline.ts";
 import { editorSmoke } from "./editor.ts";
+import { updateSmoke } from "./update.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.0/device.json" with { type: "json" };
 
 let interruptImage = false,
@@ -227,6 +228,7 @@ try {
     );
     await context.close();
     await editorSmoke(browser, origin);
+    await updateSmoke();
     await stoppedOriginSmoke(browser);
     await offlineSmoke(
       browser,

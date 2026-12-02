@@ -68,6 +68,12 @@ For a separately authorized static host, copy the **contents** of `apps/web/dist
 
 Keep `index.html`, `sw.js` and the withdrawal feed revalidatable. Long-lived immutable caching is suitable for fingerprinted JS/CSS. Stage a complete build before switching the host to it. Keep prior fingerprinted assets available during updates. Check the production content policy and host headers, then try a deep link, a verified offline save, a disconnected reload, and an online withdrawal in a disposable test registry. No public host has been configured. [Host security requirements](SECURITY.md)
 
+### Pick up a new build in an open tab
+
+After serving the new build on the same origin and path, return to the tab. When **A new version is available.** appears, choose **Reload** to load its catalog. Each other open tab offers **Reload to finish the update** and can continue until its reader is ready. Reloading a public guide pauses it. To resume the same package version and digest, confirm the exact model, variant and current state. Save an editor draft before reloading a local preview.
+
+For the first upgrade from a build that predates the banner, close all tabs for this app once the replacement worker is installed, then reopen the app. This lets the waiting worker activate and preserves saved packages and drafts.
+
 ## Two-minute local walkthrough
 
 1. Search for **Practice Panel X** and compare the suffix and **Studio 01-X** against the printed fictional plate. Try the unsuffixed model at confirmation and observe that Start stays disabled.

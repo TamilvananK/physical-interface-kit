@@ -76,3 +76,19 @@ The roadmap defers QR sharing and Tamil content. The next independent check is t
 - Nit, not blocking: the library shows the storage quota in KiB (for example "10486551 KiB available"). It should use larger units.
 
 **Gate D: PASS for everything verifiable locally.** The "D browser gate" row above is now verified. Real devices, formative user tests, contest rules, the public name and deployment remain BLOCKED on owner action. No tag, push or deploy has been done.
+
+## 2026-12-03 follow-up — open-tab updates and catalog categories
+
+Claude Code, the external reviewer, reported that a tab on `8c76024` kept loading the old shell after a rebuild on the same origin. The new worker was installed and waiting, but ordinary reloads still showed the old catalog. The reviewer also found a printer filter with no matching device. Both issues surfaced in manual browser checks after a fresh-clone run passed all 109 unit tests and the Chromium 159 e2e suite with zero axe violations.
+
+The app now announces a waiting build. Choosing **Reload** activates it and reloads the requesting tab once. Other tabs keep their current page until their reader chooses to reload. A public guide with saved progress returns paused and asks for the exact label and current state. The category filter now uses the categories in the compiled catalog.
+
+On the first follow-up tree, the reviewer passed lint, typecheck, 115 tests, catalog validation and build. The browser smoke and its axe scans passed before the editor test stopped on an ambiguous status locator. The update scenario had yet to run. Both editor result assertions now target the editor's feedback element, so the update announcement can remain mounted. The update scenario also uses the guide's actual variant label. It checks the requesting tab's new bundle, guide resume, the passive tab's old bundle and search, and the new LG entry after that tab opts in.
+
+| Check on the corrected tree | Local result |
+| --- | --- |
+| Lint and typecheck | PASS. Both exited 0. |
+| Unit and DOM tests | PASS. 115 tests in 21 files, 95.54% core branch coverage. |
+| Catalog and production build | PASS. Four packages validated. Initial shell 132.51 KiB gzip. |
+| Two-build fixture and preview | PASS over loopback HTTP. The same port served `index-CR5dSy6b.js` without the LG alias and then `index-WZgzrvE6.js` with it. The worker revisions differed and each worker's integrity record matched its served bundle. Build A used a temporary directory. The normal preview serves build B from `apps/web/dist`. |
+| Corrected Chromium e2e and axe rerun | Codex sandbox: BLOCKED (`spawn EPERM` at Chromium launch). External reviewer (Claude Code), 2026-12-03: **PASS** on Chromium 159. The editor round trip, same-origin A/B update, paused-guide resume, independent passive-tab reload, offline and withdrawal checks passed with 0 axe violations, including both update-banner scans. |

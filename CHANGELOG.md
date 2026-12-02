@@ -7,6 +7,8 @@ Local release candidate for PID schema 0.1.0. Package versions and schema versio
 - Explore two labeled Practice Panel variants, compare the exact model, and follow an observation guide with explicit mismatch and resume checks.
 - Author a local definition using a sanitized image, keyboard or numeric mapping, source references and state-linked steps. Validate, export and re-import a bounded ZIP. Edits and imports open unreviewed.
 - Save a version, verify its bytes, export or remove it from the local library. The worker retains a complete prior shell across updates. Known withdrawals block new sessions.
+- Open tabs announce a waiting build. **Reload** switches the requesting tab to the new catalog. Each other tab offers its own reload, and a saved public guide resumes after label and state confirmation.
+- The category filter lists only categories present in the compiled catalog, alphabetically after **All categories**.
 - The registry reader now checks packaged images for embedded metadata. Copying a catalog package into the editor enforces its size limits while downloading. The detail page links to each package’s own attribution.
 - The build emits browser dependency notices. The repository includes a local demo, study protocol, license inventory and release review. [D report](docs/milestone-reports/D.md)
 
