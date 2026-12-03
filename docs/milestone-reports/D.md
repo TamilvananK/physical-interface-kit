@@ -74,6 +74,7 @@ The roadmap defers QR sharing and Tamil content. The next independent check is t
 - The four D screenshots were captured into docs/screenshots/ (catalog, guide, editor, library), and the reviewer viewed them. An interim `panel-C.png` was removed, and the README, license notes and capture notes now point at `guide.png`.
 - Secret and personal-data scan of tracked and untracked files (excluding the lockfile and the owner-supplied spec): no matches.
 - Nit, not blocking: the library shows the storage quota in KiB (for example "10486551 KiB available"). It should use larger units.
+- **Fixed 2026-12-03.** The library scales usage, quota and saved package sizes to B, KiB, MiB or GiB. The reported quota now displays as 10 GiB.
 
 **Gate D: PASS for everything verifiable locally.** The "D browser gate" row above is now verified. Real devices, formative user tests, contest rules, the public name and deployment remain BLOCKED on owner action. No tag, push or deploy has been done.
 

@@ -12,6 +12,7 @@ import {
 } from "./store.ts";
 import { appScope, requireShell, progressKey } from "./shell.ts";
 import { isWithdrawn, refreshWithdrawals } from "./withdrawals.ts";
+import { formatBytes } from "./formatBytes.ts";
 const problem = (e: unknown) =>
   e instanceof Error
     ? e.name === "QuotaExceededError"
@@ -105,10 +106,7 @@ export function Library({ entries }: { entries: Entry[] }) {
       if (live)
         setUsage(
           estimate?.quota
-            ? Math.ceil((estimate.usage ?? 0) / 1024) +
-                " KiB used of " +
-                Math.floor(estimate.quota / 1024) +
-                " KiB available to this site."
+            ? `${formatBytes(estimate.usage ?? 0)} used of ${formatBytes(estimate.quota, Math.floor)} available to this site.`
             : catalogUi.noEstimate,
         );
     }
@@ -168,7 +166,7 @@ export function Library({ entries }: { entries: Entry[] }) {
             <h2>{model}</h2>
             <p>
               {variant} · v{entry.manifest.packageVersion} ·{" "}
-              {Math.ceil(bytes / 1024)} KiB
+              {formatBytes(bytes)}
             </p>
             <p>
               {withdrawn

@@ -9,12 +9,13 @@ Local release candidate for PID schema 0.1.0. Package versions and schema versio
 - Save a version, verify its bytes, export or remove it from the local library. The worker retains a complete prior shell across updates. Known withdrawals block new sessions.
 - Open tabs announce a waiting build. **Reload** switches the requesting tab to the new catalog. Each other tab offers its own reload, and a saved public guide resumes after label and state confirmation.
 - The category filter lists only categories present in the compiled catalog, alphabetically after **All categories**.
+- The local library displays storage usage, quota and saved package sizes in B, KiB, MiB or GiB.
 - The registry reader now checks packaged images for embedded metadata. Copying a catalog package into the editor enforces its size limits while downloading. The detail page links to each package’s own attribution.
 - The build emits browser dependency notices. The repository includes a local demo, study protocol, license inventory and release review. [D report](docs/milestone-reports/D.md)
 
 ### Known issues
 
-An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. LG T65SKSF4Z has an unreviewed, manual-based contributor preview. Its approximate diagram and both workflows await the owner’s check on the 2021 washer. The Voltas 183INV CAN (4504114) preview maps the labels on supplied remote PUS000EF036U from an owner photo. Its approximate diagram and single no-press workflow await the owner’s device check. The Cool-mode workflow awaits an official manual. The library shows storage quota in KiB instead of larger units. Manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
+An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. LG T65SKSF4Z has an unreviewed, manual-based contributor preview. Its approximate diagram and both workflows await the owner’s check on the 2021 washer. The Voltas 183INV CAN (4504114) preview maps the labels on supplied remote PUS000EF036U from an owner photo. Its approximate diagram and single no-press workflow await the owner’s device check. The Cool-mode workflow awaits an official manual. Manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
 
 ### Roadmap
 
