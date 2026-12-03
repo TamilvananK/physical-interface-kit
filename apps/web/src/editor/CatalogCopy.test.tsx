@@ -6,7 +6,7 @@ import { Blob as NodeBlob } from "node:buffer";
 import { IDBFactory } from "fake-indexeddb";
 import sharp from "sharp";
 import Editor from "./Editor.tsx";
-import sample from "../../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import sample from "../../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 import type { PID } from "../../../../packages/schema/types.ts";
 import { App } from "../App.tsx";
 import type { Entry } from "../../../../packages/catalog-tools/registry.ts";
@@ -69,7 +69,7 @@ it("drops a catalog review when opening the package for editing", async () => {
   });
   // A synthetic review exists only in this test's catalog module.
   const { manifest, files } = await readPackage(
-    "registry/devices/demo.example.practice-panel/0.1.0",
+    "registry/devices/demo.example.practice-panel/0.1.1",
   );
   manifest.device.category = "printer";
   manifest.workflows[0]!.risk = "routine-low-risk";

@@ -6,7 +6,7 @@ import { preview } from "vite";
 import { offlineSmoke, stoppedOriginSmoke } from "./offline.ts";
 import { editorSmoke } from "./editor.ts";
 import { updateSmoke } from "./update.ts";
-import sample from "../../registry/devices/demo.example.practice-panel/0.1.0/device.json" with { type: "json" };
+import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 
 let interruptImage = false,
   withdrawFixture = false;
@@ -184,6 +184,9 @@ try {
     ).toBeFocused();
     await expect(button("I see this observation")).toHaveCount(0);
     await audit("mismatch stop");
+    await expect(page.getByText(guide.safeStop.text.en)).toBeVisible();
+    await expect(page.getByText(first.ifDifferent.text.en)).toBeVisible();
+    await expect(button("Copy what happened")).toBeVisible();
     await keyTo(button("Restart guide"));
     await expect(button("Start guide")).toBeDisabled();
     await begin();
@@ -220,6 +223,33 @@ try {
     await expect(
       page.getByRole("heading", { name: "Panel or guide unavailable" }),
     ).toBeVisible();
+    for (const version of [
+      sample.device.id + "/" + sample.packageVersion,
+      "demo.example.practice-panel-x/" + sample.packageVersion,
+      "lg.t65sksf4z/0.1.0",
+      "voltas.183inv-can/0.1.0",
+    ]) {
+      await page.goto(origin + "#/device/" + version);
+      await expect(button("Print sheet")).toBeVisible();
+      if (version.startsWith("lg."))
+        await page
+          .getByLabel("Workflow to print")
+          .selectOption("select-normal");
+      await page.emulateMedia({ media: "print" });
+      const sheet = page.locator(".print-sheet");
+      await expect(
+        sheet.getByText("UNREVIEWED — not checked against the device"),
+      ).toBeVisible();
+      await expect(page.locator("nav")).toBeHidden();
+      await expect(sheet.locator("thead")).toContainText(version);
+      const pdf = await page.pdf({ format: "A4", displayHeaderFooter: false });
+      assert.equal(
+        pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length,
+        1,
+        "One printed page for " + version,
+      );
+      await page.emulateMedia({ media: "screen" });
+    }
     assert.deepEqual(faults, []);
     console.log(
       "Keyboard walkthrough, mismatch, resume, exact deep links and six viewport checks passed on Chromium " +

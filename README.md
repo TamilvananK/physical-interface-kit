@@ -26,8 +26,8 @@ Run `npm run build` and `npm run preview`. Open the local production preview, se
 ## Validate a package
 
 ```sh
-npm run validate -- registry/devices/demo.example.practice-panel/0.1.0
-npm run validate -- registry/devices/demo.example.practice-panel/0.1.0/device.json --json
+npm run validate -- registry/devices/demo.example.practice-panel/0.1.1
+npm run validate -- registry/devices/demo.example.practice-panel/0.1.1/device.json --json
 npm run validate:catalog
 ```
 
@@ -77,8 +77,8 @@ For the first upgrade from a build that predates the banner, close all tabs for 
 ## Two-minute local walkthrough
 
 1. Search for **Practice Panel X** and compare the suffix and **Studio 01-X** against the printed fictional plate. Try the unsuffixed model at confirmation and observe that Start stays disabled.
-2. Confirm the exact label. Find the rectangular key using the directory and read the expected mark and source. Choose **My observation differs** to stop. Restart to see both observations.
+2. On the detail page choose **Print sheet** for a paper copy of the diagram, directory and selected workflow. Confirm the exact label to start the interactive guide. A supported browser can keep the screen on while you compare the rectangular key with its expected mark. Choose **My observation differs** to stop, read the cited help and inspect the note before choosing **Copy what happened**.
 3. Choose **Edit a local copy**, change a control label, validate and export. Import the ZIP in a fresh profile and see the changed label in Preview with an unreviewed status. Validate the original directory independently with the CLI above.
-4. Save the public guide, wait for verification, disconnect and reload from the library. Note the withdrawal warning and the required state check on resume. End with the two fictional fixtures and the outstanding real-device and user tests. [Milestone D evidence](docs/milestone-reports/D.md)
+4. Save the public guide and wait for verification. Check the library for the browser's storage retention decision. Disconnect, reopen the saved version and re-confirm the state before resuming. [Milestone D evidence](docs/milestone-reports/D.md)
 
 [Accessibility](docs/accessibility.md) · [Privacy](docs/privacy.md) · [Licenses](docs/licenses.md) · [Known issues and roadmap](CHANGELOG.md)

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { readPackage } from "./read.ts";
-const fixture = "registry/devices/demo.example.practice-panel/0.1.0";
+const fixture = "registry/devices/demo.example.practice-panel/0.1.1";
 let dir: string;
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), "pik-fixture-"));

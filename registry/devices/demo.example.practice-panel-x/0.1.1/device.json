@@ -1,11 +1,11 @@
 {
   "schemaVersion": "0.1.0",
-  "packageVersion": "0.1.0",
+  "packageVersion": "0.1.1",
   "device": {
-    "id": "demo.example.practice-panel",
+    "id": "demo.example.practice-panel-x",
     "manufacturer": "Example (fictional)",
-    "model": "Practice Panel",
-    "variant": "Studio 01",
+    "model": "Practice Panel X",
+    "variant": "Studio 01-X",
     "category": "demo",
     "locales": [
       "en"
@@ -16,7 +16,7 @@
     {
       "id": "original-plate",
       "kind": "original-demo",
-      "title": "Practice Panel illustration",
+      "title": "Practice Panel X illustration",
       "locator": "Front view and original labels in the accompanying diagram.",
       "license": "CC-BY-4.0"
     }
@@ -31,7 +31,7 @@
       "width": 1200,
       "height": 600,
       "alt": {
-        "en": "Practice panel with a rectangular locator key on the left and a round signal lens on the right."
+        "en": "Practice Panel X diagram with a rectangular locator key on the left and a round signal lens on the right."
       },
       "sourceIds": [
         "original-plate"
@@ -116,7 +116,7 @@
       "risk": "demo",
       "prerequisites": [
         {
-          "en": "Use the illustrated Practice Panel, Studio 01."
+          "en": "Use the illustrated Practice Panel X, Studio 01-X."
         }
       ],
       "sourceIds": [
@@ -147,6 +147,14 @@
           },
           "onMismatch": {
             "kind": "stop"
+          },
+          "ifDifferent": {
+            "text": {
+              "en": "If the key lacks the raised line, leave it untouched."
+            },
+            "sourceRefs": [
+              "original-plate"
+            ]
           }
         },
         {
@@ -170,9 +178,25 @@
           },
           "onMismatch": {
             "kind": "stop"
+          },
+          "ifDifferent": {
+            "text": {
+              "en": "If the white dot is missing, leave this observation unconfirmed."
+            },
+            "sourceRefs": [
+              "original-plate"
+            ]
           }
         }
-      ]
+      ],
+      "safeStop": {
+        "text": {
+          "en": "End this paper exercise here. Compare the model plate with Practice Panel X, Studio 01-X."
+        },
+        "sourceRefs": [
+          "original-plate"
+        ]
+      }
     }
   ]
 }

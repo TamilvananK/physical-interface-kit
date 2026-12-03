@@ -68,7 +68,7 @@ export async function editorSmoke(browser: Browser, origin: string) {
     await page
       .getByLabel("Add panel image")
       .setInputFiles(
-        "registry/devices/demo.example.practice-panel/0.1.0/assets/front.png",
+        "registry/devices/demo.example.practice-panel/0.1.1/assets/front.png",
       );
     await fill(
       "Panel alternative text",
@@ -230,6 +230,23 @@ export async function editorSmoke(browser: Browser, origin: string) {
     await imported
       .getByLabel("Preview view")
       .selectOption({ label: "Inspect the diagram" });
+    await imported.getByRole("checkbox", { name: /confirm the model/ }).check();
+    await imported
+      .getByRole("button", { name: "Start guide", exact: true })
+      .click();
+    await imported
+      .getByRole("button", { name: "My observation differs", exact: true })
+      .click();
+    await expect(
+      imported.getByText(/Stop here\. Don't press more buttons/),
+    ).toBeVisible();
+    await expect(imported.locator(".stop-note")).toContainText(
+      "Digest: " + digest.slice(0, 12),
+    );
+    await expect(imported.locator(".stop-note")).toContainText(
+      "Review status: unreviewed",
+    );
+    await imported.getByRole("button", { name: "Restart guide" }).click();
     await imported.getByRole("checkbox", { name: /confirm the model/ }).check();
     await imported
       .getByRole("button", { name: "Start guide", exact: true })

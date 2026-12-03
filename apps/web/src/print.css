@@ -1,0 +1,97 @@
+.print-sheet {
+  display: none;
+}
+@page {
+  margin: 12mm;
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  body:has(> .print-sheet) > #root,
+  nav,
+  button,
+  .editor,
+  .skip,
+  .update-banner {
+    display: none !important;
+  }
+  .print-sheet {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font:
+      10pt/1.25 Arial,
+      sans-serif;
+    color: black;
+    background: white;
+  }
+  .print-sheet td {
+    padding: 1mm 0;
+    overflow-wrap: anywhere;
+  }
+  .print-sheet thead,
+  .print-sheet tfoot {
+    font-size: 9pt;
+  }
+  .print-sheet thead td {
+    border-bottom: 1pt solid black;
+  }
+  .print-sheet tfoot td {
+    border-top: 1pt solid black;
+  }
+  .print-sheet h2 {
+    font:
+      bold 12pt/1.2 Arial,
+      sans-serif;
+    margin: 2mm 0 1mm;
+  }
+  .print-sheet p {
+    margin: 1mm 0;
+  }
+  .print-sheet tr,
+  .print-step {
+    break-inside: avoid;
+  }
+  .print-warning {
+    display: block;
+    font-size: 15pt;
+    margin: 1mm 0;
+  }
+  .print-panel {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: start;
+    gap: 4mm;
+  }
+  .print-diagram {
+    position: relative;
+    width: 100%;
+    margin: auto;
+  }
+  .print-diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(1);
+  }
+  .print-diagram b {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 8pt;
+    padding: 0 1pt;
+    border: 1px solid black;
+    background: white;
+    color: black;
+    print-color-adjust: exact;
+  }
+  .print-panel ol {
+    margin: 0;
+    padding-left: 6mm;
+    font-size: 9pt;
+  }
+}

@@ -7,7 +7,7 @@ import {
 import sharp from "sharp";
 import { readPackage } from "./read.ts";
 import { importZip, exportZip } from "./archive.ts";
-const root = "registry/devices/demo.example.practice-panel/0.1.0";
+const root = "registry/devices/demo.example.practice-panel/0.1.1";
 const fixture = await readPackage(root);
 const encoder = new TextEncoder();
 async function zip(

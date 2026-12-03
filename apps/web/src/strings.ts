@@ -38,7 +38,6 @@ export const ui = {
   completed: "Guide complete",
   stopped: "Guide stopped",
   mismatchTitle: "Stopped on a mismatch",
-  mismatchHelp: "Check the illustration and source before starting again.",
   summary: "Observations you confirmed",
   none: "No observations confirmed.",
   current: "Expected state",

@@ -1,5 +1,5 @@
 import { editorText as copy } from "./strings.ts";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Entry } from "../../../../packages/catalog-tools/registry.ts";
 import type { Issue } from "../../../../packages/core/src/issues.ts";
 import type { Panel as PanelData } from "../../../../packages/schema/types.ts";
@@ -101,12 +101,16 @@ export default function Editor({ seed }: { seed?: Entry }) {
   const [message, setMessage] = useState(""),
     [issues, setIssues] = useState<Issue[]>([]);
   const [storageError, setStorageError] = useState("");
+  const [previewEdition, resetPreview] = useState(0);
   const urls = useAssetUrls(pkg.assets),
     m = pkg.manifest,
     locale = m.device.defaultLocale;
   const panel = m.panels.find((p) => p.id === panelId) ?? m.panels[0];
+  const previewDigest = useCallback(() => validatePackage(pkg), [pkg]);
   const title = useRef<HTMLHeadingElement>(null);
   function replace(content: DevicePackage, kind: typeof origin) {
+    // A replacement ZIP can reuse the same workflow ID with different evidence.
+    resetPreview((edition) => edition + 1);
     const { manifest, assets, attribution } = content;
     setPkg({ manifest, assets, attribution });
     setOrigin(kind);
@@ -474,7 +478,7 @@ export default function Editor({ seed }: { seed?: Entry }) {
           {section === copy.workflows && (
             <WorkflowEditor m={m} update={update} />
           )}
-          {section === copy.preview && <Preview m={m} urls={urls} />}
+          {section === copy.preview && <Preview key={previewEdition} m={m} urls={urls} previewDigest={previewDigest} />}
         </div>
         <div className="ed-actions">
           <button onClick={() => void run(validateNow)}>

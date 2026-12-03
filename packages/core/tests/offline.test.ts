@@ -11,7 +11,7 @@ import { importZip } from "../../package-io/archive.ts";
 import sharp from "sharp";
 import { readPackage } from "../../package-io/read.ts";
 const pkg = await readPackage(
-  "registry/devices/demo.example.practice-panel/0.1.0",
+  "registry/devices/demo.example.practice-panel/0.1.1",
 );
 const entry = {
   manifest: pkg.manifest,

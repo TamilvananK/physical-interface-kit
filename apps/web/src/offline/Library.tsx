@@ -13,6 +13,7 @@ import {
 import { appScope, requireShell, progressKey } from "./shell.ts";
 import { isWithdrawn, refreshWithdrawals } from "./withdrawals.ts";
 import { formatBytes } from "./formatBytes.ts";
+import { requestPersistence } from "./persistence.ts";
 const problem = (e: unknown) =>
   e instanceof Error
     ? e.name === "QuotaExceededError"
@@ -54,6 +55,7 @@ export function SaveOffline({
       await refreshWithdrawals();
       if (isWithdrawn(entry)) throw Error(catalogUi.withdrawn);
       await saveVersion(entry, appScope(), caches);
+      await requestPersistence();
       set(catalogUi.saved);
     } catch (e) {
       set(catalogUi.saveFailed + " " + problem(e));
@@ -82,6 +84,22 @@ interface Row extends Saved {
   intact: boolean;
 }
 export function Library({ entries }: { entries: Entry[] }) {
+  const [kept, setKept] = useState(false);
+  useEffect(() => {
+    let live = true;
+    async function check() {
+      try {
+        const persisted = await navigator.storage?.persisted?.();
+        if (live) setKept(persisted === true);
+      } catch {
+        if (live) setKept(false);
+      }
+    }
+    void check();
+    return () => {
+      live = false;
+    };
+  }, []);
   const [rows, setRows] = useState<Row[] | null>(null),
     [usage, setUsage] = useState(catalogUi.checkingStorage),
     [message, set] = useState(""),
@@ -151,6 +169,11 @@ export function Library({ entries }: { entries: Entry[] }) {
       <h1>{catalogUi.libraryTitle}</h1>
       <p>{catalogUi.staleNotice}</p>
       <p>{usage}</p>
+      <p>
+        {kept
+          ? "Saved guides: kept by the browser."
+          : "Saved guides may be removed by the browser if space runs low or the site isn't used for a while."}
+      </p>
       <p role="status">{message}</p>
       {rows?.length === 0 && <p>{catalogUi.emptyLibrary}</p>}
       {rows?.map(({ entry, bytes, intact }) => {

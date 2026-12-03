@@ -10,7 +10,7 @@ import {
 
 const scope = "https://example.invalid/tools/panels/";
 const pkg = await readPackage(
-  "registry/devices/demo.example.practice-panel/0.1.0",
+  "registry/devices/demo.example.practice-panel/0.1.1",
 );
 const base =
   "catalog/" + pkg.manifest.device.id + "/" + pkg.manifest.packageVersion + "/";

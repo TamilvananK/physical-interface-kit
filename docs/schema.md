@@ -20,6 +20,8 @@ Exports record the canonical package digest described above in the UTF-8 ZIP com
 
 ## Fields to start with
 
+PID 0.1.0 accepts optional `workflow.safeStop` and `step.ifDifferent`. Each has the shape `{"text":{"en":"End this paper exercise here."},"sourceRefs":["original-plate"]}`. The text follows the existing default-locale rules. Supply 1–40 distinct source IDs from the same manifest. The CLI, editor and catalog reject missing or dangling references. Both fields are display text on the stopped screen. Neither supplies a transition. Older manifests can omit both and receive the generic stop message. The fictional guides with these additions have new immutable package editions, 0.1.1.
+
 | Field | What it identifies or constrains |
 | --- | --- |
 | `device` | Stable ID, manufacturer, exact model and variant, supported category, default locale and declared locales. Retain suffixes in labels. |
@@ -28,4 +30,4 @@ Exports record the canonical package digest described above in the UTF-8 ZIP com
 | `states`, `workflows` | Observable state labels, bounded low-risk steps, prerequisites, controls and expected observations. Confirmation edges agree on state. A mismatch stops. |
 | `ATTRIBUTION.md` | Required UTF-8 companion file identifying creators, source and redistribution rights for this package. Its exact bytes enter the digest. |
 
-Validate the whole directory with `npm run validate -- registry/devices/demo.example.practice-panel/0.1.0 --json`. Success returns a digest and empty issues array. Failure exits nonzero and identifies the code, path and message. Catalog admission also checks review and withdrawals. [Sample manifest](../registry/devices/demo.example.practice-panel/0.1.0/device.json) · [Semantic checks](../packages/core/src/semantic.ts)
+Validate the whole directory with `npm run validate -- registry/devices/demo.example.practice-panel/0.1.1 --json`. Success returns a digest and empty issues array. Failure exits nonzero and identifies the code, path and message. Catalog admission also checks review and withdrawals. [Sample manifest](../registry/devices/demo.example.practice-panel/0.1.1/device.json) · [Semantic checks](../packages/core/src/semantic.ts)

@@ -1,20 +1,22 @@
 {
   "schemaVersion": "0.1.0",
-  "packageVersion": "0.1.0",
+  "packageVersion": "0.1.1",
   "device": {
-    "id": "demo.example.practice-panel-x",
+    "id": "demo.example.practice-panel",
     "manufacturer": "Example (fictional)",
-    "model": "Practice Panel X",
-    "variant": "Studio 01-X",
+    "model": "Practice Panel",
+    "variant": "Studio 01",
     "category": "demo",
-    "locales": ["en"],
+    "locales": [
+      "en"
+    ],
     "defaultLocale": "en"
   },
   "sources": [
     {
       "id": "original-plate",
       "kind": "original-demo",
-      "title": "Practice Panel X illustration",
+      "title": "Practice Panel illustration",
       "locator": "Front view and original labels in the accompanying diagram.",
       "license": "CC-BY-4.0"
     }
@@ -29,9 +31,11 @@
       "width": 1200,
       "height": 600,
       "alt": {
-        "en": "Practice Panel X diagram with a rectangular locator key on the left and a round signal lens on the right."
+        "en": "Practice panel with a rectangular locator key on the left and a round signal lens on the right."
       },
-      "sourceIds": ["original-plate"],
+      "sourceIds": [
+        "original-plate"
+      ],
       "license": "CC-BY-4.0"
     }
   ],
@@ -55,7 +59,9 @@
         "w": 0.26,
         "h": 0.26
       },
-      "sourceIds": ["original-plate"]
+      "sourceIds": [
+        "original-plate"
+      ]
     },
     {
       "id": "signal",
@@ -76,7 +82,9 @@
         "w": 0.1,
         "h": 0.2
       },
-      "sourceIds": ["original-plate"]
+      "sourceIds": [
+        "original-plate"
+      ]
     }
   ],
   "states": [
@@ -108,10 +116,12 @@
       "risk": "demo",
       "prerequisites": [
         {
-          "en": "Use the illustrated Practice Panel X, Studio 01-X."
+          "en": "Use the illustrated Practice Panel, Studio 01."
         }
       ],
-      "sourceIds": ["original-plate"],
+      "sourceIds": [
+        "original-plate"
+      ],
       "initialState": "ready",
       "startStepId": "find-key",
       "steps": [
@@ -119,42 +129,74 @@
           "id": "find-key",
           "fromState": "ready",
           "toState": "key-located",
-          "controlIds": ["locator"],
+          "controlIds": [
+            "locator"
+          ],
           "instruction": {
             "en": "Find the rectangular locator key on the left."
           },
           "expectedObservation": {
             "en": "A raised horizontal line marks the blue key."
           },
-          "sourceIds": ["original-plate"],
+          "sourceIds": [
+            "original-plate"
+          ],
           "onConfirmed": {
             "kind": "step",
             "stepId": "find-lens"
           },
           "onMismatch": {
             "kind": "stop"
+          },
+          "ifDifferent": {
+            "text": {
+              "en": "If the key lacks the raised line, leave it untouched."
+            },
+            "sourceRefs": [
+              "original-plate"
+            ]
           }
         },
         {
           "id": "find-lens",
           "fromState": "key-located",
           "toState": "lens-located",
-          "controlIds": ["signal"],
+          "controlIds": [
+            "signal"
+          ],
           "instruction": {
             "en": "Find the round signal lens on the right."
           },
           "expectedObservation": {
             "en": "A white dot marks the green lens."
           },
-          "sourceIds": ["original-plate"],
+          "sourceIds": [
+            "original-plate"
+          ],
           "onConfirmed": {
             "kind": "finish"
           },
           "onMismatch": {
             "kind": "stop"
+          },
+          "ifDifferent": {
+            "text": {
+              "en": "If the white dot is missing, leave this observation unconfirmed."
+            },
+            "sourceRefs": [
+              "original-plate"
+            ]
           }
         }
-      ]
+      ],
+      "safeStop": {
+        "text": {
+          "en": "End this paper exercise here. Compare the model plate with Practice Panel, Studio 01."
+        },
+        "sourceRefs": [
+          "original-plate"
+        ]
+      }
     }
   ]
 }

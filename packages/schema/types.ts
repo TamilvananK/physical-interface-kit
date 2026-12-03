@@ -111,6 +111,7 @@ export interface Workflow {
    * @maxItems 50
    */
   steps: Step[];
+  safeStop?: StopHelp;
 }
 export interface Step {
   id: string;
@@ -142,4 +143,13 @@ export interface Step {
   onMismatch: {
     kind: "stop";
   };
+  ifDifferent?: StopHelp;
+}
+export interface StopHelp {
+  text: Localized;
+  /**
+   * @minItems 1
+   * @maxItems 40
+   */
+  sourceRefs: string[];
 }

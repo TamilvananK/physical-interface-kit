@@ -2,7 +2,7 @@
 
 ## 0.1.0-rc.1 (unreleased)
 
-Local release candidate for PID schema 0.1.0. Package versions and schema versions identify different things. Both fictional fixtures remain at package version 0.1.0.
+Local release candidate for PID schema 0.1.0. Both fictional guides advance to package 0.1.1 with cited mismatch help. The LG and Voltas packages remain unreviewed at 0.1.0.
 
 - Explore two labeled Practice Panel variants, compare the exact model, and follow an observation guide with explicit mismatch and resume checks.
 - Author a local definition using a sanitized image, keyboard or numeric mapping, source references and state-linked steps. Validate, export and re-import a bounded ZIP. Edits and imports open unreviewed.
@@ -10,6 +10,9 @@ Local release candidate for PID schema 0.1.0. Package versions and schema versio
 - Open tabs announce a waiting build. **Reload** switches the requesting tab to the new catalog. Each other tab offers its own reload, and a saved public guide resumes after label and state confirmation.
 - The category filter lists only categories present in the compiled catalog, alphabetically after **All categories**.
 - The local library displays storage usage, quota and saved package sizes in B, KiB, MiB or GiB.
+- Guides can keep the screen awake during observation. Device detail pages offer printable workflow sheets with numbered controls, exact identity and review status.
+- A mismatch stops the guide and displays cited help or conservative generic guidance. Readers can preview and copy a local diagnostic note or download it as text.
+- The first successful offline save can request persistent storage. The library reports the browser's retention decision.
 - The registry reader now checks packaged images for embedded metadata. Copying a catalog package into the editor enforces its size limits while downloading. The detail page links to each package’s own attribution.
 - The build emits browser dependency notices. The repository includes a local demo, study protocol, license inventory and release review. [D report](docs/milestone-reports/D.md)
 

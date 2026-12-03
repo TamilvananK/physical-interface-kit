@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validate } from "../src/validate.ts";
-import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 import type { PID } from "../../schema/types.ts";
 
 const sample = () => structuredClone(fixture) as PID;
@@ -131,6 +131,42 @@ const cases: [string, string, string, (m: PID) => void][] = [
   ],
 ];
 describe("PID validation", () => {
+  it.each(["safeStop", "ifDifferent"] as const)(
+    "requires localized text and valid sourceRefs on %s",
+    (field) => {
+      const manifest = sample();
+      const flow = manifest.workflows[0]!;
+      const owner = field === "safeStop" ? flow : flow.steps[0]!;
+      const at =
+        field === "safeStop"
+          ? "/workflows/0/safeStop"
+          : "/workflows/0/steps/0/ifDifferent";
+      Object.assign(owner, { [field]: { text: { en: "End the exercise." } } });
+      expect(validate(manifest)).toContainEqual(
+        expect.objectContaining({ code: "E_SOURCE", path: at + "/sourceRefs" }),
+      );
+      for (const refs of [[], ["absent"], [manifest.sources[0]!.id]]) {
+        Object.assign(owner, {
+          [field]: { text: { en: "End the exercise." }, sourceRefs: refs },
+        });
+        if (refs[0] === manifest.sources[0]!.id)
+          expect(validate(manifest)).toEqual([]);
+        else
+          expect(validate(manifest)).toContainEqual(
+            expect.objectContaining({ code: "E_SOURCE" }),
+          );
+      }
+      Object.assign(owner, {
+        [field]: {
+          text: { fr: "Fin." },
+          sourceRefs: [manifest.sources[0]!.id],
+        },
+      });
+      expect(validate(manifest)).toContainEqual(
+        expect.objectContaining({ code: "E_LOCALE", path: at + "/text" }),
+      );
+    },
+  );
   it.each(cases)("rejects %s", (_, code, path, change) => {
     const manifest = sample();
     change(manifest);

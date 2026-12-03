@@ -93,3 +93,18 @@ On the first follow-up tree, the reviewer passed lint, typecheck, 115 tests, cat
 | Catalog and production build | PASS. Four packages validated. Initial shell 132.51 KiB gzip. |
 | Two-build fixture and preview | PASS over loopback HTTP. The same port served `index-CR5dSy6b.js` without the LG alias and then `index-WZgzrvE6.js` with it. The worker revisions differed and each worker's integrity record matched its served bundle. Build A used a temporary directory. The normal preview serves build B from `apps/web/dist`. |
 | Corrected Chromium e2e and axe rerun | Codex sandbox: BLOCKED (`spawn EPERM` at Chromium launch). External reviewer (Claude Code), 2026-12-03: **PASS** on Chromium 159. The editor round trip, same-origin A/B update, paused-guide resume, independent passive-tab reload, offline and withdrawal checks passed with 0 axe violations, including both update-banner scans. |
+
+## Quick wins after external design review
+
+**2026-12-03.** The owner approved four changes after the outside design review.
+
+| Change | Verification in this run |
+| --- | --- |
+| Keep the screen on | Mocked guide sessions acquired the lock while awaiting confirmation, released it on pause, stop, completion and unmount, and reacquired it on visibility. Rejection, missing support and a late grant after unmount are covered. |
+| Print a workflow sheet | The DOM test selected the LG workflow, invoked print and checked the header, footer, digest, warning and selected observation. The Chromium smoke now checks print media and one A4 page for each catalog device. Actual pagination and physical printing await review. |
+| Stop help and local note | Validation and catalog tests reject missing or dangling evidence. The stopped view shows cited help or the generic message. Tests cover the displayed note, clipboard, text download and unreviewed local-preview digest. The mismatch transition is unchanged. |
+| Keep saved guides | Mocked browser grants, denials, unsupported APIs and errors are covered. The library reads the grant on load. Only a successful user save can request persistence. |
+
+Both fictional packages advance to 0.1.1. Their new digest prefixes are `3b25a0c4a6a2` (Practice Panel) and `127fe9c9cdac` (Practice Panel X). Links and saved progress for 0.1.0 do not silently switch editions. LG and Voltas remain unreviewed at their existing 0.1.0 pins. The LG evidence on record did not establish a device-specific mismatch response, and the official PDF could not be reopened in this run. The owner checklist records that question. The Voltas workflow still involves no button presses.
+
+Lint, typecheck, all 149 tests in 26 files, catalog validation (four packages) and the production build exited 0. Core branch coverage was 96.31%. The initial shell was **138,207 bytes (134.97 KiB) gzip**, within the 250 KiB budget. The updated Chromium e2e suite awaits the external reviewer. No physical-device wake-lock, storage-retention or printer result is claimed.

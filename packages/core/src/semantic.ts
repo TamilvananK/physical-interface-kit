@@ -1,4 +1,4 @@
-import type { PID } from "../../schema/types.ts";
+import type { PID, StopHelp } from "../../schema/types.ts";
 import type { Code, Issue } from "./issues.ts";
 
 export function semantic(m: PID): Issue[] {
@@ -44,6 +44,12 @@ export function semantic(m: PID): Issue[] {
     if (Object.keys(value).some((key) => !m.device.locales.includes(key)))
       error("E_LOCALE", path, "Use only declared device locales.");
   }
+  function stopHelp(help: StopHelp, path: string) {
+    localized(help.text, path + "/text");
+    help.sourceRefs.forEach((id, i) =>
+      reference(sources, id, path + "/sourceRefs/" + i, "E_SOURCE"),
+    );
+  }
   if (!m.device.locales.includes(m.device.defaultLocale))
     error("E_LOCALE", "/device/defaultLocale", "Declare the default locale.");
   m.sources.forEach((source, i) => {
@@ -83,6 +89,7 @@ export function semantic(m: PID): Issue[] {
       localized(v, path + "/prerequisites/" + j),
     );
     evidence(flow.sourceIds, path);
+    if (flow.safeStop) stopHelp(flow.safeStop, path + "/safeStop");
     if ((m.device.category === "demo") !== (flow.risk === "demo"))
       error("E_RISK", path + "/risk", "Match the risk to the device category.");
     reference(states, flow.initialState, path + "/initialState");
@@ -104,6 +111,7 @@ export function semantic(m: PID): Issue[] {
       localized(s.instruction, at + "/instruction");
       localized(s.expectedObservation, at + "/expectedObservation");
       evidence(s.sourceIds, at);
+      if (s.ifDifferent) stopHelp(s.ifDifferent, at + "/ifDifferent");
       if (s.onConfirmed.kind === "step") {
         const next = steps.get(s.onConfirmed.stepId);
         if (!next)

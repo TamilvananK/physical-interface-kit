@@ -1,0 +1,169 @@
+import { useState, useEffect } from "react";
+import { createPortal, flushSync } from "react-dom";
+import type { Entry } from "../../../packages/catalog-tools/registry.ts";
+import { ui } from "./strings.ts";
+import { isWithdrawn } from "./offline/withdrawals.ts";
+import { reviewStatus } from "./reviewStatus.ts";
+import "./print.css";
+
+export function PrintSheet({ entry }: { entry: Entry }) {
+  const { manifest: m, digest } = entry;
+  const [selected, setSelected] = useState(m.workflows[0]!.id);
+  const [date, setDate] = useState(() => new Date().toLocaleDateString());
+  useEffect(() => {
+    const stamp = () =>
+      flushSync(() => setDate(new Date().toLocaleDateString()));
+    window.addEventListener("beforeprint", stamp);
+    return () => window.removeEventListener("beforeprint", stamp);
+  }, []);
+  const locale = m.device.defaultLocale;
+  const w = m.workflows.find((flow) => flow.id === selected) ?? m.workflows[0]!;
+  const status = isWithdrawn(entry) ? "withdrawn" : reviewStatus(entry);
+  const reviewed = status === "device-tested" || status === "source-reviewed";
+  const path =
+    window.location.pathname +
+    "#/device/" +
+    m.device.id +
+    "/" +
+    m.packageVersion;
+  const identity = [
+    m.device.model,
+    m.device.variant,
+    "v" + m.packageVersion,
+    digest.slice(0, 12),
+    status === "demo" ? "DEMO" : ui.reviewStatus[status],
+    date,
+    path,
+  ].join(" · ");
+  // The validator guarantees a single acyclic path. Follow transitions even if the array was reordered.
+  const steps = [];
+  let step = w.steps.find((s) => s.id === w.startStepId);
+  while (step) {
+    steps.push(step);
+    const next = step.onConfirmed;
+    step =
+      next.kind === "step"
+        ? w.steps.find((s) => s.id === next.stepId)
+        : undefined;
+  }
+  return (
+    <>
+      <section className="sheet">
+        {m.workflows.length > 1 && status !== "withdrawn" && (
+          <label>
+            Workflow to print
+            <select value={w.id} onChange={(e) => setSelected(e.target.value)}>
+              {m.workflows.map((flow) => (
+                <option key={flow.id} value={flow.id}>
+                  {flow.title[locale]}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <button type="button" onClick={() => window.print()}>
+          Print sheet
+        </button>
+      </section>
+      {createPortal(
+        <table className="print-sheet">
+          <thead>
+            <tr>
+              <td>
+                <strong>{identity}</strong>
+                {!reviewed && (
+                  <strong className="print-warning">
+                    UNREVIEWED — not checked against the device
+                  </strong>
+                )}
+                {status === "unreviewed" && <div>{ui.unreviewedWarning}</div>}
+                {status === "demo" && <div>{ui.demo}</div>}
+                {status === "withdrawn" && (
+                  <div>Withdrawn. Do not use this guide.</div>
+                )}
+                <div>
+                  Match the exact model and variant. Stop if what you see
+                  differs.
+                </div>
+              </td>
+            </tr>
+          </thead>
+          <tbody>
+            {m.panels.map((p) => {
+              const controls = m.controls.filter((c) => c.panelId === p.id);
+              return (
+                <tr key={p.id}>
+                  <td>
+                    <h2>{p.label[locale]}</h2>
+                    <div className="print-panel">
+                      <div
+                        className="print-diagram"
+                        style={{ maxWidth: (90 * p.width) / p.height + "mm" }}
+                      >
+                        <img
+                          src={entry.base + p.asset}
+                          alt={p.alt[locale]}
+                          width={p.width}
+                          height={p.height}
+                        />
+                        {controls.map((c, i) => (
+                          <b
+                            key={c.id}
+                            style={{
+                              left: (c.bounds.x + c.bounds.w / 2) * 100 + "%",
+                              top: (c.bounds.y + c.bounds.h / 2) * 100 + "%",
+                            }}
+                          >
+                            {i + 1}
+                          </b>
+                        ))}
+                      </div>
+                      <ol>
+                        {controls.map((c) => (
+                          <li key={c.id}>
+                            <strong>{c.label[locale]}</strong> ·{" "}
+                            {c.location[locale]}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+            {status !== "withdrawn" && (
+              <>
+                <tr>
+                  <td>
+                    <h2>{w.title[locale]}</h2>
+                    {w.prerequisites.map((p, i) => (
+                      <p key={i}>{p[locale]}</p>
+                    ))}
+                  </td>
+                </tr>
+                {steps.map((s, i) => (
+                  <tr key={s.id}>
+                    <td className="print-step">
+                      <strong>
+                        {i + 1}. {s.instruction[locale]}
+                      </strong>
+                      <div>
+                        Expected observation: {s.expectedObservation[locale]}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </>
+            )}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>{identity} · Stop if what you see differs.</td>
+            </tr>
+          </tfoot>
+        </table>,
+        document.body,
+      )}
+    </>
+  );
+}

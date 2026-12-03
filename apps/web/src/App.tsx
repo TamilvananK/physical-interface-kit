@@ -3,9 +3,10 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import type { PID } from "../../../packages/schema/types.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import index from "./generated/catalog.json";
-import reviewIndex from "../../../registry/reviews/index.json";
+import { reviewStatus } from "./reviewStatus.ts";
 import { Panel, Sources } from "./Panel.tsx";
 import { Guide } from "./Guide.tsx";
+import { PrintSheet } from "./PrintSheet.tsx";
 import { ui } from "./strings.ts";
 import "./style.css";
 
@@ -17,29 +18,22 @@ import { UpdateBanner, GuideActivityContext, type GuideActivity } from "./offlin
 const entries = index as Entry[];
 const categories = [...new Set(entries.map(({ manifest }) => manifest.device.category))].sort();
 const Editor = lazy(() => import("./editor/Editor.tsx"));
-const reviews: Readonly<Record<string, { status: string }>> = reviewIndex;
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
 
 function DeviceStatus({
   manifest,
   digest,
 }: Pick<Entry, "manifest" | "digest">) {
-  const status = reviews[digest]?.status;
-  const reviewLabel =
-    status === "source-reviewed" ||
-    status === "device-tested" ||
-    status === "withdrawn"
-      ? ui.reviewStatus[status]
-      : ui.reviewStatus.unreviewed;
+  const status = reviewStatus({manifest, digest});
   return (
     <div className="notice">
       <span aria-hidden="true">◇</span>
-      {manifest.device.category === "demo" ? (
+      {status === "demo" ? (
         ui.demo
       ) : (
         <>
-          <strong>{reviewLabel}</strong>
-          {reviewLabel === ui.reviewStatus.unreviewed && ui.unreviewedWarning}
+          <strong>{ui.reviewStatus[status]}</strong>
+          {status === "unreviewed" && ui.unreviewedWarning}
         </>
       )}
     </div>
@@ -152,6 +146,7 @@ function Detail({
           ))}
         </div>
         <aside>
+          <PrintSheet entry={entry} />
           <section className="sheet">
             <h2>{ui.guides}</h2>
             <p>{catalogUi.compareLabel}</p>
@@ -252,7 +247,7 @@ export function App() {
   );
   const detail = entry && hash === route(entry.manifest);
   const withdrawn = entry && isWithdrawn(entry);
-  const review = entry && reviews[entry.digest]?.status;
+  const review = entry && reviewStatus(entry);
   const blocked = Boolean(
     withdrawn ||
     review === "withdrawn" ||

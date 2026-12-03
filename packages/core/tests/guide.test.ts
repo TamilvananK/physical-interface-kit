@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 import type { PID } from "../../schema/types.ts";
 import { createSession, reduce, type GuideEvent } from "../src/guide.ts";
 const manifest = fixture as PID;

@@ -18,3 +18,7 @@ For the default CSS colors, a relative-luminance calculation gave ink, muted tex
 **Evidence boundary.** The external reviewer ran the Chromium keyboard/axe smoke for A–C. The same agent that implemented the software reviewed the code at D and ran the DOM keyboard test. Browser launch failed locally at D. There is no independent D accessibility review, screen-reader user study or conformance certification. [C review](milestone-reports/C.md) · [D results](milestone-reports/D.md)
 
 For an accessibility issue, tell the owner the route, input method, browser/assistive technology if you wish, action and observed result. A device serial or personal image is unnecessary.
+
+While a step awaits confirmation, the guide requests a screen wake lock when the page is visible. A polite inline announcement reports a held lock. Pausing, stopping, completing or leaving the guide releases it. The guide still accepts observations if the browser declines.
+
+**Print sheet** on a detail page opens the browser print dialog. Choose the workflow first when the device has several. Numbered markers match a text directory of labels and positions. Black-on-white headings identify the exact package and its review status. Each step keeps its instruction and expected observation together. Print headers and footers identify the sheet if larger text or paper settings spill onto another page.

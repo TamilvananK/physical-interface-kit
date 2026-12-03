@@ -6,7 +6,7 @@ import {
   keyOf,
 } from "../src/catalog.ts";
 import { restoreProgress } from "../src/progress.ts";
-import sample from "../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import sample from "../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 import type { PID } from "../../schema/types.ts";
 const m = sample as PID;
 const first = { manifest: m, aliases: ["Paper One"] },

@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { chromium, expect, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { build, preview } from "vite";
-import sample from "../../registry/devices/demo.example.practice-panel/0.1.0/device.json" with { type: "json" };
+import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 import type { Entry } from "../../packages/catalog-tools/registry.ts";
 
 export async function updateSmoke() {

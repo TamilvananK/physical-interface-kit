@@ -20,7 +20,7 @@ afterEach(async () => {
 });
 it("rejects changed evidence even when the manifest still validates", async () => {
   await appendFile(
-    join(root, "devices/demo.example.practice-panel/0.1.0/ATTRIBUTION.md"),
+    join(root, "devices/demo.example.practice-panel/0.1.1/ATTRIBUTION.md"),
     "Changed attribution.",
   );
   await expect(loadCatalog(root)).rejects.toMatchObject({
@@ -34,7 +34,24 @@ it("rejects a package that has no catalog-controlled demo pin", async () => {
   });
 });
 
-const identity = "demo.example.practice-panel/0.1.0";
+const identity = "demo.example.practice-panel/0.1.1";
+it("rejects a safe stop with dangling evidence before admitting the package", async () => {
+  const path = join(root, "devices", identity, "device.json");
+  const m = JSON.parse(await readFile(path, "utf8"));
+  m.workflows[0].safeStop = {
+    text: { en: "Stop here." },
+    sourceRefs: ["missing"],
+  };
+  await writeFile(path, JSON.stringify(m));
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [
+      expect.objectContaining({
+        code: "E_SOURCE",
+        path: "/workflows/0/safeStop/sourceRefs/0",
+      }),
+    ],
+  });
+});
 it("rejects duplicate logical versions under different directories", async () => {
   await cp(
     join(root, "devices", identity),
@@ -57,7 +74,7 @@ it("requires an independent review for a non-demo package", async () => {
 });
 it("marks only the exact revoked version and serves its withdrawal feed", async () => {
   const value = [
-    { deviceId: "demo.example.practice-panel", packageVersion: "0.1.0" },
+    { deviceId: "demo.example.practice-panel", packageVersion: "0.1.1" },
   ];
   await writeFile(join(root, "withdrawals.json"), JSON.stringify(value));
   const result = await loadCatalog(root);

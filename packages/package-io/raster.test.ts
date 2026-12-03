@@ -2,7 +2,7 @@ import { it, expect } from "vitest";
 import sharp from "sharp";
 import { inspectRaster } from "./raster.ts";
 const original =
-  "registry/devices/demo.example.practice-panel/0.1.0/assets/front.png";
+  "registry/devices/demo.example.practice-panel/0.1.1/assets/front.png";
 it.each(["png", "jpeg", "webp"] as const)(
   "accepts a static %s matching its extension and dimensions",
   async (format) => {

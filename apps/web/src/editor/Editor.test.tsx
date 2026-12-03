@@ -96,7 +96,7 @@ it("authors three regions and two steps, saves, exports and imports into a fresh
     fill(label, value);
   click("Panel and controls");
   const original = await readFile(
-    "registry/devices/demo.example.practice-panel/0.1.0/assets/front.png",
+    "registry/devices/demo.example.practice-panel/0.1.1/assets/front.png",
   );
   const photo = await sharp(original).withMetadata().jpeg().toBuffer();
   fireEvent.change(screen.getByLabelText("Add panel image"), {

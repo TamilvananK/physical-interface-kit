@@ -2,7 +2,7 @@ import { expect, type Browser } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import { preview } from "vite";
-import sample from "../../registry/devices/demo.example.practice-panel/0.1.0/device.json" with { type: "json" };
+import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 
 export async function stoppedOriginSmoke(browser: Browser) {
   const context = await browser.newContext();
@@ -146,6 +146,14 @@ export async function offlineSmoke(
     ).toBeVisible();
     await library();
     await expect(page.getByText("Verified saved version")).toBeVisible();
+    const kept = await page.evaluate(() => navigator.storage.persisted());
+    await expect(
+      page.getByText(
+        kept
+          ? "Saved guides: kept by the browser."
+          : /Saved guides may be removed by the browser/,
+      ),
+    ).toBeVisible();
     await page.screenshot({
       path: "test-results/screens/offline-library-375.png",
       fullPage: true,

@@ -16,6 +16,10 @@
 * {
   box-sizing: border-box;
 }
+.stop-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 body {
   margin: 0;
   color: var(--ink);

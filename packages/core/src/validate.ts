@@ -35,7 +35,7 @@ export function validate(value: unknown): Issue[] {
       code = "E_LIMIT";
     else if (path.includes("/bounds")) code = "E_BOUNDS";
     else if (path.endsWith("/asset")) code = "E_ASSET";
-    else if (path.includes("/sourceIds")) code = "E_SOURCE";
+    else if (path.includes("/sourceIds") || path.includes("/sourceRefs")) code = "E_SOURCE";
     else if (path.includes("/locales") || e.keyword === "propertyNames")
       code = "E_LOCALE";
     return { code, path, message: e.message ?? "Invalid PID field." };

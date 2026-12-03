@@ -18,13 +18,17 @@ import { progressKey } from "./offline/shell.ts";
 import { allowSession } from "./offline/withdrawals.ts";
 import { Panel, Sources } from "./Panel.tsx";
 import { ui } from "./strings.ts";
+import { ScreenAwake } from "./ScreenAwake.tsx";
+import { MismatchHelp } from "./MismatchHelp.tsx";
 
 export function Guide({
   m,
   w,
   base,
   entry,
+  previewDigest,
 }: {
+  previewDigest?: (() => Promise<string>) | undefined;
   entry?: Entry;
   m: PID;
   w: Workflow;
@@ -206,6 +210,7 @@ export function Guide({
       {active && (
         <div className="columns">
           <section className="sheet guide-actions">
+            <ScreenAwake />
             <h2>{ui.expected}</h2>
             <p className="observation">{t(s.expectedObservation)}</p>
             <h3>{ui.focus}</h3>
@@ -307,7 +312,16 @@ export function Guide({
       )}
       {!active && !before && !paused && (
         <section className="sheet">
-          {session.status === "mismatch-stopped" && <p>{ui.mismatchHelp}</p>}
+          {session.status === "mismatch-stopped" && (
+            <MismatchHelp
+              m={m}
+              w={w}
+              step={s}
+              number={history.length + 1}
+              entry={entry}
+              previewDigest={previewDigest}
+            />
+          )}
           <h2>{ui.summary}</h2>
           {history.length ? (
             <ol>

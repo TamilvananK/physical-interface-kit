@@ -489,6 +489,9 @@
           "required": [
             "kind"
           ]
+        },
+        "ifDifferent": {
+          "$ref": "#/$defs/stopHelp"
         }
       },
       "required": [
@@ -562,6 +565,9 @@
           "items": {
             "$ref": "#/$defs/step"
           }
+        },
+        "safeStop": {
+          "$ref": "#/$defs/stopHelp"
         }
       },
       "required": [
@@ -573,6 +579,31 @@
         "initialState",
         "startStepId",
         "steps"
+      ]
+    },
+    "stopHelp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "text",
+        "sourceRefs"
       ]
     }
   }

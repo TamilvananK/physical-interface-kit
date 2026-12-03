@@ -8,7 +8,9 @@ import { Guide } from "../Guide.tsx";
 export function Preview({
   m,
   urls,
+  previewDigest,
 }: {
+  previewDigest?: () => Promise<string>;
   m: PID;
   urls: ReadonlyMap<string, string>;
 }) {
@@ -42,7 +44,7 @@ export function Preview({
         </select>
       </label>
       {w ? (
-        <Guide key={w.id} m={m} w={w} base={urls} />
+        <Guide key={w.id} m={m} w={w} base={urls} previewDigest={previewDigest} />
       ) : (
         m.panels.map((p) => <Panel key={p.id} m={m} p={p} base={urls} />)
       )}

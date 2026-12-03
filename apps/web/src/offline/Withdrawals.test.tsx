@@ -8,7 +8,7 @@ import {
   within,
 } from "@testing-library/react";
 import { App } from "../App.tsx";
-import sample from "../../../../registry/devices/demo.example.practice-panel-x/0.1.0/device.json";
+import sample from "../../../../registry/devices/demo.example.practice-panel-x/0.1.1/device.json";
 
 afterEach(() => {
   cleanup();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 import type { PID } from "../../schema/types.ts";
 import { validate } from "../src/validate.ts";
 import { createSession, reduce } from "../src/guide.ts";

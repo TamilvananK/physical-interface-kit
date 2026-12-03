@@ -12,6 +12,7 @@ Fill both columns with yes, no or unknown. For a step, check both its action and
 
 | Control or step | Manual pages | Matches device? | Matches manual? | Evidence / differences |
 | --- | --- | --- | --- | --- |
+| Mismatch help · Does the cited text specify what to do if the actual display or lights differ during either workflow? Record the exact page and conditions before proposing device-specific wording. | 12, 16, 17, 31 | | | Open. Existing citations establish control meanings and selections. The preview uses the generic stop message. |
 | Control · Power. Turns on the control panel. | 16 | | | |
 | Control · Start/Pause. Starts a wash or pauses one in progress. Leave it untouched in these exercises. | 16 | | | |
 | Control · Program. Selects the wash program. During selection the program lamp and number identify the choice. | 16, 17 | | | |

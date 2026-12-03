@@ -4,7 +4,7 @@ import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { expect, it, afterEach, vi } from "vitest";
 import { MapEditor, rectangle } from "./MapEditor.tsx";
 import type { PID } from "../../../../packages/schema/types.ts";
-import example from "../../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import example from "../../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();

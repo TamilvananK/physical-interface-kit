@@ -1,4 +1,5 @@
 export const catalogUi = {
+  genericStop: "Stop here. Don't press more buttons to force the expected result. Check the exact model label and the manufacturer's manual, or ask a qualified person.",
   updateAvailable: "A new version is available.",
   finishUpdate: "Reload to finish the update",
   reload: "Reload",

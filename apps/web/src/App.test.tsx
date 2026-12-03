@@ -9,7 +9,7 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App.tsx";
-import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.0/device.json";
+import fixture from "../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 
 afterEach(() => {
   cleanup();
