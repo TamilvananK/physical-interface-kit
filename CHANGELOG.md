@@ -11,6 +11,7 @@ Local release candidate for PID schema 0.1.0. Both fictional guides advance to p
 - The category filter lists only categories present in the compiled catalog, alphabetically after **All categories**.
 - The local library displays storage usage, quota and saved package sizes in B, KiB, MiB or GiB.
 - Guides can keep the screen awake during observation. Device detail pages offer printable workflow sheets with numbered controls, exact identity and review status.
+- Print sheets use a white page background and larger diagrams, with black-and-white number badges at control corners so the printed labels stay visible.
 - A mismatch stops the guide and displays cited help or conservative generic guidance. Readers can preview and copy a local diagnostic note or download it as text.
 - The first successful offline save can request persistent storage. The library reports the browser's retention decision.
 - The registry reader now checks packaged images for embedded metadata. Copying a catalog package into the editor enforces its size limits while downloading. The detail page links to each package’s own attribution.

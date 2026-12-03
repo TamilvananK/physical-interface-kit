@@ -6,6 +6,7 @@ import { preview } from "vite";
 import { offlineSmoke, stoppedOriginSmoke } from "./offline.ts";
 import { editorSmoke } from "./editor.ts";
 import { updateSmoke } from "./update.ts";
+import { checkPrintBadges } from "./print.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 
 let interruptImage = false,
@@ -223,6 +224,12 @@ try {
     await expect(
       page.getByRole("heading", { name: "Panel or guide unavailable" }),
     ).toBeVisible();
+    // emulateMedia changes the rules but leaves the viewport at screen width.
+    // A4 with the sheet's two 12 mm margins has 186 mm of printable width.
+    await page.setViewportSize({
+      width: Math.round((186 * 96) / 25.4),
+      height: 1032,
+    });
     for (const version of [
       sample.device.id + "/" + sample.packageVersion,
       "demo.example.practice-panel-x/" + sample.packageVersion,
@@ -242,7 +249,18 @@ try {
       ).toBeVisible();
       await expect(page.locator("nav")).toBeHidden();
       await expect(sheet.locator("thead")).toContainText(version);
-      const pdf = await page.pdf({ format: "A4", displayHeaderFooter: false });
+      for (const element of ["html", "body", "#root"]) {
+        await expect(page.locator(element)).toHaveCSS(
+          "background-color",
+          "rgb(255, 255, 255)",
+        );
+      }
+      await checkPrintBadges(sheet, version);
+      const pdf = await page.pdf({
+        format: "A4",
+        printBackground: true,
+        displayHeaderFooter: false,
+      });
       assert.equal(
         pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length,
         1,

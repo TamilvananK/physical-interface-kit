@@ -3,12 +3,15 @@
 }
 @page {
   margin: 12mm;
+  background: white;
 }
 @media print {
-  :root {
+  html:root {
     color-scheme: light;
   }
-  body {
+  html:root,
+  html body,
+  #root {
     background: white;
     color: black;
   }
@@ -57,6 +60,9 @@
   .print-step {
     break-inside: avoid;
   }
+  .print-sheet .print-step {
+    padding-block: 0.6mm;
+  }
   .print-warning {
     display: block;
     font-size: 15pt;
@@ -64,11 +70,24 @@
   }
   .print-panel {
     display: grid;
-    grid-template-columns: 32% 1fr;
+    grid-template-columns: 35% minmax(0, 1fr);
     align-items: start;
     gap: 4mm;
   }
+  .print-panel.landscape {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2mm;
+  }
+  .print-panel.landscape ol {
+    column-count: 2;
+    column-gap: 8mm;
+  }
+  .print-panel li {
+    break-inside: avoid;
+  }
   .print-diagram {
+    --badge-half-width: 1.9mm;
+    --badge-height: 2.8mm;
     position: relative;
     width: 100%;
     margin: auto;
@@ -81,10 +100,15 @@
   }
   .print-diagram b {
     position: absolute;
-    transform: translate(-50%, -50%);
-    font-size: 8pt;
-    padding: 0 1pt;
-    border: 1px solid black;
+    transform: translate(-50%, -100%);
+    width: calc(2 * var(--badge-half-width));
+    height: var(--badge-height);
+    display: grid;
+    place-content: center;
+    font:
+      bold 7pt/1 Arial,
+      sans-serif;
+    border: 0.5pt solid black;
     background: white;
     color: black;
     print-color-adjust: exact;

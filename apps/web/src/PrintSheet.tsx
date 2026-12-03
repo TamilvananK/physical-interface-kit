@@ -91,14 +91,22 @@ export function PrintSheet({ entry }: { entry: Entry }) {
           <tbody>
             {m.panels.map((p) => {
               const controls = m.controls.filter((c) => c.panelId === p.id);
+              const landscape = p.width >= p.height;
+              const maxHeightMm = landscape ? 80 : 132;
               return (
                 <tr key={p.id}>
                   <td>
                     <h2>{p.label[locale]}</h2>
-                    <div className="print-panel">
+                    <div
+                      className={
+                        landscape ? "print-panel landscape" : "print-panel"
+                      }
+                    >
                       <div
                         className="print-diagram"
-                        style={{ maxWidth: (90 * p.width) / p.height + "mm" }}
+                        style={{
+                          maxWidth: (maxHeightMm * p.width) / p.height + "mm",
+                        }}
                       >
                         <img
                           src={entry.base + p.asset}
@@ -110,8 +118,8 @@ export function PrintSheet({ entry }: { entry: Entry }) {
                           <b
                             key={c.id}
                             style={{
-                              left: (c.bounds.x + c.bounds.w / 2) * 100 + "%",
-                              top: (c.bounds.y + c.bounds.h / 2) * 100 + "%",
+                              left: `clamp(var(--badge-half-width), ${c.bounds.x * 100}%, calc(100% - var(--badge-half-width)))`,
+                              top: `max(var(--badge-height), ${c.bounds.y * 100}%)`,
                             }}
                           >
                             {i + 1}
