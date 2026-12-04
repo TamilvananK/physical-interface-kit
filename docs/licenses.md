@@ -23,6 +23,10 @@ aom 3.15.3, archive 3.8.11, cairo 1.18.6, cgif 0.5.4, exif 0.6.26, expat 2.11.0,
 | [T65SKSF4Z 0.1.0](../registry/devices/lg.t65sksf4z/0.1.0/ATTRIBUTION.md) | assets/front.png | 1200 × 470 | 34890 | 483677ef5871ce13eb212b1f6c6409fc12446e171d706b79f1fd40a299c7479a | CC-BY-4.0 |
 | [183INV CAN 0.1.0](../registry/devices/voltas.183inv-can/0.1.0/ATTRIBUTION.md) | assets/front.png | 680 × 1480 | 37969 | ff5b2607ea79d027b1c94356636a175eb64e6e354a3895257726f34df9d0e35b | CC-BY-4.0 |
 
+## App icons
+
+The panel motif is original artwork by Physical Interface Kit contributors, licensed under CC BY 4.0. The SVG favicon is the source for the 32 px favicon, 180 px Apple touch icon, 192 px and 512 px app icons, and the inset 512 px maskable icon. Regenerate the PNGs with `node scripts/generate-icons.mjs`. [Source artwork and icons](../apps/web/install/icons/)
+
 ## Documentation artwork
 
 The [architecture diagram](architecture.svg) is an original hand-drawn SVG by Physical Interface Kit contributors, licensed under CC BY 4.0.

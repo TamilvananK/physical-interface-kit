@@ -115,6 +115,14 @@ async function asset(request) {
     await (await caches.open(shell)).put(request.url, response.clone());
   return response;
 }
+async function installResource(request, path) {
+  // Stable URLs belong to this worker's verified revision, even while another waits.
+  if (await caches.has(shell)) {
+    const hit = await (await caches.open(shell)).match(url(path), immutable);
+    if (hit) return hit;
+  }
+  return fetch(request, { integrity: build.integrity[path], redirect: "error" });
+}
 async function packageFile(request, digest) {
   const key = "pik-package:" + scope + ":" + digest;
   if (await caches.has(key)) {
@@ -149,6 +157,11 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || !request.url.startsWith(scope)) return;
   const target = new URL(request.url);
   const path = target.pathname.slice(new URL(scope).pathname.length);
+  if ((path === "manifest.webmanifest" || path.startsWith("icons/")) &&
+      Object.hasOwn(build.integrity, path)) {
+    event.respondWith(installResource(request, path));
+    return;
+  }
   if (request.mode === "navigate") {
     event.respondWith(navigate(request, target, path));
     return;

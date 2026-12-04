@@ -19,6 +19,16 @@ npm run dev
 
 Open the local address printed by Vite and select **Inspect panel**. Choose **Identify the panel controls**, confirm the model and variant, then start. Try **My observation differs** to stop the session. Reloading an active public guide pauses it. To resume, recheck the label and the last confirmed state. The panel illustration is an original static drawing.
 
+## Install as an app
+
+Open the production site over HTTPS, or use the localhost production preview for testing. “Physical Interface Kit” and its home-screen label “Panel Kit” are working names until the owner chooses the public name.
+
+- **Android Chrome:** Open the browser menu and choose **Install app**. On versions with **Install and create shortcut**, choose **Install** there. [Chrome help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
+- **iPhone Safari:** Choose **Share → Add to Home Screen**. Enable **Open as Web App** if offered, then tap **Add**. [Safari guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+- **Desktop Chrome or Edge:** Select the install icon in the address bar and confirm.
+
+Open the catalog from the new icon once while online so its worker can cache the shell. In that window, choose **Save offline** for each guide you want to use when disconnected.
+
 ## Save a guide offline
 
 Run `npm run build` and `npm run preview`. Open the local production preview, select the exact panel and choose **Save offline**. Wait for **Verified and saved offline** before disconnecting. **Library** shows the saved version, its last review and the available export and removal actions. The browser can check withdrawals when it reconnects.
@@ -73,6 +83,8 @@ Keep `index.html`, `sw.js` and the withdrawal feed revalidatable. Long-lived imm
 After serving the new build on the same origin and path, return to the tab. When **A new version is available.** appears, choose **Reload** to load its catalog. Each other open tab offers **Reload to finish the update** and can continue until its reader is ready. Reloading a public guide pauses it. To resume the same package version and digest, confirm the exact model, variant and current state. Save an editor draft before reloading a local preview.
 
 For the first upgrade from a build that predates the banner, close all tabs for this app once the replacement worker is installed, then reopen the app. This lets the waiting worker activate and preserves saved packages and drafts.
+
+Serve `manifest.webmanifest` beside `index.html` as `application/manifest+json`. Copy the entire `icons/` directory with it and allow these stable URLs to revalidate. The installed window uses the same in-app navigation and **Reload** banner as the browser tab.
 
 ## Two-minute local walkthrough
 

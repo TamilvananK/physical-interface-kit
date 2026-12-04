@@ -1,5 +1,7 @@
 # Local data
 
+Home-screen installation reads the manifest and icons from the same static origin. The app does not record installations, send an install event or request any additional permissions.
+
 The browser loads the built-in catalog, JavaScript, CSS and diagram from its local static origin. The browser keeps public guide progress in local storage under the app scope, package digest and workflow ID. A reload replays the recorded step IDs and times and requires model and state confirmation before resuming. The label text you type stays in the form. Completion, stop and restart clear that workflow’s progress. The application requests no camera, microphone, account or serial number. The CLI reads the package directory supplied on its command line.
 
 The production service worker caches the app shell. Choosing **Save offline** writes the manifest, attribution and panel images to this origin’s Cache Storage, then verifies their digest. **Remove saved version** deletes that package and its saved workflow progress. The app requests the same-origin withdrawal list on public navigation, reconnect, focus and before an online guide starts or resumes. It remembers withdrawn IDs and versions locally so a later offline visit can honor a known withdrawal.

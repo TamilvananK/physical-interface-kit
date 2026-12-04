@@ -1,5 +1,7 @@
+import manifest from "../install/manifest.webmanifest?raw";
+
 export const ui = {
-  name: "Physical Interface Kit",
+  name: JSON.parse(manifest).name as string,
   skip: "Skip to content",
   catalog: "Panel catalog",
   editor: "Editor",

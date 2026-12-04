@@ -1,23 +1,12 @@
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { shellFiles, viteManifest } from "../apps/web/shell-files.mjs";
 
-const output = "apps/web/dist";
-const manifest = JSON.parse(
-  await readFile(join(output, ".vite/manifest.json"), "utf8"),
-);
-const files = new Set(["index.html"]);
-function collect(key) {
-  const chunk = manifest[key];
-  if (files.has(chunk.file)) return;
-  files.add(chunk.file);
-  for (const css of chunk.css ?? []) files.add(css);
-  for (const dependency of chunk.imports ?? []) collect(dependency);
-}
-collect("index.html");
+const output = new URL("../apps/web/dist/", import.meta.url);
+const files = await shellFiles(output, await viteManifest(output));
 let bytes = 0;
 for (const name of files)
-  bytes += gzipSync(await readFile(join(output, name))).length;
+  bytes += gzipSync(await readFile(new URL(name, output))).length;
 console.log(
   "Initial shell: " +
     bytes +

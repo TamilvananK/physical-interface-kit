@@ -112,3 +112,13 @@ Lint, typecheck, all 149 tests in 26 files, catalog validation (four packages) a
 **2026-12-04 · Print follow-up.** The external reviewer passed the Chromium and axe suite at `0b215fc` and found obscured LG labels and a cream background in the A4 PDF. The LG diagram now spans the printable width above its directory. The Voltas remote prints beside its directory at 132 mm tall. A geometry check at A4 content width found zero intersections between the 29 corner badges or with any mapped control. The extended Chromium check verifies white page backgrounds, badge placement and numbering, and one A4 page per device with background graphics enabled. PDF verification for this revision awaits the reviewer.
 
 Lint, typecheck, all 149 tests, catalog validation (four packages) and build passed locally. The initial shell was 135.17 KiB gzip.
+
+## 2026-12-04 · Home-screen installation
+
+The owner reported that `27263a7` passed the external Chromium, axe and A4 print checks. This follow-up adds a standalone web app manifest and original panel icons. The browser handles installation. The app's navigation, copied links and update banner use the same routes in an installed window.
+
+Lint, typecheck, all 151 tests in 27 files, validation of four catalog packages and the production build passed locally. Core branch coverage was 96.31%. The shell measured **154,893 bytes (151.26 KiB) gzip**, including 16,075 bytes for the manifest and all six icon files. The budget is 250 KiB.
+
+A loopback preview under `/tools/panels/` served the manifest as `application/manifest+json`. All ten shell responses matched the worker’s SHA-256 records. The five PNGs contained only image header, pixel data and end chunks. The maskable icon's artwork fits inside the 204.8 px safe radius.
+
+The worker harness served the active revision's manifest and artwork offline while another revision waited. The new Chromium e2e checks installability through CDP, inspects the scoped shell cache and reloads offline. That browser run awaits the external reviewer. Installation from an Android, iPhone or desktop home screen has not been manually verified for this revision.

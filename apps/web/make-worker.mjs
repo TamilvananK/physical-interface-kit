@@ -2,27 +2,18 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { shellFiles, viteManifest } from "./shell-files.mjs";
 const dist = process.argv[2]
   ? pathToFileURL(resolve(process.argv[2]) + sep)
   : new URL("dist/", import.meta.url);
-const manifest = JSON.parse(
-  await readFile(new URL(".vite/manifest.json", dist), "utf8"),
-);
+const manifest = await viteManifest(dist);
 const catalog = JSON.parse(
   await readFile(
     new URL("src/generated/catalog.json", import.meta.url),
     "utf8",
   ),
 );
-const shell = new Set(["index.html"]);
-function collect(key) {
-  const chunk = manifest[key];
-  if (shell.has(chunk.file)) return;
-  shell.add(chunk.file);
-  for (const css of chunk.css ?? []) shell.add(css);
-  for (const dep of chunk.imports ?? []) collect(dep);
-}
-collect("index.html");
+const shell = await shellFiles(dist, manifest);
 const assets = Object.values(manifest).flatMap((c) => [
   c.file,
   ...(c.css ?? []),
@@ -40,7 +31,7 @@ const packages = Object.fromEntries(
 const source = await readFile(new URL("worker.js", import.meta.url), "utf8");
 const integrity = Object.fromEntries(
   await Promise.all(
-    [...shell].map(async (path) => {
+    shell.map(async (path) => {
       const hash = createHash("sha256")
         .update(await readFile(new URL(path, dist)))
         .digest("base64");
@@ -57,7 +48,7 @@ await writeFile(
   "const build=" +
     JSON.stringify({
       revision,
-      shell: [...shell],
+      shell,
       integrity,
       assets,
       packages,

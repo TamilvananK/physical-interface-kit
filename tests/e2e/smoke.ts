@@ -6,6 +6,7 @@ import { preview } from "vite";
 import { offlineSmoke, stoppedOriginSmoke } from "./offline.ts";
 import { editorSmoke } from "./editor.ts";
 import { updateSmoke } from "./update.ts";
+import { installSmoke } from "./install.ts";
 import { checkPrintBadges } from "./print.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 
@@ -276,6 +277,7 @@ try {
     );
     await context.close();
     await editorSmoke(browser, origin);
+    await installSmoke();
     await updateSmoke();
     await stoppedOriginSmoke(browser);
     await offlineSmoke(

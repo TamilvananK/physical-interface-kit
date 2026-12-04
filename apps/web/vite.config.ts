@@ -1,5 +1,6 @@
 import { defineConfig, type UserConfig } from "vite";
 import { extname } from "node:path";
+import { readFile } from "node:fs/promises";
 import { loadCatalog } from "../../packages/catalog-tools/registry.ts";
 
 const mime: Record<string, string> = {
@@ -12,10 +13,16 @@ const mime: Record<string, string> = {
 };
 export default defineConfig(async (): Promise<UserConfig> => {
   const { files } = await loadCatalog();
+  const app = JSON.parse(await readFile(new URL("./install/manifest.webmanifest", import.meta.url), "utf8"));
   return {
     base: "./",
     build: { manifest: true, license: { fileName: "THIRD-PARTY-LICENSES.md" } },
-    publicDir: false,
+    publicDir: "install",
+    define: {
+      "import.meta.env.VITE_APP_NAME": JSON.stringify(app.name),
+      "import.meta.env.VITE_APP_SHORT_NAME": JSON.stringify(app.short_name),
+      "import.meta.env.VITE_THEME_COLOR": JSON.stringify(app.theme_color),
+    },
     plugins: [
       {
         name: "production-content-policy",

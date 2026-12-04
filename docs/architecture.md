@@ -29,6 +29,12 @@ The catalog compiler reads a directory under `registry/devices/<id>/<version>/`.
 
 The guide reducer accepts explicit observations. The public player stores a replayable sequence for pause/resume and rechecks the exact label and current state. Editor preview uses the same panel and player with local blob URLs. Saving a draft, exporting or reopening a ZIP stays on the contributor side of the review boundary. [Architecture decisions](adr/0001-architecture.md) · [Review policy](verification-policy.md)
 
+### Installing under a subpath
+
+Vite copies the contents of `apps/web/install/` beside the built index. The web app manifest supplies both working names and a stable app ID. Its relative start URL and scope follow the host directory, including deployments below the origin root. The app keeps its header, back links and versioned hash routes in the standalone window.
+
+The worker installs the manifest and six icon files in the same SHA-256-checked batch as the HTML, boot JavaScript and CSS. Requests for these stable icon and manifest URLs read the active revision's cache while an update waits. The gzip budget uses that same list of shell files. Device packages still require a separate verified save.
+
 ### Updating an open tab
 
 The active worker serves its complete cached shell on ordinary reloads. A newer worker installs its integrity-checked boot files in a separate revision cache and waits. In a controlled tab, `offline/shell.ts` detects an already-waiting worker or an installation that finishes later. It checks on load, when the tab becomes visible and every 15 minutes while visible, with at least a minute between network checks.

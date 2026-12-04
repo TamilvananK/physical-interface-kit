@@ -83,12 +83,14 @@ function harness() {
   };
 
   function revisionWorker(revision: string, html = "index.html") {
-    const shell = ["index.html", "assets/main-" + revision + ".js"];
+    const shell = ["index.html", "assets/main-" + revision + ".js", "manifest.webmanifest", "icons/panel.png"];
     files.set(new URL(shell[0]!, scope).href, new TextEncoder().encode(html));
     files.set(
       new URL(shell[1]!, scope).href,
       new TextEncoder().encode(shell[1]!),
     );
+    for (const path of shell.slice(2))
+      files.set(new URL(path, scope).href, new TextEncoder().encode(path + revision));
     const listeners = new Map<string, (e: WorkerEvent) => void>();
     class Client {}
     const skipWaiting = vi.fn(async () => {});
@@ -119,7 +121,7 @@ function harness() {
             integrity(files.get(new URL(path, scope).href)!),
           ]),
         ),
-        assets: shell.slice(1),
+        assets: [shell[1]],
         packages: Object.fromEntries(
           [...pkg.files.keys()].map((p) => [base + p, pkg.digest]),
         ),
@@ -176,6 +178,23 @@ it("waits for an explicit activation request from a same-origin client", async (
   expect(worker.skipWaiting).not.toHaveBeenCalled();
   await worker.message(request, origin, worker.client);
   expect(worker.skipWaiting).toHaveBeenCalledOnce();
+});
+
+it("serves the active install artwork and manifest offline while a new build waits", async () => {
+  const env = harness();
+  const active = env.revisionWorker("first");
+  await active.lifecycle("install");
+  await active.lifecycle("activate");
+  const waiting = env.revisionWorker("second");
+  await waiting.lifecycle("install");
+  env.online(false);
+  for (const path of ["manifest.webmanifest", "icons/panel.png"]) {
+    expect(await (await active.serve(path))?.text()).toBe(path + "first");
+  }
+  await waiting.lifecycle("activate");
+  for (const path of ["manifest.webmanifest", "icons/panel.png"]) {
+    expect(await (await waiting.serve(path))?.text()).toBe(path + "second");
+  }
 });
 
 it("serves a scoped shell and explicitly verified package after network loss", async () => {

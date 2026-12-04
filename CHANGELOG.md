@@ -5,6 +5,7 @@
 Local release candidate for PID schema 0.1.0. Both fictional guides advance to package 0.1.1 with cited mismatch help. The LG and Voltas packages remain unreviewed at 0.1.0.
 
 - Explore two labeled Practice Panel variants, compare the exact model, and follow an observation guide with explicit mismatch and resume checks.
+- Install the catalog from the browser and open it in a standalone window. The offline shell includes the web app manifest and original panel icons.
 - Author a local definition using a sanitized image, keyboard or numeric mapping, source references and state-linked steps. Validate, export and re-import a bounded ZIP. Edits and imports open unreviewed.
 - Save a version, verify its bytes, export or remove it from the local library. The worker retains a complete prior shell across updates. Known withdrawals block new sessions.
 - Open tabs announce a waiting build. **Reload** switches the requesting tab to the new catalog. Each other tab offers its own reload, and a saved public guide resumes after label and state confirmation.
