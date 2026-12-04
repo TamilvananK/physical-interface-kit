@@ -6,6 +6,7 @@ import type {
 } from "../../../packages/schema/types.ts";
 import { project } from "../../../packages/core/src/geometry.ts";
 import { ui } from "./strings.ts";
+import { Disclosure } from "./Disclosure.tsx";
 
 export function Sources({ m, ids }: { m: PID; ids: string[] }) {
   return (
@@ -36,11 +37,13 @@ export function Panel({
   p,
   base,
   focus,
+  collapseDirectory = false,
 }: {
   m: PID;
   p: PanelData;
   base: string | ReadonlyMap<string, string>;
   focus?: string[];
+  collapseDirectory?: boolean;
 }) {
   const controls = m.controls.filter((c) => c.panelId === p.id);
   const [selected, select] = useState(
@@ -49,6 +52,18 @@ export function Panel({
   const [zoom, setZoom] = useState(false);
   const t = (v: Localized) => v[m.device.defaultLocale];
   const current = controls.find((c) => c.id === selected);
+  const directory = (
+    <ul className="control-list">
+      {controls.map((c, i) => (
+        <li key={c.id}>
+          <button aria-pressed={selected === c.id} onClick={() => select(c.id)}>
+            <b>{i + 1}</b>
+            <span><strong>{t(c.label)}</strong><small>{t(c.location)}</small></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <section className="panel-section" aria-label={t(p.label)}>
       <div className="plate-head">
@@ -98,23 +113,9 @@ export function Panel({
           })}
         </div>
       </div>
-      <h3>{ui.controls}</h3>
-      <ul className="control-list">
-        {controls.map((c, i) => (
-          <li key={c.id}>
-            <button
-              aria-pressed={selected === c.id}
-              onClick={() => select(c.id)}
-            >
-              <b>{i + 1}</b>
-              <span>
-                <strong>{t(c.label)}</strong>
-                <small>{t(c.location)}</small>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {collapseDirectory
+        ? <Disclosure title={ui.controls}>{directory}</Disclosure>
+        : <><h3>{ui.controls}</h3>{directory}</>}
       {current && (
         <div className="meaning" aria-live="polite">
           <strong>{t(current.label)}</strong>

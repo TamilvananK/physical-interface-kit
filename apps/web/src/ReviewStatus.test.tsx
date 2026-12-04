@@ -31,7 +31,7 @@ afterEach(() => {
 
 it("labels each catalog card by category and digest-bound registry status", () => {
   render(<App />);
-  const [demo, unreviewed, reviewed] = screen.getAllByRole("article");
+  const [unreviewed, reviewed, demo] = screen.getAllByRole("article");
   expect(within(demo!).getByText(/fictional device/)).toBeTruthy();
   expect(within(unreviewed!).getByText("Unreviewed")).toBeTruthy();
   expect(within(reviewed!).getByText("Source-reviewed")).toBeTruthy();
@@ -66,7 +66,7 @@ it.each(["detail", "guide", "unavailable"])(
     if (page === "guide") {
       expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
       expect(
-        screen.getByRole("link", { name: "Return to panel catalog" }),
+        screen.getByRole("link", { name: "Open the panel." }),
       ).toBeTruthy();
     }
   },

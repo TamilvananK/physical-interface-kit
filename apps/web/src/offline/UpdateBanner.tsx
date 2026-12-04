@@ -11,6 +11,9 @@ export function UpdateBanner({ activity, reloadPage = reload }: {
   reloadPage?: () => void;
 }) {
   const [update, setUpdate] = useState<ShellUpdate>(null);
+  useEffect(() => {
+    if (update) window.dispatchEvent(new Event("pik-shell-update"));
+  }, [update]);
   const apply = useRef<() => void>(undefined);
   useEffect(() => {
     const registration = registerShell();

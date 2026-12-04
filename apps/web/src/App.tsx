@@ -1,10 +1,11 @@
 import { catalogUi } from "./catalog-strings.ts";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useId, useEffect, useState } from "react";
 import type { PID } from "../../../packages/schema/types.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import index from "./generated/catalog.json";
 import { reviewStatus } from "./reviewStatus.ts";
 import { Panel, Sources } from "./Panel.tsx";
+import { Disclosure, useNarrowScreen } from "./Disclosure.tsx";
 import { Guide } from "./Guide.tsx";
 import { PrintSheet } from "./PrintSheet.tsx";
 import { ui } from "./strings.ts";
@@ -20,28 +21,43 @@ const categories = [...new Set(entries.map(({ manifest }) => manifest.device.cat
 const Editor = lazy(() => import("./editor/Editor.tsx"));
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
 
-function DeviceStatus({
-  manifest,
-  digest,
-}: Pick<Entry, "manifest" | "digest">) {
-  const status = reviewStatus({manifest, digest});
+function DeviceStatus({ entry, compact = false, warningId }: {
+  entry: Entry; compact?: boolean; warningId?: string;
+}) {
+  const status = reviewStatus(entry);
+  const narrow = useNarrowScreen();
+  const id = useId();
+  if (status === "unreviewed" && compact && narrow) {
+    return (
+      <details className="notice compact-notice">
+        <summary aria-describedby={warningId ?? id}><strong>Unreviewed</strong> · Contributor preview · Why?</summary>
+        <p id={warningId ?? id}>{ui.unreviewedWarning}</p>
+      </details>
+    );
+  }
   return (
     <div className="notice">
-      <span aria-hidden="true">◇</span>
-      {status === "demo" ? (
-        ui.demo
-      ) : (
-        <>
-          <strong>{ui.reviewStatus[status]}</strong>
-          {status === "unreviewed" && ui.unreviewedWarning}
-        </>
-      )}
+      {status === "demo" ? ui.demo : <div>
+        <strong>{ui.reviewStatus[status]}</strong>
+        {status === "unreviewed" && <p id={warningId}>{ui.unreviewedWarning}</p>}
+      </div>}
     </div>
   );
 }
 
 function Thumbnail({ entry }: { entry: Entry }) {
   const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    if (!missing) return;
+    // The preview server can go away briefly during a build switch.
+    const retry = () => setMissing(false);
+    window.addEventListener("pik-shell-update", retry);
+    window.addEventListener("focus", retry);
+    return () => {
+      window.removeEventListener("pik-shell-update", retry);
+      window.removeEventListener("focus", retry);
+    };
+  }, [missing]);
   const panel = entry.manifest.panels[0]!;
   return missing ? (
     <p className="thumbnail-missing">{catalogUi.thumbnailUnavailable}</p>
@@ -53,14 +69,59 @@ function Thumbnail({ entry }: { entry: Entry }) {
     />
   );
 }
+function CatalogGroup({ title, entries, practice = false }: {
+  title: string; entries: Entry[]; practice?: boolean;
+}) {
+  const id = useId();
+  if (!entries.length) return null;
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      {practice && <p>Try these fictional guides without operating an appliance.</p>}
+      <div className="catalog-grid">
+        {entries.map(entry => {
+          const m = entry.manifest;
+          return (
+            <article key={route(m)} className="catalog-card">
+              <Thumbnail key={String(navigator.onLine)} entry={entry} />
+              <div className="catalog-data">
+                <p className="kicker">{m.device.manufacturer}</p>
+                <h3>{m.device.model}</h3>
+                <p>{m.device.variant} · v{m.packageVersion}</p>
+                <DeviceStatus entry={entry} compact />
+                {isWithdrawn(entry) ? <p>{catalogUi.withdrawnCard}</p> :
+                  reviewStatus(entry) === "unreviewed" && <p>{catalogUi.locked}</p>}
+                <p className="facts">{ui.counts(m.panels.length, m.controls.length, m.workflows.length)}</p>
+                <a className="primary" href={route(m)}>{ui.open} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function LockedHelp({ entry, linkToPanel = false }: { entry: Entry; linkToPanel?: boolean }) {
+  return <>
+    <p>A reviewer still needs to check these steps on the actual device. The guides unlock when the owner or reviewer records that check in the registry.</p>
+    <p>{linkToPanel && <a href={route(entry.manifest)}>Open the panel. </a>}
+      You can read the controls, print a sheet marked UNREVIEWED, or save the panel offline.</p>
+    <p>Contributor tool · <a href={"#/editor/" + entry.manifest.device.id + "/" + entry.manifest.packageVersion}>{ui.previewLink}</a></p>
+  </>;
+}
+
 function Catalog({ unknown }: { unknown: boolean }) {
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("");
-  const matches = searchCatalog(entries, query, category);
+  const matches = searchCatalog(entries, query, category).sort((a, b) =>
+    a.manifest.device.manufacturer.localeCompare(b.manifest.device.manufacturer, "en") ||
+    a.manifest.device.model.localeCompare(b.manifest.device.model, "en"),
+  );
 
   return (
     <>
-      <h1>{ui.catalog}</h1>
+      <h1>{ui.catalogHeading}</h1>
       <p className="intro">{ui.intro}</p>
       {unknown && <p role="status">{catalogUi.unknownLabel}</p>}
       <div className="catalog-filters">
@@ -92,33 +153,8 @@ function Catalog({ unknown }: { unknown: boolean }) {
       <p>
         <a href="#/contribute">{catalogUi.contributeMissing}</a>
       </p>
-      {matches.map((entry) => {
-        const { manifest: m, digest } = entry;
-        return (
-          <article key={route(m)} className="catalog-card">
-            <Thumbnail key={String(navigator.onLine)} entry={entry} />
-            <div className="catalog-data">
-              <p className="kicker">{m.device.manufacturer}</p>
-              <h2>{m.device.model}</h2>
-              <p>
-                {m.device.variant} · v{m.packageVersion}
-              </p>
-              <DeviceStatus manifest={m} digest={digest} />
-              {isWithdrawn(entry) && <p>{catalogUi.withdrawnCard}</p>}
-              <p className="facts">
-                {ui.counts(
-                  m.panels.length,
-                  m.controls.length,
-                  m.workflows.length,
-                )}
-              </p>
-              <a className="primary" href={route(m)}>
-                {ui.open} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-        );
-      })}
+      <CatalogGroup title="Appliances" entries={matches.filter(e => e.manifest.device.category !== "demo")} />
+      <CatalogGroup title="Practice panels (fictional)" entries={matches.filter(e => e.manifest.device.category === "demo")} practice />
     </>
   );
 }
@@ -135,55 +171,42 @@ function Detail({
   return (
     <>
       <p className="kicker">{ui.details}</p>
-      <h1>{m.device.model}</h1>
+      <h1 aria-describedby={reviewStatus(entry) === "unreviewed" ? "device-warning" : undefined}>{m.device.model}</h1>
       <p className="identity">
         {m.device.manufacturer} · {m.device.variant} · v{m.packageVersion}
       </p>
+      <section className="sheet guides-card">
+        <h2>{ui.guides}</h2>
+        {blocked ? (
+          reviewStatus(entry) === "unreviewed" && !isWithdrawn(entry)
+            ? <><strong>{catalogUi.locked}</strong><LockedHelp entry={entry} /></>
+            : <p>{catalogUi.noSessions}</p>
+        ) : m.workflows.map(w => (
+          <a key={w.id} className="guide-link" href={route(m) + "/guide/" + w.id}>
+            {w.title[m.device.defaultLocale]} <span aria-hidden="true">→</span>
+          </a>
+        ))}
+        <p>{catalogUi.compareLabel} <a href="#/identify">{catalogUi.unknownModel}</a></p>
+      </section>
       <div className="columns detail">
         <div>
-          {m.panels.map((p) => (
-            <Panel key={p.id} p={p} m={m} base={base} />
-          ))}
+          {m.panels.map(p => <Panel key={p.id} p={p} m={m} base={base} collapseDirectory />)}
         </div>
-        <aside>
+        <div>
           <PrintSheet entry={entry} />
-          <section className="sheet">
-            <h2>{ui.guides}</h2>
-            <p>{catalogUi.compareLabel}</p>
-            <p>
-              <a href="#/identify">{catalogUi.unknownModel}</a>
-            </p>
-            {blocked ? (
-              <p>{catalogUi.noSessions}</p>
-            ) : (
-              m.workflows.map((w) => (
-                <a
-                  className="guide-link"
-                  key={w.id}
-                  href={route(m) + "/guide/" + w.id}
-                >
-                  {w.title[m.device.defaultLocale]}{" "}
-                  <span aria-hidden="true">→</span>
-                </a>
-              ))
-            )}
-          </section>
-          {!blocked && <SaveOffline entry={entry} online={online} />}
+          {!isWithdrawn(entry) && reviewStatus(entry) !== "withdrawn" && <SaveOffline entry={entry} online={online} />}
           <CopyLink hash={route(m)} />
           <section className="sheet">
-            <h2>{ui.sources}</h2>
-            <Sources m={m} ids={m.sources.map((s) => s.id)} />
-            <p>
-              <a href={base + "ATTRIBUTION.md"}>{ui.credit}</a>
-            </p>
-            <a href={base + "device.json"}>{ui.package}</a>
-            <p>
-              <a href={"#/editor/" + m.device.id + "/" + m.packageVersion}>
-                {entry.status === "unreviewed" ? ui.previewLink : ui.editCopy}
-              </a>
-            </p>
+            <Disclosure title={ui.sources}>
+              <Sources m={m} ids={m.sources.map(s => s.id)} />
+            </Disclosure>
+            <Disclosure title="Attribution">
+              <p><a href={base + "ATTRIBUTION.md"}>{ui.credit}</a></p>
+              <a href={base + "device.json"}>{ui.package}</a>
+            </Disclosure>
+            {!blocked && <p><a href={"#/editor/" + m.device.id + "/" + m.packageVersion}>{ui.editCopy}</a></p>}
           </section>
-        </aside>
+        </div>
       </div>
     </>
   );
@@ -193,8 +216,17 @@ export function App() {
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
     const change = () => setHash(window.location.hash);
+    const keyboard = () => { document.documentElement.dataset.keyboard = "true"; };
+    const pointer = () => { delete document.documentElement.dataset.keyboard; };
+    window.addEventListener("keydown", keyboard, true);
+    window.addEventListener("pointerdown", pointer, true);
     window.addEventListener("hashchange", change);
-    return () => window.removeEventListener("hashchange", change);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("keydown", keyboard, true);
+      window.removeEventListener("pointerdown", pointer, true);
+      pointer();
+    };
   }, []);
   const home = ["", "#", "#/", "#/identify"].includes(hash);
   const library = hash === "#/library",
@@ -275,6 +307,7 @@ export function App() {
     const heading = document.querySelector<HTMLElement>("h1");
     heading?.setAttribute("tabindex", "-1");
     heading?.focus();
+    if (detail || home) document.documentElement.scrollTop = 0;
   }, [hash, entry, home, detail, w, editor, library, contribute]);
   return (
     <>
@@ -318,7 +351,7 @@ export function App() {
           <p role="alert">{catalogUi.withdrawnVersion}</p>
         )}
         {entry && (detail || w) && (
-          <DeviceStatus manifest={entry.manifest} digest={entry.digest} />
+          <DeviceStatus entry={entry} compact={!!detail} warningId="device-warning" />
         )}
         {!home && (
           <a className="back" href={w && entry ? route(entry.manifest) : "#/"}>
@@ -343,6 +376,11 @@ export function App() {
           <SavedPanel key={entry.digest} entry={entry} online={online}>
             <Detail entry={entry} online={online} blocked={blocked} />
           </SavedPanel>
+        ) : w && entry && blocked && !withdrawn && review === "unreviewed" ? (
+          <>
+            <h1 aria-describedby="device-warning">{catalogUi.locked}</h1>
+            <LockedHelp entry={entry} linkToPanel />
+          </>
         ) : w && entry && !blocked ? (
           <SavedPanel key={entry.digest} entry={entry} online={online}>
             <Guide

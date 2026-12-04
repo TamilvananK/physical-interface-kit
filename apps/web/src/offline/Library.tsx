@@ -169,11 +169,11 @@ export function Library({ entries }: { entries: Entry[] }) {
       <h1>{catalogUi.libraryTitle}</h1>
       <p>{catalogUi.staleNotice}</p>
       <p>{usage}</p>
-      <p>
+      {!!rows?.length && <p>
         {kept
           ? "Saved guides: kept by the browser."
           : "Saved guides may be removed by the browser if space runs low or the site isn't used for a while."}
-      </p>
+      </p>}
       <p role="status">{message}</p>
       {rows?.length === 0 && <p>{catalogUi.emptyLibrary}</p>}
       {rows?.map(({ entry, bytes, intact }) => {

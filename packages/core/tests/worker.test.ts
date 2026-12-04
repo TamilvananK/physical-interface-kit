@@ -77,7 +77,7 @@ function harness() {
     data?: unknown;
     origin?: string;
     source?: object | null;
-    request?: { url: string; method: string; cache: string; mode: string };
+    request?: { url: string; method: string; cache: string; mode: string; destination: string };
     waitUntil?: (p: Promise<void>) => void;
     respondWith?: (p: Promise<Response>) => void;
   };
@@ -112,7 +112,7 @@ function harness() {
       caches,
       URL,
       Request,
-      fetch: (input: { url: string }) => network(input.url),
+      fetch: network,
       build: {
         shell,
         integrity: Object.fromEntries(
@@ -122,6 +122,7 @@ function harness() {
           ]),
         ),
         assets: [shell[1]],
+        panelIntegrity: { [base + pkg.manifest.panels[0]!.asset]: integrity(pkg.files.get(pkg.manifest.panels[0]!.asset)!) },
         packages: Object.fromEntries(
           [...pkg.files.keys()].map((p) => [base + p, pkg.digest]),
         ),
@@ -137,10 +138,10 @@ function harness() {
       });
       await task;
     }
-    function serve(path: string, mode = "cors", cache = "default") {
+    function serve(path: string, mode = "cors", cache = "default", destination = "") {
       let response: Promise<Response> | undefined;
       listeners.get("fetch")!({
-        request: { url: new URL(path, scope).href, method: "GET", mode, cache },
+        request: { url: new URL(path, scope).href, method: "GET", mode, cache, destination },
         respondWith: (p) => {
           response = p;
         },
@@ -195,6 +196,27 @@ it("serves the active install artwork and manifest offline while a new build wai
   for (const path of ["manifest.webmanifest", "icons/panel.png"]) {
     expect(await (await waiting.serve(path))?.text()).toBe(path + "second");
   }
+});
+
+it("serves an image to the active shell while an update waits, even if Cache Storage rejects the lookup", async () => {
+  const env = harness();
+  const active = env.revisionWorker("A");
+  await active.lifecycle("install");
+  await active.lifecycle("activate");
+  await env.revisionWorker("B").lifecycle("install");
+  const asset = pkg.manifest.panels[0]!.asset;
+  const path = base + asset;
+  vi.spyOn(env.caches, "has").mockRejectedValueOnce(Error("Cache unavailable"));
+  expect(new Uint8Array(await (await active.serve(path, "no-cors", "no-store", "image"))!.arrayBuffer()))
+    .toEqual(new Uint8Array(pkg.files.get(asset)!));
+  env.files.set(new URL(path, scope).href, new Uint8Array([0]));
+  await expect(active.serve(path, "no-cors")).rejects.toThrow("Integrity mismatch");
+  env.files.set(new URL(path, scope).href, new Uint8Array(pkg.files.get(asset)!));
+  await saveVersion(entry, scope, env.caches, env.network);
+  env.online(false);
+  const saved = await active.serve(path, "no-cors", "no-store", "image");
+  expect(new Uint8Array(await saved!.arrayBuffer())).toEqual(new Uint8Array(pkg.files.get(asset)!));
+  expect(active.serve(path, "cors", "no-store")).toBeUndefined();
 });
 
 it("serves a scoped shell and explicitly verified package after network loss", async () => {

@@ -123,14 +123,30 @@ async function installResource(request, path) {
   }
   return fetch(request, { integrity: build.integrity[path], redirect: "error" });
 }
-async function packageFile(request, digest) {
+async function savedPackageFile(request, digest) {
   const key = "pik-package:" + scope + ":" + digest;
   if (await caches.has(key)) {
     const cache = await caches.open(key);
     if (await cache.match(url(".offline-ready"))) {
-      const hit = await cache.match(request);
-      if (hit) return hit;
+      const hit = await cache.match(request.url, immutable);
+      if (hit?.ok && !hit.redirected) return hit;
     }
+  }
+}
+async function packageFile(request, digest, path) {
+  try {
+    const hit = await savedPackageFile(request, digest);
+    if (hit) return hit;
+  } catch {
+    // An unreadable optional cache must not block the network path.
+  }
+  if (Object.hasOwn(build.panelIntegrity, path)) {
+    // An img initiates a no-cors embed. Read our own pinned image directly,
+    // even when the server has switched builds under this active worker.
+    return fetch(new Request(request.url, {
+      mode: "same-origin", redirect: "error", cache: "no-cache",
+      integrity: build.panelIntegrity[path], signal: request.signal,
+    }));
   }
   return fetch(request);
 }
@@ -141,7 +157,7 @@ async function navigate(request, target, path) {
   }
   try {
     const digest = build.packages[path];
-    if (typeof digest === "string") return await packageFile(request, digest);
+    if (typeof digest === "string") return await packageFile(request, digest, path);
     return await fetch(request);
   } catch (error) {
     const index = await cachedIndex();
@@ -168,8 +184,8 @@ self.addEventListener("fetch", (event) => {
   }
   if (path.startsWith("assets/")) event.respondWith(asset(request));
   else if (
-    request.cache !== "no-store" &&
+    (request.destination === "image" || request.cache !== "no-store") &&
     typeof build.packages[path] === "string"
   )
-    event.respondWith(packageFile(request, build.packages[path]));
+    event.respondWith(packageFile(request, build.packages[path], path));
 });

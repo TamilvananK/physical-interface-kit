@@ -66,7 +66,23 @@ export async function updateSmoke() {
       );
       const firstBundle = await entryScript(page);
       assert(firstBundle);
+      const network = await context.newCDPSession(passive);
+      await network.send("Network.enable");
+      await network.send("Network.setCacheDisabled", { cacheDisabled: true });
+      const servedImages = new Set<string>();
+      passive.on("response", response => {
+        if (response.fromServiceWorker() && response.ok() &&
+            response.request().resourceType() === "image" && response.url().includes("/catalog/"))
+          servedImages.add(response.url());
+      });
       await passive.goto(origin);
+      async function checkBuildAThumbnails() {
+        await expect.poll(() => passive.locator(".catalog-card img").evaluateAll(
+          images => images.filter(img => (img as HTMLImageElement).naturalWidth > 0).length,
+        )).toBe(3);
+        expect(servedImages.size).toBe(3);
+      }
+      await checkBuildAThumbnails();
       await passive.getByRole("searchbox").fill("LG 6.5 kg top load");
       await expect(passive.getByRole("article")).toHaveCount(0);
       const reload = (tab: Page) =>
@@ -98,10 +114,13 @@ export async function updateSmoke() {
       ).toContainText(
         "Reloading pauses the guide. To resume, re-confirm the current state and exact label.",
       );
+      servedImages.clear();
       await passive.reload();
       await expect(
         passive.getByText("A new version is available."),
       ).toBeVisible();
+      expect(await entryScript(passive)).toBe(firstBundle);
+      await checkBuildAThumbnails();
       await passive.getByRole("searchbox").fill("LG 6.5 kg top load");
       await expect(passive.getByRole("article")).toHaveCount(0);
       assert.deepEqual(

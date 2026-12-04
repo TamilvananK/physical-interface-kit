@@ -29,19 +29,23 @@ const packages = Object.fromEntries(
   ),
 );
 const source = await readFile(new URL("worker.js", import.meta.url), "utf8");
-const integrity = Object.fromEntries(
-  await Promise.all(
-    shell.map(async (path) => {
+async function hashes(paths) {
+  return Object.fromEntries(
+    await Promise.all(paths.map(async (path) => {
       const hash = createHash("sha256")
         .update(await readFile(new URL(path, dist)))
         .digest("base64");
       return [path, "sha256-" + hash];
-    }),
-  ),
-);
+    })),
+  );
+}
+const integrity = await hashes(shell);
+const panelIntegrity = await hashes(catalog.flatMap(e =>
+  e.manifest.panels.map(p => e.base + p.asset),
+));
 const revision = createHash("sha256")
   .update(source)
-  .update(JSON.stringify({ integrity, assets, packages }))
+  .update(JSON.stringify({ integrity, assets, packages, panelIntegrity }))
   .digest("hex");
 await writeFile(
   new URL("sw.js", dist),
@@ -52,6 +56,7 @@ await writeFile(
       integrity,
       assets,
       packages,
+      panelIntegrity,
     }) +
     ";\n" +
     source,

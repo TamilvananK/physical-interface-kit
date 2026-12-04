@@ -8,6 +8,7 @@ import { editorSmoke } from "./editor.ts";
 import { updateSmoke } from "./update.ts";
 import { installSmoke } from "./install.ts";
 import { checkPrintBadges } from "./print.ts";
+import { phoneSmoke } from "./phone.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 
 let interruptImage = false,
@@ -116,7 +117,7 @@ try {
     await mkdir("docs/screenshots", { recursive: true });
     await page.goto(origin);
     await expect(
-      page.getByRole("heading", { name: "Panel catalog" }),
+      page.getByRole("heading", { name: "Follow your panel one step at a time" }),
     ).toBeVisible();
     await expect(
       page.getByText("Demo — fictional device, not operating instructions"),
@@ -276,6 +277,7 @@ try {
         ".",
     );
     await context.close();
+    await phoneSmoke(browser, origin);
     await editorSmoke(browser, origin);
     await installSmoke();
     await updateSmoke();

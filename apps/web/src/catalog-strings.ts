@@ -20,6 +20,7 @@ export const catalogUi = {
     "Compare the full model and variant above with the printed model label. Include its suffix.",
   unknownModel: "Wrong or unknown model",
   noSessions: "This version is unavailable for guide sessions.",
+  locked: "Guides locked until checked",
   feedUnavailable:
     "Withdrawal check unavailable. Reconnect before starting an online guide.",
   libraryTitle: "Local library",

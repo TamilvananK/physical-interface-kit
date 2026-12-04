@@ -122,3 +122,17 @@ Lint, typecheck, all 151 tests in 27 files, validation of four catalog packages 
 A loopback preview under `/tools/panels/` served the manifest as `application/manifest+json`. All ten shell responses matched the worker’s SHA-256 records. The five PNGs contained only image header, pixel data and end chunks. The maskable icon's artwork fits inside the 204.8 px safe radius.
 
 The worker harness served the active revision's manifest and artwork offline while another revision waited. The new Chromium e2e checks installability through CDP, inspects the scoped shell cache and reloads offline. That browser run awaits the external reviewer. Installation from an Android, iPhone or desktop home screen has not been manually verified for this revision.
+
+## UX batch after external site review
+
+**2026-12-05.** The external reviewer passed the full installability and Chromium suite at `8325c2f`. In a separate desktop and 375 × 812 review, they found missing catalog images in a tab with a waiting update. Direct requests for the same images returned HTTP 200.
+
+The old package route awaited a Cache Storage read before contacting the network. A rejected read ended the image request there. The image component then kept showing its failure message. The worker harness reproduced that failure. The reviewer's status-0 trace did not identify the browser exception in their tab. The active worker now uses its verified saved copy when available and can fetch the image directly from the same origin, checking the bytes against its own build. A waiting update or a return to the tab also gives failed thumbnails another chance to load.
+
+A local production preview under `/tools/panels/` served all four images through the generated worker's fetch handler in Node. Both demo PNGs decoded at 1200 × 600, the washer at 1200 × 470 and the remote at 680 × 1480. The harness also checked a saved image offline and rejected changed network bytes.
+
+Appliances appear before the fictional practice group. On a detail page the first guide link or lock explanation follows the device identity. An unreviewed panel can be inspected, printed or saved offline. Its guide deep link explains the required device check and offers no Start control. On phones, native disclosures keep the directory and evidence within reach without putting them ahead of the guide.
+
+Lint, typecheck, all **156 tests in 27 files**, catalog validation (four packages) and the production build exited 0. Core branch coverage was 96.31%. The shell measured **156,156 bytes (152.50 KiB) gzip** against the 250 KiB limit.
+
+Chromium and axe verification for this batch awaits external review. The browser checks cover decoded thumbnails with a waiting build, phone layout and focus, keyboard disclosure toggling, and light and dark catalog scans. A tab still controlled by an earlier worker picks up the routing fix when the user activates the update with **Reload**.

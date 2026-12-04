@@ -10,6 +10,9 @@ Local release candidate for PID schema 0.1.0. Both fictional guides advance to p
 - Save a version, verify its bytes, export or remove it from the local library. The worker retains a complete prior shell across updates. Known withdrawals block new sessions.
 - Open tabs announce a waiting build. **Reload** switches the requesting tab to the new catalog. Each other tab offers its own reload, and a saved public guide resumes after label and state confirmation.
 - The category filter lists only categories present in the compiled catalog, alphabetically after **All categories**.
+- Appliance cards come first. Device pages show guides after the model and variant and explain how unreviewed guides unlock. On phones, readers can expand the control directory, sources and attribution.
+- During an update, the active worker can fetch its pinned panel image if the saved copy is unavailable. The catalog retries missing thumbnails when it learns of the new build.
+- The search field and print selector fit narrow cards. The browser theme follows the light or dark page colour, and the library shows its storage retention message after a version is saved.
 - The local library displays storage usage, quota and saved package sizes in B, KiB, MiB or GiB.
 - Guides can keep the screen awake during observation. Device detail pages offer printable workflow sheets with numbered controls, exact identity and review status.
 - Print sheets use a white page background and larger diagrams, with black-and-white number badges at control corners so the printed labels stay visible.

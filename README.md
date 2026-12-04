@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite and select **Inspect panel**. Choose **Identify the panel controls**, confirm the model and variant, then start. Try **My observation differs** to stop the session. Reloading an active public guide pauses it. To resume, recheck the label and the last confirmed state. The panel illustration is an original static drawing.
+Open the local address printed by Vite. Under **Practice panels (fictional)**, select **Inspect panel** on the Practice Panel card. In **Available guides**, choose **Identify the panel controls**, confirm the model and variant, then start. Try **My observation differs** to stop the session. Reloading an active public guide pauses it. To resume, recheck the label and the last confirmed state.
 
 ## Install as an app
 
@@ -88,7 +88,7 @@ Serve `manifest.webmanifest` beside `index.html` as `application/manifest+json`.
 
 ## Two-minute local walkthrough
 
-1. Search for **Practice Panel X** and compare the suffix and **Studio 01-X** against the printed fictional plate. Try the unsuffixed model at confirmation and observe that Start stays disabled.
+1. The appliance cards appear first. **Guides locked until checked** means you can inspect the controls, print an unreviewed sheet or save the panel offline while it awaits review. To try a session, search for **Practice Panel X**, open its guide and compare the suffix and **Studio 01-X** against the fictional plate. Try the unsuffixed model and observe that Start stays disabled.
 2. On the detail page choose **Print sheet** for a paper copy of the diagram, directory and selected workflow. Confirm the exact label to start the interactive guide. A supported browser can keep the screen on while you compare the rectangular key with its expected mark. Choose **My observation differs** to stop, read the cited help and inspect the note before choosing **Copy what happened**.
 3. Choose **Edit a local copy**, change a control label, validate and export. Import the ZIP in a fresh profile and see the changed label in Preview with an unreviewed status. Validate the original directory independently with the CLI above.
 4. Save the public guide and wait for verification. Check the library for the browser's storage retention decision. Disconnect, reopen the saved version and re-confirm the state before resuming. [Milestone D evidence](docs/milestone-reports/D.md)

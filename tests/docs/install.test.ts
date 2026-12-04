@@ -1,9 +1,18 @@
+// @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import sharp from "sharp";
 
 const root = "apps/web/install";
+it("declares separate browser theme colours and uses the manifest default in light mode", () => {
+  const html = new DOMParser().parseFromString(readFileSync("apps/web/index.html", "utf8"), "text/html");
+  const tags = Array.from(html.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'));
+  expect(tags.map(tag => [tag.getAttribute("media"), tag.content])).toEqual([
+    ["(prefers-color-scheme: light)", "%VITE_THEME_COLOR%"],
+    ["(prefers-color-scheme: dark)", "#18221f"],
+  ]);
+});
 it("describes a standalone app with a local launch URL and local icons", async () => {
   const source = readFileSync(join(root, "manifest.webmanifest"), "utf8");
   const manifest = JSON.parse(source);

@@ -31,7 +31,7 @@ export async function editorSmoke(browser: Browser, origin: string) {
     page.on("request", (r) => loaded.push(r.url()));
     await page.goto(origin);
     await expect(
-      page.getByRole("heading", { name: "Panel catalog" }),
+      page.getByRole("heading", { name: "Follow your panel one step at a time" }),
     ).toBeVisible();
     assert(!loaded.some((s) => /\/Editor-.*\.js/.test(s)));
     await page.getByRole("link", { name: "Editor", exact: true }).click();

@@ -48,7 +48,7 @@ export function PrintSheet({ entry }: { entry: Entry }) {
   }
   return (
     <>
-      <section className="sheet">
+      <section className="sheet print-options">
         {m.workflows.length > 1 && status !== "withdrawn" && (
           <label>
             Workflow to print

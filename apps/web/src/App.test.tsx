@@ -2,6 +2,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import {
   cleanup,
+  fireEvent,
   render,
   screen,
   waitFor,
@@ -15,6 +16,18 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
+it("retries failed catalog thumbnails when a replacement build becomes available", () => {
+  window.history.replaceState(null, "", "#/");
+  vi.stubGlobal("fetch", async () => Response.json([]));
+  render(<App />);
+  const card = within(screen.getAllByRole("article")[0]!);
+  const image = card.getByRole("img");
+  const source = image.getAttribute("src");
+  fireEvent.error(image);
+  expect(card.getByText("Panel image unavailable")).toBeTruthy();
+  fireEvent(window, new Event("pik-shell-update"));
+  expect(card.getByRole("img").getAttribute("src")).toBe(source);
+});
 it("offers only categories present in the catalog, in stable order", async () => {
   window.history.replaceState(null, "", "#/");
   vi.stubGlobal("fetch", async () => Response.json([]));
@@ -23,6 +36,13 @@ it("offers only categories present in the catalog, in stable order", async () =>
   expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual([
     "All categories", "demo", "remote", "washer",
   ]);
+  expect(screen.getAllByRole("article").map((card) => within(card).getByRole("heading").textContent))
+    .toEqual(["T65SKSF4Z", "183INV CAN", "Practice Panel", "Practice Panel X"]);
+  expect(screen.getByRole("region", { name: "Practice panels (fictional)" })).toBeTruthy();
+  expect(screen.getByRole("heading", {level: 1}).textContent).toBe("Follow your panel one step at a time");
+  const search = screen.getByRole("searchbox", { name: "Search catalog" });
+  expect(search.getAttribute("placeholder")).toBe("Manufacturer, model or alias");
+  expect(document.title).toMatch(/^Panel catalog · /);
 });
 it("follows the generated catalog, verifies the variant and completes by keyboard", async () => {
   const user = userEvent.setup();
@@ -131,19 +151,58 @@ it.each([
     await user.type(screen.getByRole("searchbox"), alias);
     const card = within(screen.getByRole("article"));
     expect(card.getByText("Unreviewed")).toBeTruthy();
+    expect(card.getByText("Guides locked until checked")).toBeTruthy();
     expect(card.getByRole("heading", { name: model })).toBeTruthy();
     await user.click(card.getByRole("link", { name: /Inspect panel/ }));
     expect(
       await screen.findByRole("link", { name: "Open contributor preview" }),
     ).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Save offline" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Save offline" })).toBeTruthy();
+    expect(screen.getByText(/A reviewer still needs to check these steps/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
     window.location.hash = "#/device/" + guide;
     expect(
       await screen.findByRole("heading", {
-        name: "Panel or guide unavailable",
+        name: "Guides locked until checked",
       }),
     ).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
     window.history.replaceState(null, "", "#/");
   },
 );
+
+it.each([true, false])("puts guides before the panel and adapts disclosures (narrow=%s)", async narrow => {
+  vi.stubGlobal("matchMedia", () => ({ matches: narrow, addEventListener() {}, removeEventListener() {} }));
+  vi.stubGlobal("fetch", async () => Response.json([]));
+  const route = "#/device/lg.t65sksf4z/0.1.0";
+  window.history.replaceState(null, "", route);
+  const user = userEvent.setup();
+  const { container } = render(<App />);
+  const heading = screen.getByRole("heading", { name: "T65SKSF4Z" });
+  expect(document.activeElement).toBe(heading);
+  expect(document.getElementById(heading.getAttribute("aria-describedby")!)?.textContent)
+    .toContain("Do not use this draft");
+  const guides = screen.getByRole("heading", { name: "Available guides" });
+  const panel = screen.getByRole("region", { name: "Panel illustration" });
+  expect(guides.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const sections = Array.from(container.querySelectorAll<HTMLDetailsElement>("details.disclosure"));
+  expect(sections.map(el => el.querySelector("summary")?.textContent)).toEqual([
+    "Control directory", "Source evidence", "Attribution",
+  ]);
+  expect(sections.every(el => el.open === !narrow)).toBe(true);
+  if (narrow) {
+    const summary = sections[0]!.querySelector("summary")!;
+    // user-event does not synthesize a summary click from Enter. Playwright covers native keys.
+    await user.click(summary);
+    expect(sections[0]!.open).toBe(true);
+    await user.click(summary);
+    expect(sections[0]!.open).toBe(false);
+    expect(container.querySelector(".compact-notice")).toBeTruthy();
+  }
+  expect(screen.getByLabelText("Workflow to print").closest(".print-options")).toBeTruthy();
+  window.location.hash = route + "/guide/select-normal";
+  await screen.findByRole("heading", { name: "Guides locked until checked" });
+  expect(container.querySelector(".compact-notice")).toBeNull();
+  expect(container.querySelector("#device-warning")?.closest("details")).toBeNull();
+  window.history.replaceState(null, "", "#/");
+});

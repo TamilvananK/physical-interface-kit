@@ -13,6 +13,7 @@ import catalog from "../generated/catalog.json";
 import * as store from "./store.ts";
 import * as shell from "./shell.ts";
 import * as withdrawals from "./withdrawals.ts";
+import { catalogUi } from "../catalog-strings.ts";
 
 afterEach(() => {
   cleanup();
@@ -41,9 +42,8 @@ it.each(["granted", "already kept", "denied", "unsupported", "error"])(
     vi.spyOn(withdrawals, "refreshWithdrawals").mockResolvedValue(undefined);
     const entry = (catalog as Entry[])[0]!;
     const library = render(<Library entries={[entry]} />);
-    await screen.findByText(
-      kept ? /Saved guides: kept/ : /may be removed by the browser/,
-    );
+    await screen.findByText(catalogUi.emptyLibrary);
+    expect(screen.queryByText(/Saved guides: kept|may be removed by the browser/)).toBeNull();
     expect(persist).not.toHaveBeenCalled();
     library.unmount();
     const save = render(<SaveOffline entry={entry} online />);
@@ -56,6 +56,8 @@ it.each(["granted", "already kept", "denied", "unsupported", "error"])(
       ["already kept", "unsupported"].includes(mode) ? 0 : 1,
     );
     save.unmount();
+    vi.mocked(store.listSaved).mockResolvedValue([{ entry, bytes: 1024, savedAt: "2026-12-04" }]);
+    vi.spyOn(store, "readSaved").mockResolvedValue(new Map());
     render(<Library entries={[entry]} />);
     await screen.findByText(
       kept ? /Saved guides: kept/ : /may be removed by the browser/,

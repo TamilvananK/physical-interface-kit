@@ -68,7 +68,8 @@ input:focus-visible,
   outline: 3px solid #ce6500;
   outline-offset: 3px;
 }
-h1:focus,
+:is(h1, h2, h3)[tabindex="-1"]:focus:not(:focus-visible),
+html:not([data-keyboard]) :is(h1, h2, h3)[tabindex="-1"]:focus,
 main:focus {
   outline: none;
 }
@@ -198,7 +199,17 @@ p {
 }
 .catalog-card {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+}
+.catalog-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .thumbnail-missing {
   margin: auto;
@@ -207,15 +218,42 @@ p {
 }
 .catalog-card > img {
   width: 100%;
-  height: 100%;
+  height: 10rem;
   object-fit: contain;
   background: #e1e3df;
 }
 .catalog-data {
-  padding: clamp(22px, 3.5vw, 48px);
+  padding: 1rem;
 }
-.catalog-data h2 {
-  font-size: 2.3rem;
+.catalog-data h3 {
+  font: 500 1.6rem/1.15 Georgia, serif;
+  margin-top: 0;
+}
+.catalog-data .notice {
+  margin: .5rem 0;
+}
+.notice p {
+  margin: .3em 0 0;
+}
+.compact-notice {
+  display: block;
+}
+summary {
+  cursor: pointer;
+}
+.disclosure summary {
+  padding-block: .65rem;
+  font-weight: 650;
+}
+.sheet.print-options label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.print-options select {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  font: inherit;
 }
 .facts {
   border-top: 1px solid var(--line);
@@ -376,14 +414,14 @@ p {
 .skip:focus {
   top: 6px;
 }
-@media (max-width: 740px) {
+@media (max-width: 767px) {
   .catalog-card,
   .columns,
   .columns.detail {
     grid-template-columns: 1fr;
   }
   .catalog-card > img {
-    height: auto;
+    height: 9rem;
   }
   .mast {
     min-height: 60px;
@@ -400,7 +438,7 @@ p {
   }
   .notice {
     align-items: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: .75rem;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -451,6 +489,15 @@ fieldset.sheet {
 fieldset.sheet input {
   width: min(100%, 28rem);
 }
-.catalog-card + .catalog-card {
-  margin-block-start: 1.5rem;
+.catalog-filters label:first-child {
+  width: min(100%, 26rem);
+}
+.catalog-filters input {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .catalog-filters label:first-child {
+    width: 100%;
+  }
 }
