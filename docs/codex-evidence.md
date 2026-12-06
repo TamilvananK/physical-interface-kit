@@ -22,16 +22,16 @@
 
 ## Lifecycle stages
 
-The challenge page names only the first and last of its eight stages, Understand and Automate. The six in between are our own mapping.
+These are the challenge's eight stages: Understand, Plan, Build, Test, Review, Document, Ship and Automate.
 
 | # | Stage | What was done | Model and setting | Evidence |
 | --- | --- | --- | --- | --- |
 | 1 | **Understand** | Product spec, the user problem, a review of existing products, and a safety policy for real-device guidance. | Owner spec; Codex `high` for the research docs | `docs/product-spec.md`, `docs/research/competitive-gap.md`, `docs/verification-policy.md` |
-| 2 | **Plan** | Implementation plan in four milestones (A–D), and architecture decision records. | Codex `high` | `docs/implementation-plan.md`, `docs/adr/` |
-| 3 | **Design** | A schema for describing device panels (PID 0.1, JSON Schema 2020-12) and the architecture, including where the trust boundary sits. | Codex `high` | `packages/schema/`, `docs/architecture.md`, `docs/architecture.svg` |
-| 4 | **Build** | Milestones A–D, the real LG and Voltas packages, update banner, print sheet, mismatch help, installable app, and the UX batch. | Codex `high` | Commits `97ae2f3` to `ba9520a`, each marked "Built by Codex (gpt-6.2-astra, high)" |
-| 5 | **Test** | Unit and DOM tests (Vitest), browser tests (Playwright) including keyboard, phone, offline, update and print, and accessibility scans (axe). | Codex wrote the tests; Claude Code ran the browser tests | `tests/`, `docs/accessibility.md`, `docs/milestone-reports/` |
-| 6 | **Review** | Cross-model review of every batch, the outside design review, and the owner's device checks on the real washer and remote. | Claude Code; AI Studio; owner | `docs/research/release-review.md`, `docs/research/device-review-*.md`, `registry/reviews/index.json` |
+| 2 | **Plan** | Implementation plan in four milestones (A–D), architecture decision records, the device-panel schema (PID 0.1, JSON Schema 2020-12) and the architecture, including where the trust boundary sits. | Codex `high` | `docs/implementation-plan.md`, `docs/adr/`, `packages/schema/`, `docs/architecture.md` |
+| 3 | **Build** | Milestones A–D, the real LG and Voltas packages, update banner, print sheet, mismatch help, installable app, and the UX batch. | Codex `high` | Commits `97ae2f3` to `ba9520a`, each marked "Built by Codex (gpt-6.2-astra, high)" |
+| 4 | **Test** | Unit and DOM tests (Vitest), browser tests (Playwright) including keyboard, phone, offline, update and print, and accessibility scans (axe). | Codex wrote the tests; Claude Code ran the browser tests | `tests/`, `docs/milestone-reports/` |
+| 5 | **Review** | Cross-model review of every batch, the outside design review, and the owner's device checks on the real washer and remote. | Claude Code; AI Studio; owner | `docs/research/release-review.md`, `docs/research/device-review-*.md`, `registry/reviews/index.json` |
+| 6 | **Document** | README, AGENTS.md, architecture diagram, schema reference, contributor guide, accessibility, privacy and licence notes, changelog, and a report for each milestone. | Codex `high`; owner approved | `README.md`, `AGENTS.md`, `docs/`, `CHANGELOG.md` |
 | 7 | **Ship** | Public GitHub repository and GitHub Pages deployment. | Owner approved every push; Claude Code wrote the Pages workflow | `.github/workflows/pages.yml`, the live URL above |
 | 8 | **Automate** | Checks on every push and pull request, catalog validation, a shell-size budget, and automatic Pages deploys. | Codex `high` (CI); Claude Code (Pages) | `.github/workflows/ci.yml`, `.github/workflows/pages.yml`, `tests/shell-size.mjs` |
 
