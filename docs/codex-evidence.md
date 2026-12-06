@@ -10,7 +10,7 @@
 | Role | Model and setting | What it did |
 | --- | --- | --- |
 | **Builder** | **Codex CLI, `gpt-6.2-astra`, reasoning effort `high`**, sandbox `workspace-write` | Wrote the code, tests and docs for every milestone and feature batch, using one resumed Codex session. It ran lint, typecheck, unit tests, catalog validation and the build inside its sandbox. |
-| **Reviewer and operator** | **Claude Code, Claude Opus 5.5** | Wrote each Codex brief. Reviewed every Codex diff, ran the full check suite, and ran the Playwright browser tests, which Codex's sandbox cannot launch. Checked the UI in a browser at desktop and phone sizes, then made the local commits. It also did the GitHub setup, Pages hosting and a few small changes, listed below. |
+| **Reviewer** | **Claude Code, Claude Opus 5.5** | Reviewed every Codex diff and ran the full check suite, including the Playwright browser tests that Codex's sandbox cannot launch. It checked the UI in a browser at desktop and phone sizes before each batch was accepted. It also made the four commits listed under "Commits not built by Codex". |
 | **Outside design review** | Google AI Studio chat | Critiqued reliability and suggested features once, mid-project. The useful points became Codex briefs. |
 | **Human owner** | TamilvananK | Chose the devices, supplied the product spec and device photos, approved every push, and checked both real devices against their checklists. |
 
@@ -32,7 +32,7 @@ The challenge page names only the first and last of its eight stages, Understand
 | 4 | **Build** | Milestones A–D, the real LG and Voltas packages, update banner, print sheet, mismatch help, installable app, and the UX batch. | Codex `high` | Commits `97ae2f3` to `ba9520a`, each marked "Built by Codex (gpt-6.2-astra, high)" |
 | 5 | **Test** | Unit and DOM tests (Vitest), browser tests (Playwright) including keyboard, phone, offline, update and print, and accessibility scans (axe). | Codex wrote the tests; Claude Code ran the browser tests | `tests/`, `docs/accessibility.md`, `docs/milestone-reports/` |
 | 6 | **Review** | Cross-model review of every batch, the outside design review, and the owner's device checks on the real washer and remote. | Claude Code; AI Studio; owner | `docs/research/release-review.md`, `docs/research/device-review-*.md`, `registry/reviews/index.json` |
-| 7 | **Ship** | Public GitHub repository and GitHub Pages deployment. | Claude Code, with owner approval for every push | `.github/workflows/pages.yml`, the live URL above |
+| 7 | **Ship** | Public GitHub repository and GitHub Pages deployment. | Owner approved every push; Claude Code wrote the Pages workflow | `.github/workflows/pages.yml`, the live URL above |
 | 8 | **Automate** | Checks on every push and pull request, catalog validation, a shell-size budget, and automatic Pages deploys. | Codex `high` (CI); Claude Code (Pages) | `.github/workflows/ci.yml`, `.github/workflows/pages.yml`, `tests/shell-size.mjs` |
 
 ## Commits not built by Codex
