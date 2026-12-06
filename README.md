@@ -8,6 +8,8 @@ A static manual can identify a control without helping a reader decide when to s
 
 *Practice Panel detail in the pre-D Chromium capture. The current page links to the package’s attribution.*
 
+**Live app:** https://tamilvanank.github.io/physical-interface-kit/ · **How it was built:** [Codex Evidence Pack](docs/codex-evidence.md)
+
 ## Run locally
 
 Use Node 24 with npm. Run these from the repository root.
