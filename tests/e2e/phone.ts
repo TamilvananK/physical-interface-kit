@@ -44,8 +44,10 @@ export async function phoneSmoke(browser: Browser, origin: string) {
       if (model === "Practice Panel") {
         await expect(guides.getByRole("link", { name: "Identify the panel controls" })).toBeInViewport({ ratio: 1 });
       } else {
-        await expect(guides.getByText(/A reviewer still needs to check/)).toBeInViewport({ ratio: 1 });
-        await expect(page.getByRole("button", { name: "Start guide" })).toHaveCount(0);
+        // Owner-reviewed devices: reviewer line and the first guide link sit above the fold.
+        await expect(guides.getByText("Checked by TamilvananK on 2026-12-06.")).toBeInViewport({ ratio: 1 });
+        await expect(guides.locator("a.guide-link").first()).toBeInViewport({ ratio: 1 });
+        await expect(guides.getByText("Guides locked until checked")).toHaveCount(0);
       }
       if (model === "T65SKSF4Z") {
         const select = page.getByLabel("Workflow to print");
@@ -54,7 +56,6 @@ export async function phoneSmoke(browser: Browser, origin: string) {
           const box = el.getBoundingClientRect();
           return box.left >= card.left && box.right <= card.right;
         })).toBe(true);
-        await expect(page.locator(".compact-notice summary")).toHaveAccessibleDescription(/Do not use this draft/);
         const directory = page.locator("details.disclosure").filter({
           has: page.locator("summary", { hasText: "Control directory" }),
         });

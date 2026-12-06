@@ -1,6 +1,6 @@
 # Review, correction and withdrawal
 
-Two packages are pinned fictional demos. The separately pinned LG washer and Voltas remote are unreviewed contributor previews. The owner has supplied zero real-device reviews. “Verified saved version” in the library means that the saved bytes matched their digest. Human review has a separate status and date.
+Two packages are pinned fictional demos. The LG washer and the Voltas remote carry device-tested reviews by the owner (TamilvananK, 2026-12-06), bound to their 0.1.0 digests in `registry/reviews/index.json`. The Voltas review covers finding buttons only, because no official manual was found. The completed checklists are in `docs/research/`. “Verified saved version” in the library means that the saved bytes matched their digest. Human review has a separate status and date.
 
 | Status | Who assigns it and what it covers |
 | --- | --- |

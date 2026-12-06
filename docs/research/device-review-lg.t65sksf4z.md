@@ -6,7 +6,7 @@ Source: LG Electronics, *OWNER’S MANUAL — WASHING MACHINE*, English, MFL6848
 
 The current package digest is `f29453c8b76d58647615bcbc4d74323d3897c33e0ec32701c6d0cf8c61977ca8`. The manufacturer PDF inspected for this draft has SHA-256 `ff7d33ecf9b5faa83b77d732d4031232ed7076cdf278e9302d8f124d54f02cea`.
 
-Reviewer or consented handle: ______  Date: 2026-12-06  Package digest checked: `f29453c8b76d58647615bcbc4d74323d3897c33e0ec32701c6d0cf8c61977ca8`
+Reviewer or consented handle: TamilvananK  Date: 2026-12-06  Package digest checked: `f29453c8b76d58647615bcbc4d74323d3897c33e0ec32701c6d0cf8c61977ca8`
 
 Fill both columns with yes, no or unknown. For a step, check both its action and its expected observation against the cited pages. Leave Start/Pause untouched. Record conditions or differences in the last column.
 

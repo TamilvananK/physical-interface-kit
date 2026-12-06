@@ -16,7 +16,7 @@ Search **Voltas 1.5 ton inverter AC** and open the contributor preview. Confirm 
 
 Package version **0.1.0** · Digest `a0fdcd9e7e152f5dbcb8d2a9bf32d21892bd117826ed4e81ccac035caf3e44eb`
 
-Owner or consented handle: ________   Date checked: 2026-12-06
+Owner or consented handle: TamilvananK   Date checked: 2026-12-06
 
 | Control or step | What to compare | Matches device? | Matches manual? | Notes / differences |
 | --- | --- | --- | --- | --- |

@@ -2,13 +2,14 @@
 
 ## 0.1.0-rc.1 (unreleased)
 
-Local release candidate for PID schema 0.1.0. Both fictional guides advance to package 0.1.1 with cited mismatch help. The LG and Voltas packages remain unreviewed at 0.1.0.
+Local release candidate for PID schema 0.1.0. Both fictional guides advance to package 0.1.1 with cited mismatch help. The LG and Voltas 0.1.0 packages are device-tested by the owner (TamilvananK, 2026-12-06). The Voltas review covers finding buttons only.
 
 - Explore two labeled Practice Panel variants, compare the exact model, and follow an observation guide with explicit mismatch and resume checks.
 - Install the catalog from the browser and open it in a standalone window. The offline shell includes the web app manifest and original panel icons.
 - Author a local definition using a sanitized image, keyboard or numeric mapping, source references and state-linked steps. Validate, export and re-import a bounded ZIP. Edits and imports open unreviewed.
 - Save a version, verify its bytes, export or remove it from the local library. The worker retains a complete prior shell across updates. Known withdrawals block new sessions.
 - Open tabs announce a waiting build. **Reload** switches the requesting tab to the new catalog. Each other tab offers its own reload, and a saved public guide resumes after label and state confirmation.
+- Device pages show who checked a reviewed guide, when, and what the check covered.
 - The category filter lists only categories present in the compiled catalog, alphabetically after **All categories**.
 - Appliance cards come first. Device pages show guides after the model and variant and explain how unreviewed guides unlock. On phones, readers can expand the control directory, sources and attribution.
 - During an update, the active worker can fetch its pinned panel image if the saved copy is unavailable. The catalog retries missing thumbnails when it learns of the new build.

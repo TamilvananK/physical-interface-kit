@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+// These files cover the locked contributor-preview path, so they run without the owner reviews.
+vi.mock("../../../registry/reviews/index.json", () => ({ default: {} }));
 import index from "./generated/catalog.json";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import { PrintSheet } from "./PrintSheet.tsx";

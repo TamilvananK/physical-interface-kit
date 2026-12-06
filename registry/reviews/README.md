@@ -1,6 +1,6 @@
 # Catalog trust records
 
-The catalog contains two fictional demos and contributor previews for LG T65SKSF4Z and the PUS000EF036U remote supplied with Voltas 183INV CAN. No human review records have been supplied.
+The catalog contains two fictional demos. LG T65SKSF4Z and the PUS000EF036U remote supplied with Voltas 183INV CAN carry owner device-tested reviews dated 2026-12-06. The Voltas scope is finding buttons only. Their pins in `../contributor-previews.json` stay in place but are ignored while a review exists for the digest.
 
 The compiler validates each package and computes its SHA-256 digest from the canonical manifest, attribution and media. A fictional demo needs a matching entry in `../demo-digests.json`, keyed by device ID and version. A real guide admitted to public sessions needs a digest key in `index.json` with a record containing these fields.
 
@@ -11,6 +11,7 @@ The compiler validates each package and computes its SHA-256 digest from the can
 | date | Review date in YYYY-MM-DD form |
 | scope | What the reviewer checked |
 | evidence | Reference identifying the supporting source or observations |
+| summary | Optional. One plain sentence shown on catalog cards and the status banner |
 
 Changing package bytes requires a new version and digest review. The viewer resolves review badges against the registry digest. Imports and edited copies open as unreviewed in the editor.
 

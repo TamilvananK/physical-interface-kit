@@ -81,16 +81,37 @@ it("marks only the exact revoked version and serves its withdrawal feed", async 
   expect(result.catalog.map((e) => e.status)).toEqual([
     "withdrawn",
     "demo",
-    "unreviewed",
-    "unreviewed",
+    "device-tested",
+    "device-tested",
   ]);
   expect(
     JSON.parse(result.files.get("registry/withdrawals.json")!.toString()),
   ).toEqual(value);
 });
 
-it("lists the LG washer only as a pinned contributor preview", async () => {
+it("binds the owner's device-tested reviews to the LG and Voltas digests", async () => {
+  const result = await loadCatalog(root);
+  for (const model of ["T65SKSF4Z", "183INV CAN"]) {
+    const entry = result.catalog.find(
+      ({ manifest }) => manifest.device.model === model,
+    );
+    expect(entry).toMatchObject({
+      status: "device-tested",
+      reviewedAt: "2026-12-06",
+    });
+  }
+  await appendFile(
+    join(root, "devices", "lg.t65sksf4z/0.1.0", "ATTRIBUTION.md"),
+    "Changed panel credit.",
+  );
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST" })],
+  });
+});
+
+it("lists the LG washer only as a pinned contributor preview without a review", async () => {
   const key = "lg.t65sksf4z/0.1.0";
+  await writeFile(join(root, "reviews", "index.json"), "{}");
   const result = await loadCatalog(root);
   const entry = result.catalog.find(
     ({ manifest }) => manifest.device.model === "T65SKSF4Z",

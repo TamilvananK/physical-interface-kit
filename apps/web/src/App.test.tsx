@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
+// These files cover the locked contributor-preview path, so they run without the owner reviews.
+vi.mock("../../../registry/reviews/index.json", () => ({ default: {} }));
 import {
   cleanup,
   fireEvent,

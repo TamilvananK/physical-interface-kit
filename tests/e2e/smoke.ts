@@ -246,9 +246,12 @@ try {
           .selectOption("select-normal");
       await page.emulateMedia({ media: "print" });
       const sheet = page.locator(".print-sheet");
+      const reviewed = !version.startsWith("demo.");
       await expect(
         sheet.getByText("UNREVIEWED — not checked against the device"),
-      ).toBeVisible();
+      ).toHaveCount(reviewed ? 0 : 1);
+      if (reviewed)
+        await expect(sheet.locator("thead")).toContainText("Device-tested");
       await expect(page.locator("nav")).toBeHidden();
       await expect(sheet.locator("thead")).toContainText(version);
       for (const element of ["html", "body", "#root"]) {

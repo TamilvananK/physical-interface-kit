@@ -1,1 +1,18 @@
-{}
+{
+  "f29453c8b76d58647615bcbc4d74323d3897c33e0ec32701c6d0cf8c61977ca8": {
+    "status": "device-tested",
+    "reviewer": "TamilvananK",
+    "date": "2026-12-06",
+    "scope": "LG T65SKSF4Z (6.5 kg) package 0.1.0: all seven controls and both workflows (identify, select Normal and water level) observed on the owner's washer and checked against the cited manual pages. Start/Pause was not pressed. The manual gives no device-specific advice for a mismatch, so the guide keeps the generic stop message.",
+    "evidence": "docs/research/device-review-lg.t65sksf4z.md; LG owner's manual MFL68486525 Rev.01_150722, pages 12, 16, 17 and 31",
+    "summary": "Checked on the real washer against the LG manual."
+  },
+  "a0fdcd9e7e152f5dbcb8d2a9bf32d21892bd117826ed4e81ccac035caf3e44eb": {
+    "status": "device-tested",
+    "reviewer": "TamilvananK",
+    "date": "2026-12-06",
+    "scope": "Remote PUS000EF036U supplied with Voltas 183INV CAN, package 0.1.0: the labels and positions of all 18 controls and the six-step identification guide were compared with the owner's remote. Finding buttons only. No official manual was found, so button meanings and operating steps such as Cool mode are not covered.",
+    "evidence": "docs/research/device-review-voltas.183inv-can.md; owner's remote compared on 2026-12-06",
+    "summary": "Checked on the real remote: finding buttons only. No official manual, so button meanings are not covered."
+  }
+}

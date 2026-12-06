@@ -3,7 +3,7 @@ import { lazy, Suspense, useId, useEffect, useState } from "react";
 import type { PID } from "../../../packages/schema/types.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import index from "./generated/catalog.json";
-import { reviewStatus } from "./reviewStatus.ts";
+import { reviewRecord, reviewStatus } from "./reviewStatus.ts";
 import { Panel, Sources } from "./Panel.tsx";
 import { Disclosure, useNarrowScreen } from "./Disclosure.tsx";
 import { Guide } from "./Guide.tsx";
@@ -20,6 +20,32 @@ const entries = index as Entry[];
 const categories = [...new Set(entries.map(({ manifest }) => manifest.device.category))].sort();
 const Editor = lazy(() => import("./editor/Editor.tsx"));
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
+
+function ReviewNote({ entry }: { entry: Entry }) {
+  const record = reviewRecord(entry);
+  if (!record || isWithdrawn(entry)) return null;
+  return (
+    <>
+      {record.summary && <p className="review-summary">{record.summary}</p>}
+    </>
+  );
+}
+
+function ReviewScope({ entry }: { entry: Entry }) {
+  const record = reviewRecord(entry);
+  if (!record || isWithdrawn(entry)) return null;
+  return (
+    <div className="review-scope">
+      {record.reviewer && record.date && <p><strong>{ui.reviewedBy(record.reviewer, record.date)}</strong></p>}
+      {record.scope && (
+        <details className="review-details">
+          <summary>{ui.reviewDetails}</summary>
+          <p>{record.scope}</p>
+        </details>
+      )}
+    </div>
+  );
+}
 
 function DeviceStatus({ entry, compact = false, warningId }: {
   entry: Entry; compact?: boolean; warningId?: string;
@@ -40,6 +66,7 @@ function DeviceStatus({ entry, compact = false, warningId }: {
       {status === "demo" ? ui.demo : <div>
         <strong>{ui.reviewStatus[status]}</strong>
         {status === "unreviewed" && <p id={warningId}>{ui.unreviewedWarning}</p>}
+        <ReviewNote entry={entry} />
       </div>}
     </div>
   );
@@ -177,6 +204,7 @@ function Detail({
       </p>
       <section className="sheet guides-card">
         <h2>{ui.guides}</h2>
+        <ReviewScope entry={entry} />
         {blocked ? (
           reviewStatus(entry) === "unreviewed" && !isWithdrawn(entry)
             ? <><strong>{catalogUi.locked}</strong><LockedHelp entry={entry} /></>

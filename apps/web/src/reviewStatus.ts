@@ -1,6 +1,21 @@
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import index from "../../../registry/reviews/index.json";
-const reviews: Readonly<Record<string, { status: string }>> = index;
+type ReviewRecord = {
+  status: string;
+  reviewer?: string;
+  date?: string;
+  scope?: string;
+  summary?: string;
+};
+const reviews: Readonly<Record<string, ReviewRecord>> = index;
+
+/** The human review bound to this digest, if it admits the package. */
+export function reviewRecord({ digest }: Pick<Entry, "digest">) {
+  const record = reviews[digest];
+  return record && (record.status === "source-reviewed" || record.status === "device-tested")
+    ? record
+    : undefined;
+}
 
 export function reviewStatus({
   manifest,
