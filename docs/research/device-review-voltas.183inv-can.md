@@ -16,34 +16,34 @@ Search **Voltas 1.5 ton inverter AC** and open the contributor preview. Confirm 
 
 Package version **0.1.0** · Digest `a0fdcd9e7e152f5dbcb8d2a9bf32d21892bd117826ed4e81ccac035caf3e44eb`
 
-Owner or consented handle: ________   Date checked: ________
+Owner or consented handle: ________   Date checked: 2026-12-06
 
 | Control or step | What to compare | Matches device? | Matches manual? | Notes / differences |
 | --- | --- | --- | --- | --- |
-| Control · LCD | Upper section, above the TEMP pair. | | n/a, no manual | |
-| Control · TEMP − | Left key in button row 1, counting down from the LCD. | | n/a, no manual | |
-| Control · TEMP + | Right key in button row 1, counting down from the LCD. | | n/a, no manual | |
-| Control · MODE | Left key in button row 2, counting down from the LCD. | | n/a, no manual | |
-| Control · power (round) | Middle key in button row 2, counting down from the LCD. | | n/a, no manual | |
-| Control · FAN | Right key in button row 2, counting down from the LCD. | | n/a, no manual | |
-| Control · V.SWING | Left key in button row 3, counting down from the LCD. | | n/a, no manual | |
-| Control · SLEEP | Middle key in button row 3, counting down from the LCD. | | n/a, no manual | |
-| Control · H.SWING | Right key in button row 3, counting down from the LCD. | | n/a, no manual | |
-| Control · SAVER | Left key in button row 4, counting down from the LCD. | | n/a, no manual | |
-| Control · LAMP | Middle key in button row 4, counting down from the LCD. | | n/a, no manual | |
-| Control · TURBO | Right key in button row 4, counting down from the LCD. | | n/a, no manual | |
-| Control · TIMER ON | Left key in button row 5, counting down from the LCD. | | n/a, no manual | |
-| Control · SET | Middle key in button row 5, counting down from the LCD. | | n/a, no manual | |
-| Control · TIMER OFF | Right key in button row 5, counting down from the LCD. | | n/a, no manual | |
-| Control · TEMP | Left key in button row 6, counting down from the LCD. | | n/a, no manual | |
-| Control · AQi | Middle key in button row 6, counting down from the LCD. | | n/a, no manual | |
-| Control · WiFi/ADJ | Right key in button row 6, counting down from the LCD. | | n/a, no manual | |
-| Step 1 · temp-pair | Under TEMP, the marks are − and +, from left to right. | | n/a, no manual | |
-| Step 2 · mode-row | MODE, the power symbol on a round orange key, then FAN. | | n/a, no manual | |
-| Step 3 · swing-row | V.SWING, SLEEP, H.SWING. | | n/a, no manual | |
-| Step 4 · saver-row | SAVER, LAMP, TURBO. | | n/a, no manual | |
-| Step 5 · timer-row | TIMER ON, SET, TIMER OFF. | | n/a, no manual | |
-| Step 6 · bottom-row | TEMP, AQi, WiFi/ADJ. | | n/a, no manual | |
+| Control · LCD | Upper section, above the TEMP pair. | yes | n/a, no manual | |
+| Control · TEMP − | Left key in button row 1, counting down from the LCD. | yes | n/a, no manual | |
+| Control · TEMP + | Right key in button row 1, counting down from the LCD. | yes | n/a, no manual | |
+| Control · MODE | Left key in button row 2, counting down from the LCD. | yes | n/a, no manual | |
+| Control · power (round) | Middle key in button row 2, counting down from the LCD. | yes | n/a, no manual | |
+| Control · FAN | Right key in button row 2, counting down from the LCD. | yes | n/a, no manual | |
+| Control · V.SWING | Left key in button row 3, counting down from the LCD. | yes | n/a, no manual | |
+| Control · SLEEP | Middle key in button row 3, counting down from the LCD. | yes | n/a, no manual | |
+| Control · H.SWING | Right key in button row 3, counting down from the LCD. | yes | n/a, no manual | |
+| Control · SAVER | Left key in button row 4, counting down from the LCD. | yes | n/a, no manual | |
+| Control · LAMP | Middle key in button row 4, counting down from the LCD. | yes | n/a, no manual | |
+| Control · TURBO | Right key in button row 4, counting down from the LCD. | yes | n/a, no manual | |
+| Control · TIMER ON | Left key in button row 5, counting down from the LCD. | yes | n/a, no manual | |
+| Control · SET | Middle key in button row 5, counting down from the LCD. | yes | n/a, no manual | |
+| Control · TIMER OFF | Right key in button row 5, counting down from the LCD. | yes | n/a, no manual | |
+| Control · TEMP | Left key in button row 6, counting down from the LCD. | yes | n/a, no manual | |
+| Control · AQi | Middle key in button row 6, counting down from the LCD. | yes | n/a, no manual | |
+| Control · WiFi/ADJ | Right key in button row 6, counting down from the LCD. | yes | n/a, no manual | |
+| Step 1 · temp-pair | Under TEMP, the marks are − and +, from left to right. | yes | n/a, no manual | |
+| Step 2 · mode-row | MODE, the power symbol on a round orange key, then FAN. | yes | n/a, no manual | |
+| Step 3 · swing-row | V.SWING, SLEEP, H.SWING. | yes | n/a, no manual | |
+| Step 4 · saver-row | SAVER, LAMP, TURBO. | yes | n/a, no manual | |
+| Step 5 · timer-row | TIMER ON, SET, TIMER OFF. | yes | n/a, no manual | |
+| Step 6 · bottom-row | TEMP, AQi, WiFi/ADJ. | yes | n/a, no manual | |
 
 ## Owner photo of the remote · 2026-12-02
 
