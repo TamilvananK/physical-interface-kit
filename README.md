@@ -1,12 +1,12 @@
 # Physical Interface Kit
 
-Explore an illustrated device panel, identify each control by position or text, then follow an observation-by-observation guide. The catalog contains two fictional models, Practice Panel (Studio 01) and Practice Panel X (Studio 01-X). Each diagram and workflow comes from its own versioned definition.
+Explore an illustrated device panel, identify each control by position or text, then follow an observation-by-observation guide. The catalog lists the LG T65SKSF4Z washer and the remote supplied with the Voltas 183INV CAN air conditioner first. Two fictional models follow, Practice Panel (Studio 01) and Practice Panel X (Studio 01-X). Each diagram and workflow comes from its own versioned definition.
 
 A static manual can identify a control without helping a reader decide when to stop. This prototype tests whether an exact-model map and a portable observation guide help with that decision. The comparison is a hypothesis awaiting user testing. [Related projects and limits](docs/research/competitive-gap.md)
 
 ![Guide player on the fictional Practice Panel, step 1 of 2, with numbered controls and text directory](docs/screenshots/guide.png)
 
-*Practice Panel detail in the pre-D Chromium capture. The current page links to the package’s attribution.*
+*Practice Panel guide in a Chromium capture. The device page links to the package’s attribution.*
 
 **Live app:** https://tamilvanank.github.io/physical-interface-kit/ · **How it was built:** [Codex Evidence Pack](docs/codex-evidence.md)
 
@@ -23,7 +23,7 @@ Open the local address printed by Vite. Under **Practice panels (fictional)**, s
 
 ## Install as an app
 
-Open the production site over HTTPS, or use the localhost production preview for testing. “Physical Interface Kit” and its home-screen label “Panel Kit” are working names until the owner chooses the public name.
+Open the production site over HTTPS, or use the localhost production preview for testing. The public name is “Physical Interface Kit”. The home-screen label is “Panel Kit”.
 
 - **Android Chrome:** Open the browser menu and choose **Install app**. On versions with **Install and create shortcut**, choose **Install** there. [Chrome help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
 - **iPhone Safari:** Choose **Share → Add to Home Screen**. Enable **Open as Web App** if offered, then tap **Add**. [Safari guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
@@ -70,7 +70,7 @@ npm run preview
 
 The browser smoke starts its own loopback production preview. It exercises keyboard navigation, axe scans, model mismatch, ZIP exchange, verified offline reload and withdrawals. Release screenshot paths are in [the capture guide](docs/screenshots/README.md). A supported Chromium host is required.
 
-Search **LG 6.5 kg top load** for the unreviewed T65SKSF4Z panel. **Open contributor preview** opens the draft for comparison. Public operating sessions are blocked pending review. Search **Voltas 1.5 ton inverter AC** for the unreviewed remote diagram and its label-reading exercise. Confirm model **183INV CAN** and remote code **PUS000EF036U**. See the [Milestone C report](docs/milestone-reports/C.md). The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+Search **LG 6.5 kg top load** for the T65SKSF4Z washer panel. Search **Voltas 1.5 ton inverter AC** for the remote diagram and its label-reading exercise. Confirm model **183INV CAN** and remote code **PUS000EF036U**. The owner (TamilvananK) device-tested both 0.1.0 packages on 2026-12-06, and their guides are unlocked. The Voltas review covers finding buttons only, because no official manual was found. See the [current review records](registry/reviews/index.json) and the owner's completed [LG checklist](docs/research/device-review-lg.t65sksf4z.md) and [Voltas checklist](docs/research/device-review-voltas.183inv-can.md). The [Milestone C report](docs/milestone-reports/C.md) is the historical record. The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 ## Self-host the static build
 
@@ -78,7 +78,7 @@ For the local production demo run `npm run build && npm run preview` in a shell 
 
 For a separately authorized static host, copy the **contents** of `apps/web/dist/` together under one stable directory on a dedicated HTTPS origin (loopback HTTP works locally). Include the worker, hashed assets, device directories, browser dependency notices and `registry/withdrawals.json`. Include the repository LICENSE and NOTICE alongside them. Serve JS, CSS, JSON and raster files with their proper media types and `.md` as plain UTF-8 text. Use the directory URL with a trailing slash. Device and guide routes use fragments. Serve real files at their own URLs and return an error for missing assets.
 
-Keep `index.html`, `sw.js` and the withdrawal feed revalidatable. Long-lived immutable caching is suitable for fingerprinted JS/CSS. Stage a complete build before switching the host to it. Keep prior fingerprinted assets available during updates. Check the production content policy and host headers, then try a deep link, a verified offline save, a disconnected reload, and an online withdrawal in a disposable test registry. No public host has been configured. [Host security requirements](SECURITY.md)
+Keep `index.html`, `sw.js` and the withdrawal feed revalidatable. Long-lived immutable caching is suitable for fingerprinted JS/CSS. Stage a complete build before switching the host to it. Keep prior fingerprinted assets available during updates. Check the production content policy and host headers, then try a deep link, a verified offline save, a disconnected reload, and an online withdrawal in a disposable test registry. The public app is hosted on GitHub Pages. [Host security requirements](SECURITY.md)
 
 ### Pick up a new build in an open tab
 

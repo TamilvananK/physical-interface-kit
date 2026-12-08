@@ -5,12 +5,14 @@
 **Live app:** https://tamilvanank.github.io/physical-interface-kit/
 **Built:** 2026-12-01 to 2026-12-06 · solo entry (TamilvananK)
 
+**Submitted:** 2026-12-06, tag [v0.1.0](https://github.com/TamilvananK/physical-interface-kit/releases/tag/v0.1.0)
+
 ## Models and how they were used
 
 | Role | Model and setting | What it did |
 | --- | --- | --- |
-| **Builder** | **Codex CLI, `gpt-6.2-astra`, reasoning effort `high`**, sandbox `workspace-write` | Wrote the code, tests and docs for every milestone and feature batch, using one resumed Codex session. It ran lint, typecheck, unit tests, catalog validation and the build inside its sandbox. |
-| **Reviewer** | **Claude Code, Claude Opus 5.5** | Reviewed every Codex diff and ran the full check suite, including the Playwright browser tests that Codex's sandbox cannot launch. It checked the UI in a browser at desktop and phone sizes before each batch was accepted. It also made the four commits listed under "Commits not built by Codex". |
+| **Builder** | **Codex CLI, `gpt-6.2-astra`, reasoning effort `high`**, sandbox `workspace-write` | Wrote the code, tests and docs for the milestone and feature batches, using one resumed Codex session from Milestone A through the 2026-12-05 follow-ups. It ran lint, typecheck, unit tests, catalog validation and the build inside its sandbox. Each pull request after the submission uses a fresh session. See [After submission](#after-submission). |
+| **Reviewer** | **Claude Code, Claude Opus 5.5** | Reviewed every Codex diff and ran the full check suite, including the Playwright browser tests that Codex's sandbox cannot launch. It checked the UI in a browser at desktop and phone sizes before each batch was accepted. It also made the seven commits listed under "Commits not built by Codex". |
 | **Outside design review** | Google AI Studio chat | Critiqued reliability and suggested features once, mid-project. The useful points became Codex briefs. |
 | **Human owner** | TamilvananK | Chose the devices, supplied the product spec and device photos, approved every push, and checked both real devices against their checklists. |
 
@@ -20,6 +22,16 @@
 - **A second model reviewed.** The builder didn't grade its own work. Each batch was accepted only after the other model re-ran every check and opened the UI itself.
 - **What happened at usage limits.** When Codex hit its usage limit, work waited for the reset and then resumed in the same Codex session (2026-12-04, 2026-12-05). On 2026-12-06, the deadline was too close to wait about three hours, so Claude Code made the review-unlock change directly. It's commit `eab7600`, described below.
 
+## Codex capabilities used
+
+- Non-interactive runs used `codex exec`. Each run took the written brief on standard input and saved the final message with `-o`.
+- One long session covered Milestone A through the 2026-12-05 follow-ups. Codex resumed it with `codex exec resume <session id>`.
+- Each run set the model with `-m gpt-6.2-astra` and the effort with `-c model_reasoning_effort="high"`.
+- In `workspace-write` mode, Codex edited the repository and ran lint, typecheck, unit tests, catalog validation and the build. The sandbox could not launch Playwright's browser, so Claude Code ran the browser tests.
+- AGENTS.md held the standing project instructions for every run.
+
+From 2026-12-08, each pull request uses a fresh `codex exec` session, with the model and effort chosen for the task using the [table in AGENTS.md](../AGENTS.md#model-and-effort-by-task). Codex reviews each pull request with `@codex review` on GitHub or `codex review` locally. Claude Code also reviews each pull request.
+
 ## Lifecycle stages
 
 These are the challenge's eight stages: Understand, Plan, Build, Test, Review, Document, Ship and Automate.
@@ -28,7 +40,7 @@ These are the challenge's eight stages: Understand, Plan, Build, Test, Review, D
 | --- | --- | --- | --- | --- |
 | 1 | **Understand** | Product spec, the user problem, a review of existing products, and a safety policy for real-device guidance. | Owner spec; Codex `high` for the research docs | `docs/product-spec.md`, `docs/research/competitive-gap.md`, `docs/verification-policy.md` |
 | 2 | **Plan** | Implementation plan in four milestones (A–D), architecture decision records, the device-panel schema (PID 0.1, JSON Schema 2020-12) and the architecture, including where the trust boundary sits. | Codex `high` | `docs/implementation-plan.md`, `docs/adr/`, `packages/schema/`, `docs/architecture.md` |
-| 3 | **Build** | Milestones A–D, the real LG and Voltas packages, update banner, print sheet, mismatch help, installable app, and the UX batch. | Codex `high` | Commits `97ae2f3` to `ba9520a`, each marked "Built by Codex (gpt-6.2-astra, high)" |
+| 3 | **Build** | Milestones A–D, the real LG and Voltas packages, update banner, print sheet, mismatch help, installable app, and the UX batch. | Codex `high` | The 13 commits marked "Built by Codex (gpt-6.2-astra, high)" from `97ae2f3` through `ba9520a`. |
 | 4 | **Test** | Unit and DOM tests (Vitest), browser tests (Playwright) including keyboard, phone, offline, update and print, and accessibility scans (axe). | Codex wrote the tests; Claude Code ran the browser tests | `tests/`, `docs/milestone-reports/` |
 | 5 | **Review** | Cross-model review of every batch, the outside design review, and the owner's device checks on the real washer and remote. | Claude Code; AI Studio; owner | `docs/research/release-review.md`, `docs/research/device-review-*.md`, `registry/reviews/index.json` |
 | 6 | **Document** | README, AGENTS.md, architecture diagram, schema reference, contributor guide, accessibility, privacy and licence notes, changelog, and a report for each milestone. | Codex `high`; owner approved | `README.md`, `AGENTS.md`, `docs/`, `CHANGELOG.md` |
@@ -37,7 +49,7 @@ These are the challenge's eight stages: Understand, Plan, Build, Test, Review, D
 
 ## Commits not built by Codex
 
-These commits were made by Claude Code. Every other commit was built by Codex and reviewed by Claude Code.
+These commits through v0.1.0 were made by Claude Code. Every other commit was built by Codex and reviewed by Claude Code.
 
 | Commit | Change |
 | --- | --- |
@@ -45,6 +57,17 @@ These commits were made by Claude Code. Every other commit was built by Codex an
 | `9188c7d` | Recorded the owner's answers in the two device checklists. |
 | `eab7600` | Bound the owner's reviews to the LG and Voltas packages, showed reviewer, date and scope in the UI, and updated tests and docs. Codex was at its usage limit. |
 | `f2e57b6` | GitHub Pages deploy workflow. |
+| `a27e175` | Added this evidence pack, linked the live app from the README and updated the publishing rule in AGENTS.md. |
+| `2e8321c` | Described Claude Code as the reviewer. |
+| `845a6ea` | Used the challenge's eight stage names. |
+
+## After submission
+
+The official submission form says to start and submit the project within one month of the workshop date. The owner entered 2026-11-28 as the workshop date. Tag v0.1.0 marks the submitted state. Each pull request after the submission gets one row here.
+
+| Date | Pull request | Change | Model · effort | Why |
+| --- | --- | --- | --- | --- |
+| 2026-12-08 | [#1](https://github.com/TamilvananK/physical-interface-kit/pull/1) | Docs refresh. Updated README and CHANGELOG, added the Codex capabilities section and documented the pull request process in AGENTS.md. | `gpt-6.2-sol` · medium | A fast model at medium effort is enough for docs and saves usage for risky code. |
 
 ## Results at submission
 

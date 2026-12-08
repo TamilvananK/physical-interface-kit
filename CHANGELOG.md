@@ -1,8 +1,12 @@
 # Changelog
 
-## 0.1.0-rc.1 (unreleased)
+## Unreleased
 
-Local release candidate for PID schema 0.1.0. Both fictional guides advance to package 0.1.1 with cited mismatch help. The LG and Voltas 0.1.0 packages are device-tested by the owner (TamilvananK, 2026-12-06). The Voltas review covers finding buttons only.
+- Refresh the README and changelog, record the Codex capabilities used for the submission, and document the pull request process in AGENTS.md.
+
+## 0.1.0 · 2026-12-06
+
+The contest submission for PID schema 0.1.0 is tagged [v0.1.0](https://github.com/TamilvananK/physical-interface-kit/releases/tag/v0.1.0) and live on [GitHub Pages](https://tamilvanank.github.io/physical-interface-kit/). Both fictional guides advance to package 0.1.1 with cited mismatch help. The LG and Voltas 0.1.0 packages are device-tested by the owner (TamilvananK, 2026-12-06). The Voltas review covers finding buttons only.
 
 - Explore two labeled Practice Panel variants, compare the exact model, and follow an observation guide with explicit mismatch and resume checks.
 - Install the catalog from the browser and open it in a standalone window. The offline shell includes the web app manifest and original panel icons.
@@ -24,11 +28,20 @@ Local release candidate for PID schema 0.1.0. Both fictional guides advance to p
 
 ### Known issues
 
-An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licenses and observations still require human review. LG T65SKSF4Z has an unreviewed, manual-based contributor preview. Its approximate diagram and both workflows await the owner’s check on the 2021 washer. The Voltas 183INV CAN (4504114) preview maps the labels on supplied remote PUS000EF036U from an owner photo. Its approximate diagram and single no-press workflow await the owner’s device check. The Cool-mode workflow awaits an official manual. Manual assistive-technology coverage, a physical-phone performance trace and formative outcomes remain outstanding.
+An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licences and observations still require human review. The Voltas Cool-mode workflow awaits an official manual. Manual assistive-technology coverage, a physical-phone performance trace and formative user outcomes remain outstanding.
+
+The credit files (`ATTRIBUTION.md`) in the LG and Voltas 0.1.0 packages still call them unreviewed because the files predate the owner's review. The review record on each device page is current. The 0.1.1 packages will correct the credit text.
 
 ### Roadmap
 
-1. Rerun the D browser suite on a Chromium-capable host. Test screen-reader output, zoom, touch and measured mobile LCP. Recruit users and contributors for the formative study.
-2. Complete the LG and Voltas owner checklists. Keep Voltas operating steps deferred until an official manual supports them. A reviewer can then assess the checked material and record the supported scope against each package digest.
-3. Resolve the public name and contest rules. Public hosting and release require a separate owner decision.
-4. **Outside Milestone D:** P1 QR sharing and Tamil content. A Tamil guide needs a qualified language reviewer and the same evidence checks as the original. Neither feature ships in this candidate.
+1. Release LG and Voltas 0.1.1 with corrected credit text. The credit edits change the package digests, so release requires new review records for the new digests with the owner's approval. A test will verify that only the credit line changes in each package apart from the version bump. The owner will then confirm that the 2026-12-06 device check still applies. See the [schema notes](docs/schema.md).
+2. Run Lighthouse checks on every pull request and once a week on a schedule.
+3. Add a QR code and a small sticker to the print sheet.
+4. Add point-and-find on phones only. Photograph the panel and tap four named controls. The app circles the control for the current step. The app never stores or sends the photo.
+5. Create a map-a-device Codex skill.
+6. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
+7. Warn when a saved guide has not been checked for withdrawals in 30 days.
+8. Add demo GIFs and new screenshots.
+9. Run a three-person user test.
+
+A Tamil interface with Tamil LG guides and a third real device come after the challenge. The Tamil guides need a qualified language reviewer and the same evidence checks as the originals.
