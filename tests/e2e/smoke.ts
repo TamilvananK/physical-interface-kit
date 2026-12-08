@@ -235,8 +235,8 @@ try {
     for (const version of [
       sample.device.id + "/" + sample.packageVersion,
       "demo.example.practice-panel-x/" + sample.packageVersion,
-      "lg.t65sksf4z/0.1.0",
-      "voltas.183inv-can/0.1.0",
+      "lg.t65sksf4z/0.1.1",
+      "voltas.183inv-can/0.1.1",
     ]) {
       await page.goto(origin + "#/device/" + version);
       await expect(button("Print sheet")).toBeVisible();

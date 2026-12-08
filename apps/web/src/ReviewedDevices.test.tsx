@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import { App } from "./App.tsx";
 afterEach(() => {
@@ -9,8 +10,8 @@ afterEach(() => {
 });
 
 it.each([
-  { model: "T65SKSF4Z", route: "#/device/lg.t65sksf4z/0.1.0", summary: /Checked on the real washer/ },
-  { model: "183INV CAN", route: "#/device/voltas.183inv-can/0.1.0", summary: /finding buttons only/ },
+  { model: "T65SKSF4Z", route: "#/device/lg.t65sksf4z/0.1.1", summary: /Checked on the real washer/ },
+  { model: "183INV CAN", route: "#/device/voltas.183inv-can/0.1.1", summary: /finding buttons only/ },
 ])("opens the owner-reviewed $model guides with reviewer, date and limits", async ({ model, route, summary }) => {
   vi.stubGlobal("fetch", async () => Response.json([]));
   window.history.replaceState(null, "", "#/");
@@ -19,12 +20,30 @@ it.each([
   expect(card.getByText("Device-tested")).toBeTruthy();
   expect(card.getByText(summary)).toBeTruthy();
   expect(card.queryByText("Guides locked until checked")).toBeNull();
-  cleanup();
-  window.history.replaceState(null, "", route);
-  render(<App />);
+  const inspect = card.getByRole("link", { name: /Inspect panel/ });
+  expect(inspect.getAttribute("href")).toBe(route);
+  await userEvent.click(inspect);
   expect(await screen.findByRole("heading", { name: model, level: 1 })).toBeTruthy();
-  expect(screen.getByText("Checked by TamilvananK on 2026-12-06.")).toBeTruthy();
+  expect(screen.getByText("Checked by TamilvananK on 2026-12-08.")).toBeTruthy();
   expect(screen.getAllByText(summary).length).toBeGreaterThan(0);
   expect(screen.queryByRole("heading", { name: "Guides locked until checked" })).toBeNull();
   expect(screen.getAllByRole("link").some(a => a.getAttribute("href")?.startsWith(route + "/guide/"))).toBe(true);
+});
+
+it.each(["lg.t65sksf4z", "voltas.183inv-can"])("links the reviewed %s 0.1.0 page to the newer version by keyboard", async id => {
+  const device = "#/device/" + id + "/";
+  window.history.replaceState(null, "", device + "0.1.0");
+  vi.stubGlobal("fetch", async () => Response.json([]));
+  const user = userEvent.setup();
+  render(<App />);
+  expect(screen.getByText("Checked by TamilvananK on 2026-12-06.")).toBeTruthy();
+  expect(screen.getAllByRole("link").some(a => a.getAttribute("href")?.startsWith(device + "0.1.0/guide/"))).toBe(true);
+  const link = screen.getByRole("link", { name: "Open newer version 0.1.1" });
+  expect(link.getAttribute("href")).toBe(device + "0.1.1");
+  await user.tab();
+  expect(document.activeElement).toBe(link);
+  await user.keyboard("{Enter}");
+  expect(await screen.findByText("Checked by TamilvananK on 2026-12-08.")).toBeTruthy();
+  expect(window.location.hash).toBe(device + "0.1.1");
+  expect(screen.queryByRole("link", { name: /Open newer version/ })).toBeNull();
 });

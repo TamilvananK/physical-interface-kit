@@ -45,7 +45,7 @@ export async function phoneSmoke(browser: Browser, origin: string) {
         await expect(guides.getByRole("link", { name: "Identify the panel controls" })).toBeInViewport({ ratio: 1 });
       } else {
         // Owner-reviewed devices: reviewer line and the first guide link sit above the fold.
-        await expect(guides.getByText("Checked by TamilvananK on 2026-12-06.")).toBeInViewport({ ratio: 1 });
+        await expect(guides.getByText("Checked by TamilvananK on 2026-12-08.")).toBeInViewport({ ratio: 1 });
         await expect(guides.locator("a.guide-link").first()).toBeInViewport({ ratio: 1 });
         await expect(guides.getByText("Guides locked until checked")).toHaveCount(0);
       }

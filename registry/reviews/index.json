@@ -14,5 +14,21 @@
     "scope": "Remote PUS000EF036U supplied with Voltas 183INV CAN, package 0.1.0: the labels and positions of all 18 controls and the six-step identification guide were compared with the owner's remote. Finding buttons only. No official manual was found, so button meanings and operating steps such as Cool mode are not covered.",
     "evidence": "docs/research/device-review-voltas.183inv-can.md; owner's remote compared on 2026-12-06",
     "summary": "Checked on the real remote: finding buttons only. No official manual, so button meanings are not covered."
+  },
+  "8d3acad23597fcbb4e1eb8aab451045553fef0374562ed77f9fdc9527f7aa4bc": {
+    "status": "device-tested",
+    "reviewer": "TamilvananK",
+    "date": "2026-12-08",
+    "scope": "LG T65SKSF4Z (6.5 kg) package 0.1.1: all seven controls and both workflows (identify, select Normal and water level) observed on the owner's washer and checked against the cited manual pages. Start/Pause was not pressed. The manual gives no device-specific advice for a mismatch, so the guide keeps the generic stop message. Carried over from the owner's 2026-12-06 device check of package 0.1.0. A test confirms that 0.1.1 changes only the version and this credit line.",
+    "evidence": "docs/research/device-review-lg.t65sksf4z.md; LG owner's manual MFL68486525 Rev.01_150722, pages 12, 16, 17 and 31; carry-over test packages/catalog-tools/credit-carry-over.test.ts",
+    "summary": "Checked on the real washer against the LG manual."
+  },
+  "725beeaa4998c936d05db2ba939d64f4565b38ab38a4c3fdd35dc22b82b560ad": {
+    "status": "device-tested",
+    "reviewer": "TamilvananK",
+    "date": "2026-12-08",
+    "scope": "Remote PUS000EF036U supplied with Voltas 183INV CAN, package 0.1.1: the labels and positions of all 18 controls and the six-step identification guide were compared with the owner's remote. Finding buttons only. No official manual was found, so button meanings and operating steps such as Cool mode are not covered. Carried over from the owner's 2026-12-06 device check of package 0.1.0. A test confirms that 0.1.1 changes only the version and this credit line.",
+    "evidence": "docs/research/device-review-voltas.183inv-can.md; owner's remote compared on 2026-12-06; carry-over test packages/catalog-tools/credit-carry-over.test.ts",
+    "summary": "Checked on the real remote: finding buttons only. No official manual, so button meanings are not covered."
   }
 }

@@ -17,7 +17,16 @@ import { isWithdrawn, refreshWithdrawals } from "./offline/withdrawals.ts";
 import { SavedPanel } from "./offline/SavedPanel.tsx";
 import { UpdateBanner, GuideActivityContext, type GuideActivity } from "./offline/UpdateBanner.tsx";
 const entries = index as Entry[];
-const categories = [...new Set(entries.map(({ manifest }) => manifest.device.category))].sort();
+function latestPackages() {
+  const latestByDevice = new Map<string, Entry>();
+  for (const entry of entries) {
+    const { device, packageVersion } = entry.manifest;
+    const latest = latestByDevice.get(device.id);
+    if (!latest || packageVersion.localeCompare(latest.manifest.packageVersion, "en", { numeric: true }) > 0)
+      latestByDevice.set(device.id, entry);
+  }
+  return latestByDevice;
+}
 const Editor = lazy(() => import("./editor/Editor.tsx"));
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
 
@@ -138,10 +147,11 @@ function LockedHelp({ entry, linkToPanel = false }: { entry: Entry; linkToPanel?
   </>;
 }
 
-function Catalog({ unknown }: { unknown: boolean }) {
+function Catalog({ unknown, currentEntries }: { unknown: boolean; currentEntries: Entry[] }) {
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("");
-  const matches = searchCatalog(entries, query, category).sort((a, b) =>
+  const categories = [...new Set(currentEntries.map(({ manifest }) => manifest.device.category))].sort();
+  const matches = searchCatalog(currentEntries, query, category).sort((a, b) =>
     a.manifest.device.manufacturer.localeCompare(b.manifest.device.manufacturer, "en") ||
     a.manifest.device.model.localeCompare(b.manifest.device.model, "en"),
   );
@@ -187,10 +197,12 @@ function Catalog({ unknown }: { unknown: boolean }) {
 }
 function Detail({
   entry,
+  latest,
   online,
   blocked,
 }: {
   entry: Entry;
+  latest: Entry;
   online: boolean;
   blocked: boolean;
 }) {
@@ -202,6 +214,11 @@ function Detail({
       <p className="identity">
         {m.device.manufacturer} · {m.device.variant} · v{m.packageVersion}
       </p>
+      {latest !== entry && (
+        <p className="notice">
+          <a href={route(latest.manifest)}>{ui.openNewerVersion(latest.manifest.packageVersion)}</a>
+        </p>
+      )}
       <section className="sheet guides-card">
         <h2>{ui.guides}</h2>
         <ReviewScope entry={entry} />
@@ -240,6 +257,7 @@ function Detail({
   );
 }
 export function App() {
+  const [latestByDevice] = useState(latestPackages);
   const [activity, setActivity] = useState<GuideActivity>(null);
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
@@ -387,7 +405,7 @@ export function App() {
           </a>
         )}
         {home ? (
-          <Catalog unknown={hash === "#/identify"} />
+          <Catalog unknown={hash === "#/identify"} currentEntries={[...latestByDevice.values()]} />
         ) : library ? (
           <Library entries={entries} />
         ) : contribute ? (
@@ -402,7 +420,7 @@ export function App() {
           </Suspense>
         ) : detail ? (
           <SavedPanel key={entry.digest} entry={entry} online={online}>
-            <Detail entry={entry} online={online} blocked={blocked} />
+            <Detail entry={entry} latest={latestByDevice.get(entry.manifest.device.id)!} online={online} blocked={blocked} />
           </SavedPanel>
         ) : w && entry && blocked && !withdrawn && review === "unreviewed" ? (
           <>

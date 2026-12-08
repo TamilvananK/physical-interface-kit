@@ -18,6 +18,7 @@ export const ui = {
     withdrawn: "Withdrawn",
   },
   reviewedBy: (reviewer: string, date: string) => "Checked by " + reviewer + " on " + date + ".",
+  openNewerVersion: (version: string) => "Open newer version " + version,
   reviewDetails: "What was checked",
   catalogHeading: "Follow your panel one step at a time",
   intro: "Match your appliance label and stop if anything looks different. Try a practice panel first if you want to see how a guide works.",
