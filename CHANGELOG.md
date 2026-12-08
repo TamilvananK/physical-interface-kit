@@ -34,7 +34,7 @@ The credit files (`ATTRIBUTION.md`) in the LG and Voltas 0.1.0 packages still ca
 
 ### Roadmap
 
-1. Release LG and Voltas 0.1.1 with corrected credit text.
+1. Release LG and Voltas 0.1.1 with corrected credit text. The credit edits change the package digests, so release requires new review records for the new digests with the owner's approval. A test will verify that only the credit line changes in each package apart from the version bump. The owner will then confirm that the 2026-12-06 device check still applies. See the [schema notes](docs/schema.md).
 2. Run Lighthouse checks on every pull request and once a week on a schedule.
 3. Add a QR code and a small sticker to the print sheet.
 4. Add point-and-find on phones only. Photograph the panel and tap four named controls. The app circles the control for the current step. The app never stores or sends the photo.

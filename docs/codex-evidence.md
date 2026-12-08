@@ -63,7 +63,7 @@ These commits through v0.1.0 were made by Claude Code. Every other commit was bu
 
 ## After submission
 
-The challenge window runs for one month from the 2026-11-28 workshop. Tag v0.1.0 marks the submitted state. Each pull request after the submission gets one row here.
+The official submission form says to start and submit the project within one month of the workshop date. The owner entered 2026-11-28 as the workshop date. Tag v0.1.0 marks the submitted state. Each pull request after the submission gets one row here.
 
 | Date | Pull request | Change | Model · effort | Why |
 | --- | --- | --- | --- | --- |
