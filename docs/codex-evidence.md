@@ -49,7 +49,7 @@ These are the challenge's eight stages: Understand, Plan, Build, Test, Review, D
 
 ## Commits not built by Codex
 
-These commits through v0.1.0 were made by Claude Code. Every other commit was built by Codex and reviewed by Claude Code.
+These commits through v0.1.0 were made by Claude Code. Every other commit through v0.1.0 was built by Codex and reviewed by Claude Code. For later work, the "After submission" table says what Claude Code built.
 
 | Commit | Change |
 | --- | --- |
@@ -68,7 +68,7 @@ The official submission form says to start and submit the project within one mon
 | Date | Pull request | Change | Model · effort | Why |
 | --- | --- | --- | --- | --- |
 | 2026-12-08 | [#1](https://github.com/TamilvananK/physical-interface-kit/pull/1) | Docs refresh. Updated README and CHANGELOG, added the Codex capabilities section and documented the pull request process in AGENTS.md. | `gpt-6.2-sol` · medium | A fast model at medium effort is enough for docs and saves usage for risky code. |
-| 2026-12-08 | [#2](https://github.com/TamilvananK/physical-interface-kit/pull/2) | LG and Voltas 0.1.1 with corrected credit text and carried-over reviews | `gpt-6.2-astra` · high | It changes package versions and review records, where a mistake could unlock unreviewed content. |
+| 2026-12-08 | [#2](https://github.com/TamilvananK/physical-interface-kit/pull/2) | LG and Voltas 0.1.1 with corrected credit text and carried-over reviews | `gpt-6.2-astra` · high | It changes package versions and review records, where a mistake could unlock unreviewed content. Codex built the packages, the review fixes and the tests. On 2026-12-23 the Codex account no longer accepted the planned models, so Claude Code finished the LG credit line and recorded the owner's confirmation. |
 
 ## Results at submission
 
