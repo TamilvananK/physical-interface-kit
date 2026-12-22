@@ -9,10 +9,12 @@ export function SavedPanel({
   entry,
   online,
   children,
+  fallback,
 }: {
   entry: Entry;
   online: boolean;
   children: ReactNode;
+  fallback?: ReactNode;
 }) {
   const [status, setStatus] = useState<"checking" | "ready" | "missing">(
     "checking",
@@ -36,7 +38,7 @@ export function SavedPanel({
   if (online || status === "ready") return children;
   if (status === "checking")
     return <p role="status">{catalogUi.checkingFiles}</p>;
-  return (
+  return fallback ?? (
     <section className="sheet">
       <h1>{catalogUi.panelUnavailable}</h1>
       <p>{catalogUi.recoverOffline}</p>

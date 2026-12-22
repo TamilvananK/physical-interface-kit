@@ -23,11 +23,11 @@
     "evidence": "docs/research/device-review-lg.t65sksf4z.md; LG owner's manual MFL68486525 Rev.01_150722, pages 12, 16, 17 and 31; carry-over test packages/catalog-tools/credit-carry-over.test.ts",
     "summary": "Checked on the real washer against the LG manual."
   },
-  "725beeaa4998c936d05db2ba939d64f4565b38ab38a4c3fdd35dc22b82b560ad": {
+  "7036673a207076aa3e0dd8dceca01dddc1c455b98ad7e050d13a5cf8545961f1": {
     "status": "device-tested",
     "reviewer": "TamilvananK",
     "date": "2026-12-08",
-    "scope": "Remote PUS000EF036U supplied with Voltas 183INV CAN, package 0.1.1: the labels and positions of all 18 controls and the six-step identification guide were compared with the owner's remote. Finding buttons only. No official manual was found, so button meanings and operating steps such as Cool mode are not covered. Carried over from the owner's 2026-12-06 device check of package 0.1.0. A test confirms that 0.1.1 changes only the version and this credit line.",
+    "scope": "Remote PUS000EF036U supplied with Voltas 183INV CAN, package 0.1.1: the labels and positions of all 18 controls and the six-step identification guide were compared with the owner's remote. Finding buttons only. No official manual was found, so button meanings and operating steps such as Cool mode are not covered. Carried over from the owner's 2026-12-06 device check of package 0.1.0. A test confirms that 0.1.1 changes only the version and these two credit lines.",
     "evidence": "docs/research/device-review-voltas.183inv-can.md; owner's remote compared on 2026-12-06; carry-over test packages/catalog-tools/credit-carry-over.test.ts",
     "summary": "Checked on the real remote: finding buttons only. No official manual, so button meanings are not covered."
   }

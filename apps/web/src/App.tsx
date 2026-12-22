@@ -17,12 +17,16 @@ import { isWithdrawn, refreshWithdrawals } from "./offline/withdrawals.ts";
 import { SavedPanel } from "./offline/SavedPanel.tsx";
 import { UpdateBanner, GuideActivityContext, type GuideActivity } from "./offline/UpdateBanner.tsx";
 const entries = index as Entry[];
+function compareVersions(a: Entry, b: Entry) {
+  return a.manifest.packageVersion.localeCompare(b.manifest.packageVersion, "en", { numeric: true });
+}
 function latestPackages() {
   const latestByDevice = new Map<string, Entry>();
   for (const entry of entries) {
-    const { device, packageVersion } = entry.manifest;
+    if (isWithdrawn(entry) || reviewStatus(entry) === "withdrawn") continue;
+    const { device } = entry.manifest;
     const latest = latestByDevice.get(device.id);
-    if (!latest || packageVersion.localeCompare(latest.manifest.packageVersion, "en", { numeric: true }) > 0)
+    if (!latest || compareVersions(entry, latest) > 0)
       latestByDevice.set(device.id, entry);
   }
   return latestByDevice;
@@ -125,8 +129,7 @@ function CatalogGroup({ title, entries, practice = false }: {
                 <h3>{m.device.model}</h3>
                 <p>{m.device.variant} · v{m.packageVersion}</p>
                 <DeviceStatus entry={entry} compact />
-                {isWithdrawn(entry) ? <p>{catalogUi.withdrawnCard}</p> :
-                  reviewStatus(entry) === "unreviewed" && <p>{catalogUi.locked}</p>}
+                {reviewStatus(entry) === "unreviewed" && <p>{catalogUi.locked}</p>}
                 <p className="facts">{ui.counts(m.panels.length, m.controls.length, m.workflows.length)}</p>
                 <a className="primary" href={route(m)}>{ui.open} <span aria-hidden="true">→</span></a>
               </div>
@@ -202,7 +205,7 @@ function Detail({
   blocked,
 }: {
   entry: Entry;
-  latest: Entry;
+  latest: Entry | undefined;
   online: boolean;
   blocked: boolean;
 }) {
@@ -214,10 +217,13 @@ function Detail({
       <p className="identity">
         {m.device.manufacturer} · {m.device.variant} · v{m.packageVersion}
       </p>
-      {latest !== entry && (
-        <p className="notice">
-          <a href={route(latest.manifest)}>{ui.openNewerVersion(latest.manifest.packageVersion)}</a>
-        </p>
+      {latest && compareVersions(latest, entry) > 0 && (
+        <SavedPanel key={latest.digest} entry={latest} online={online}
+          fallback={<p className="notice">{ui.reconnectForVersion(latest.manifest.packageVersion)}</p>}>
+          <p className="notice">
+            <a href={route(latest.manifest)}>{ui.openNewerVersion(latest.manifest.packageVersion)}</a>
+          </p>
+        </SavedPanel>
       )}
       <section className="sheet guides-card">
         <h2>{ui.guides}</h2>
@@ -257,7 +263,7 @@ function Detail({
   );
 }
 export function App() {
-  const [latestByDevice] = useState(latestPackages);
+  const latestByDevice = latestPackages();
   const [activity, setActivity] = useState<GuideActivity>(null);
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
@@ -420,7 +426,7 @@ export function App() {
           </Suspense>
         ) : detail ? (
           <SavedPanel key={entry.digest} entry={entry} online={online}>
-            <Detail entry={entry} latest={latestByDevice.get(entry.manifest.device.id)!} online={online} blocked={blocked} />
+            <Detail entry={entry} latest={latestByDevice.get(entry.manifest.device.id)} online={online} blocked={blocked} />
           </SavedPanel>
         ) : w && entry && blocked && !withdrawn && review === "unreviewed" ? (
           <>

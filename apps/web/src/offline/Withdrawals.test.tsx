@@ -6,6 +6,7 @@ import {
   screen,
   fireEvent,
   within,
+  waitFor,
 } from "@testing-library/react";
 import { App } from "../App.tsx";
 import sample from "../../../../registry/devices/demo.example.practice-panel-x/0.1.1/device.json";
@@ -71,8 +72,7 @@ it("rejects a changed suffix and checks withdrawals again when the user starts",
 });
 it("recovers an unknown public version without replacing the link", async () => {
   vi.stubGlobal("fetch", async () => Response.json([]));
-  const hash =
-    "#/device/" + sample.device.id + "/8.0.0/guide/identify-controls";
+  const hash = "#/device/voltas.183inv-can/8.0.0/guide/find-buttons";
   window.history.replaceState(null, "", hash);
   render(<App />);
   expect(
@@ -88,14 +88,34 @@ it("recovers an unknown public version without replacing the link", async () => 
     screen.getByRole("link", { name: "Return to panel catalog" }),
   );
   const search = await screen.findByRole("searchbox");
-  fireEvent.change(search, { target: { value: "PAPER Panel x" } });
+  fireEvent.change(search, { target: { value: "VOLTAS 1.5 ton inverter AC" } });
   const card = screen.getByRole("article");
   expect(
-    within(card).getByRole("heading", { name: "Practice Panel X" }),
+    within(card).getByRole("heading", { name: "183INV CAN" }),
   ).toBeTruthy();
   fireEvent.change(screen.getByRole("combobox"), {
     target: { value: "washer" },
   });
   expect(screen.queryByRole("article")).toBeNull();
   expect(screen.getByText(/No matching panels/)).toBeTruthy();
+});
+
+it("updates the LG catalog card when the feed withdraws 0.1.1 and offers no upgrade from 0.1.0", async () => {
+  const deviceId = "lg.t65sksf4z";
+  const route = "#/device/" + deviceId + "/";
+  const feed: { deviceId: string; packageVersion: string }[] = [];
+  vi.stubGlobal("fetch", async () => Response.json(feed));
+  render(<App />);
+  const inspect = () => within(screen.getByRole("heading", { name: "T65SKSF4Z" }).closest("article")!)
+    .getByRole("link", { name: /Inspect panel/ });
+  expect(inspect().getAttribute("href")).toBe(route + "0.1.1");
+  feed.push({ deviceId, packageVersion: "0.1.1" });
+  fireEvent(window, new Event("focus"));
+  await waitFor(() => expect(inspect().getAttribute("href")).toBe(route + "0.1.0"));
+  fireEvent.click(inspect());
+  await screen.findByText("Checked by TamilvananK on 2026-12-06.");
+  expect(screen.queryByRole("link", { name: /Open newer version/ })).toBeNull();
+  window.location.hash = route + "0.1.1";
+  await screen.findByRole("alert");
+  expect(screen.queryByRole("link", { name: /Open newer version/ })).toBeNull();
 });

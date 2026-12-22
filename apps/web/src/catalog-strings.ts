@@ -15,7 +15,6 @@ export const catalogUi = {
   noResults:
     "No matching panels. Check every letter and suffix on the model label.",
   contributeMissing: "Contribute a missing model",
-  withdrawnCard: "Withdrawn · guides unavailable",
   compareLabel:
     "Compare the full model and variant above with the printed model label. Include its suffix.",
   unknownModel: "Wrong or unknown model",
