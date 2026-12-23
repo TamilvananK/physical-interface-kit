@@ -9,4 +9,4 @@ Run `npm run build` and `npm run test:e2e` from the repository root on a host wh
 | `editor.png` | The contributor’s three-control map before creating the workflow |
 | `library.png` | A verified saved version in the phone-width library |
 
-Claude Code last wrote all four images with `npm run test:e2e` on 2026-12-23, on Windows with Chromium 159.0.8154.6. The README uses `guide.png`.
+Claude Code last wrote all four images with `npm run test:e2e` on 2026-12-23, on Windows with Chromium 159.0.8154.6. The README shows [demo.gif](../demo.gif) instead. After a build, `node scripts/make-demo.mjs` records it again.

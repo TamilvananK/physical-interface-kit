@@ -16,6 +16,16 @@ A coding agent can prepare the draft with the [map-a-device skill](../.agents/sk
 4. Use **Validate package** to find field paths that need correction. **Preview** opens the control map or a guide in memory. **Export ZIP** repeats validation, includes the sanitized image bytes and records the digest.
 5. Choose **Save local draft** for work in progress. Use a distinct draft name to keep another copy. A concurrent edit to a saved draft produces a conflict message. Opening a ZIP in another browser creates an unreviewed local copy. Save it explicitly to keep it after reload.
 
+## Validate from the command line
+
+```sh
+npm run validate -- registry/devices/demo.example.practice-panel/0.1.1
+npm run validate -- registry/devices/demo.example.practice-panel/0.1.1/device.json --json
+npm run validate:catalog
+```
+
+Both CLI forms check the full directory and exit nonzero on failure. Each issue has a code, path and message. Catalog compilation also checks directory identity, the digest-bound demo pin or registry review, and the withdrawal list. See the [schema notes](schema.md) and [implementation plan](implementation-plan.md).
+
 ## Check the portable result
 
 Open the exported ZIP in a fresh browser profile. Compare the diagram and its numbered directory, source locator, exact variant and step order. Trigger a mismatch, then restart and finish. Review status should read unreviewed even if the original was reviewed. For an independent check, validate an unpacked copy of **your own** export with the Node CLI. For an unfamiliar archive, use the bounded editor import first. Keep the ZIP as a backup before clearing the origin’s storage.
