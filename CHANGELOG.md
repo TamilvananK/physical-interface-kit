@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- When a guide stops, the heading below **Copy what happened** no longer touches the button.
 - A skill for coding agents, [map-a-device](.agents/skills/map-a-device/SKILL.md), covers adding a real device: exact model, evidence, measured drawing, guides that start nothing, and a blank checklist for the owner. Claude Code tried it on an invented remote. Codex hasn't run it yet.
 - Every Monday, GitHub repeats all tests and the dependency audit, goes through the live app like a visitor on a phone, and opens the links in the contest submission. A problem opens one issue, and the next clean run closes it. A dead link to a manufacturer's manual is only a warning.
 - Print sheets for checked devices end with a QR code sticker. Scanning it opens the printed guide's device page on a phone, where the model check still comes first. The page says so if that version was replaced or withdrawn. **Show the QR code** shows the same code on screen. Nobody has scanned one from paper with a real phone yet.
