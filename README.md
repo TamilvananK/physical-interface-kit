@@ -82,6 +82,8 @@ npm run preview
 
 The browser smoke starts its own loopback production preview. It exercises keyboard navigation, axe scans, model mismatch, ZIP exchange, verified offline reload and withdrawals. Release screenshot paths are in [the capture guide](docs/screenshots/README.md). A supported Chromium host is required.
 
+Every Monday, GitHub repeats these checks. It also goes through the live app like a visitor on a phone and opens the links in the contest submission. If something is wrong, it opens an issue. [Weekly runs](https://github.com/TamilvananK/physical-interface-kit/actions/workflows/weekly.yml) · To run the live part yourself, use `npm run test:live`.
+
 Search **LG 6.5 kg top load** for the T65SKSF4Z washer panel. Search **Voltas 1.5 ton inverter AC** for the remote diagram and its label-reading exercise. Confirm model **183INV CAN** and remote code **PUS000EF036U**. The owner (TamilvananK) checked both devices on 2026-12-06 and confirmed on 2026-12-08 that the check covers the current 0.1.1 packages, so their guides are unlocked. The Voltas review covers finding buttons only, because no official manual was found. See the [current review records](registry/reviews/index.json) and the owner's completed [LG checklist](docs/research/device-review-lg.t65sksf4z.md) and [Voltas checklist](docs/research/device-review-voltas.183inv-can.md). The [Milestone C report](docs/milestone-reports/C.md) is the historical record. The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 ## Self-host the static build

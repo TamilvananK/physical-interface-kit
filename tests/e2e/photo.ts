@@ -126,7 +126,7 @@ export async function photoSmoke(browser: Browser, origin: string) {
     const faults: string[] = [];
     page.on("pageerror", (error) => faults.push(error.message));
     page.on("request", (r) => {
-      if (r.method() !== "GET" || !(r.url().startsWith(origin) || r.url().startsWith("blob:" + origin)))
+      if (r.method() !== "GET" || !(r.url().startsWith(origin) || r.url().startsWith("blob:" + new URL(origin).origin + "/")))
         faults.push(r.method() + " " + r.url());
     });
     const audit = async () => {

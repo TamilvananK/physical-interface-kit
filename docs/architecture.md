@@ -52,3 +52,11 @@ The worker installs the manifest and six icon files in the same SHA-256-checked 
 The active worker serves its complete cached shell on ordinary reloads. A newer worker installs its integrity-checked boot files in a separate revision cache and waits. In a controlled tab, `offline/shell.ts` detects an already-waiting worker or an installation that finishes later. It checks on load, when the tab becomes visible and every 15 minutes while visible, with at least a minute between network checks.
 
 **Reload** sends `SKIP_WAITING` to the waiting worker. The worker accepts the message from a same-origin client, activates, retains one complete previous shell and claims the open tabs. The tab that requested activation reloads once on `controllerchange`. Other tabs keep their running bundle and offer **Reload to finish the update**. The first worker claim is silent. Public guide progress is keyed by package digest and workflow, so reloading the same guide restores its saved step paused and requires the exact label and current state before resuming.
+
+### Weekly check
+
+[`weekly.yml`](../.github/workflows/weekly.yml) runs every Monday, or when someone starts it by hand. It repeats the pull request checks. Then [`live.ts`](../tests/e2e/live.ts) runs the phone, photo and sticker tests on the live app and opens each address in [`published-links.ts`](../tests/e2e/published-links.ts) without signing in. A missing or moved page fails the run. github.com can turn away the shared machines this runs on, so an unclear answer from it is only a warning. A dead link to a manufacturer's manual is only a warning too.
+
+Only the last job can write, and it can write only issues. It opens one issue for a problem, adds later problems to it and closes it after a clean run.
+
+GitHub pauses the schedule after 60 days without activity in the repository. To start it again, open **Actions**, choose **Weekly check** and select **Enable workflow**.

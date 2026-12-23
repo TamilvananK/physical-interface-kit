@@ -5,7 +5,7 @@ export default defineConfig({
     include: [
       "packages/**/*.test.ts",
       "apps/web/**/*.test.{ts,tsx}",
-      "tests/docs/**/*.test.ts",
+      "tests/{docs,e2e}/**/*.test.ts",
     ],
     coverage: {
       provider: "v8",
