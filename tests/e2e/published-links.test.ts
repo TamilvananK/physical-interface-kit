@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { check, judge, links, type Answer } from "./published-links.ts";
+import { check, conclude, judge, links, type Answer } from "./published-links.ts";
 
 const [repository, evidence, app] = links as [typeof links[0], typeof links[0], typeof links[0]];
 const manual = { name: "The LG manual", url: "https://example.com/manual.pdf" };
@@ -57,5 +57,27 @@ describe("checking a link", () => {
     const visit = vi.fn(async () => ({ status: 404 }));
     expect(await check(evidence, visit, pause())).toMatchObject({ serious: true });
     expect(visit).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the conclusion", () => {
+  const missing = { serious: true, text: "The evidence pack answers 404" };
+  const unclear = { serious: false, text: "The evidence pack gave no clear answer (429)" };
+  const oldManual = { serious: false, text: "The LG manual answers 404" };
+  it("says that everything opens only when every submitted link did", () => {
+    expect(conclude([], [], [])).toEqual({
+      problems: [], unclear: [], warnings: [], verdict: "The live app works and every submitted link opens.",
+    });
+    expect(conclude([], [unclear], [])).toEqual({
+      problems: [], unclear: [unclear.text], warnings: [unclear.text],
+      verdict: "The live app works, but not every submitted link could be checked.",
+    });
+  });
+  it("counts a broken app or a missing page as a problem, and a dead manual as a warning", () => {
+    const broken = { serious: true, text: "Opening each page failed on the live app" };
+    expect(conclude([broken], [missing], [oldManual])).toEqual({
+      problems: [broken.text, missing.text], unclear: [], warnings: [oldManual.text], verdict: "Something is wrong. See the errors above.",
+    });
+    expect(conclude([], [], [{ ...oldManual, serious: true }])).toMatchObject({ problems: [], warnings: [oldManual.text] });
   });
 });

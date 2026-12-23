@@ -69,3 +69,19 @@ export async function check(
   }
   return judge(link, answer);
 }
+
+/** Sums up the run. A submitted link without a clear answer hasn't opened, so it is named on its own. */
+export function conclude(app: Finding[], submitted: Finding[], manuals: Finding[]) {
+  const texts = (findings: Finding[]) => findings.map((finding) => finding.text);
+  const problems = texts([...app, ...submitted.filter((finding) => finding.serious)]);
+  const unclear = texts(submitted.filter((finding) => !finding.serious));
+  return {
+    problems,
+    unclear,
+    // The manuals are on someone else's website. A dead link needs a new source, but the app still works.
+    warnings: [...unclear, ...texts(manuals)],
+    verdict: problems.length ? "Something is wrong. See the errors above."
+      : unclear.length ? "The live app works, but not every submitted link could be checked."
+      : "The live app works and every submitted link opens.",
+  };
+}

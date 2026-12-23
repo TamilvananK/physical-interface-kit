@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { appendFile, glob, readFile } from "node:fs/promises";
 import { chromium, expect, type Browser } from "@playwright/test";
-import { check, links, LIVE, type Finding, type Link } from "./published-links.ts";
+import { check, conclude, links, LIVE, type Finding, type Link } from "./published-links.ts";
 import { phoneSmoke } from "./phone.ts";
 import { photoSmoke } from "./photo.ts";
 import { stickerSmoke } from "./sticker.ts";
@@ -56,23 +56,25 @@ async function manuals() {
 
 const browser = await chromium.launch();
 try {
-  const findings = await Promise.all([
-    works(browser, "Opening each page", pagesOpen),
-    works(browser, "Following every guide on a phone", phoneSmoke),
-    works(browser, "Finding buttons on a photo", photoSmoke),
-    works(browser, "Scanning the QR code stickers", stickerSmoke),
-    ...links.map((link) => check(link)),
-    // Someone else's website. A dead link there needs a new source, but the app still works.
-    ...(await manuals()).map(async (link) => {
-      const finding = await check(link);
-      return finding && { ...finding, serious: false };
-    }),
+  const found = async (checks: Promise<Finding | undefined>[]) => (await Promise.all(checks)).filter((finding) => finding !== undefined);
+  const [app, submitted, sources] = await Promise.all([
+    found([
+      works(browser, "Opening each page", pagesOpen),
+      works(browser, "Following every guide on a phone", phoneSmoke),
+      works(browser, "Finding buttons on a photo", photoSmoke),
+      works(browser, "Scanning the QR code stickers", stickerSmoke),
+    ]),
+    found(links.map((link) => check(link))),
+    found((await manuals()).map((link) => check(link))),
   ]);
-  const problems = findings.filter((finding) => finding?.serious).map((finding) => finding!.text);
-  for (const finding of findings) if (finding) console.log((finding.serious ? "::error::" : "::warning::") + finding.text);
-  if (process.env["GITHUB_OUTPUT"]) await appendFile(process.env["GITHUB_OUTPUT"], "problems=" + problems.join(". ") + "\n");
+  const { problems, unclear, warnings, verdict } = conclude(app, submitted, sources);
+  for (const text of warnings) console.log("::warning::" + text);
+  for (const text of problems) console.log("::error::" + text);
+  console.log(verdict);
+  // The weekly workflow writes the issue from these two lines.
+  if (process.env["GITHUB_OUTPUT"])
+    await appendFile(process.env["GITHUB_OUTPUT"], "problems=" + problems.join(". ") + "\nunclear=" + unclear.join(". ") + "\n");
   if (problems.length) process.exitCode = 1;
-  else console.log("The live app works and every submitted link opens.");
 } finally {
   await browser.close();
 }

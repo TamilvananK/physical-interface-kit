@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       problems: ${{ steps.check.outputs.problems }}
+      unclear: ${{ steps.check.outputs.unclear }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,11 +52,15 @@ jobs:
           TESTS: ${{ needs.tests.result }}
           LIVE: ${{ needs.live.result }}
           PROBLEMS: ${{ needs.live.outputs.problems }}
+          UNCLEAR: ${{ needs.live.outputs.unclear }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           issue=$(gh issue list --limit 200 --json number,title,author --jq "map(select(.title == \"$TITLE\" and .author.login == \"app/github-actions\"))[0].number // empty")
           if [ "$TESTS" = success ] && [ "$LIVE" = success ]; then
-            [ -z "$issue" ] || gh issue close "$issue" --comment "Everything passes again: $RUN"
+            # The issue may be about a link that couldn't be checked this time, so it stays open then.
+            if [ -n "$issue" ] && [ -z "$UNCLEAR" ]; then
+              gh issue close "$issue" --comment "Everything passes again: $RUN"
+            fi
             exit
           fi
           body="- Tests and dependency audit: $TESTS

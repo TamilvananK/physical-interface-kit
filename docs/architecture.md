@@ -57,6 +57,6 @@ The active worker serves its complete cached shell on ordinary reloads. A newer 
 
 [`weekly.yml`](../.github/workflows/weekly.yml) runs every Monday, or when someone starts it by hand. It repeats the pull request checks. Then [`live.ts`](../tests/e2e/live.ts) runs the phone, photo and sticker tests on the live app and opens each address in [`published-links.ts`](../tests/e2e/published-links.ts) without signing in. A missing or moved page fails the run. github.com can turn away the shared machines this runs on, so an unclear answer from it is only a warning. A dead link to a manufacturer's manual is only a warning too.
 
-Only the last job can write, and it can write only issues. It opens one issue for a problem, adds later problems to it and closes it after a clean run.
+Only the last job can write, and it can write only issues. It opens one issue for a problem and adds later problems to it. It closes the issue once everything passes and every submitted link has opened.
 
 GitHub pauses the schedule after 60 days without activity in the repository. To start it again, open **Actions**, choose **Weekly check** and select **Enable workflow**.
