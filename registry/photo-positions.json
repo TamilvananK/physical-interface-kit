@@ -1,0 +1,33 @@
+{
+  "b61c5f53df7127ba70317cd9bfe07589250037592b9a8281c7a126f16bd03461": {
+    "package": "lg.t65sksf4z/0.1.1",
+    "panelId": "front",
+    "source": "Measured on 2026-12-23 from the top-view picture on LG India's T65SKSF4Z product page, in that picture's pixels. Checked against LG's front and left-hand pictures. Not yet tried on the real washer.",
+    "anchors": [
+      { "control": "process-lamps", "tap": "the word Rinse", "at": [752, 900] },
+      { "control": "power", "tap": "the middle of the round Power button" },
+      { "control": "start-pause", "tap": "the middle of the round Start/Pause button" },
+      { "control": "water-level", "tap": "the middle of the round Water Level button" }
+    ],
+    "controls": {
+      "power": { "centre": [992.25, 914], "size": [33, 33] },
+      "start-pause": { "centre": [958.5, 953.25], "size": [40, 40] },
+      "program": { "centre": [865.25, 955.5], "size": [34, 34] },
+      "water-level": { "centre": [742.75, 955], "size": [34, 34] },
+      "process": { "centre": [804, 955], "size": [34, 34] },
+      "process-lamps": { "centre": [749.5, 900], "size": [26, 30] },
+      "readout": { "centre": [804.5, 898.25], "size": [38, 24] }
+    }
+  },
+  "7036673a207076aa3e0dd8dceca01dddc1c455b98ad7e050d13a5cf8545961f1": {
+    "package": "voltas.183inv-can/0.1.1",
+    "panelId": "front",
+    "source": "Uses the package drawing's own positions. Checked on 2026-12-23 against the owner's photo of the remote. The LCD is too far from the four taps to place.",
+    "anchors": [
+      { "control": "temp-minus", "tap": "the middle of the TEMP − button" },
+      { "control": "temp-plus", "tap": "the middle of the TEMP + button" },
+      { "control": "wifi-adj", "tap": "the middle of the WiFi/ADJ button" },
+      { "control": "temp", "tap": "the middle of the TEMP button, bottom left" }
+    ]
+  }
+}

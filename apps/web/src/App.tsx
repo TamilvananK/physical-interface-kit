@@ -9,6 +9,7 @@ import { Disclosure, useNarrowScreen } from "./Disclosure.tsx";
 import { Guide } from "./Guide.tsx";
 import { PrintSheet } from "./PrintSheet.tsx";
 import { RouteBoundary } from "./RouteBoundary.tsx";
+import { positionsFor } from "./photo/photo.ts";
 import { ui } from "./strings.ts";
 import "./style.css";
 
@@ -258,7 +259,8 @@ function Detail({
       </section>
       <div className="columns detail">
         <div>
-          {m.panels.map(p => <Panel key={p.id} p={p} m={m} base={base} collapseDirectory />)}
+          {m.panels.map(p => <Panel key={p.id} p={p} m={m} base={base} collapseDirectory
+            positions={blocked ? undefined : positionsFor(entry)} />)}
         </div>
         <div>
           <PrintSheet entry={entry} />

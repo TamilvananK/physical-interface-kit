@@ -1,22 +1,11 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-  type RefObject,
-} from "react";
-import type {
-  PID,
-  Control,
-  Panel as PanelData,
-  Localized,
-} from "../../../packages/schema/types.ts";
-import { project } from "../../../packages/core/src/geometry.ts";
-import { ui } from "./strings.ts";
+import { useEffect, useRef, useState } from "react";
+import type { PID, Panel as PanelData, Localized } from "../../../packages/schema/types.ts";
+import type { PhotoPositions } from "../../../packages/core/src/photo-positions.ts";
+import { photoUi, ui } from "./strings.ts";
 import { Disclosure } from "./Disclosure.tsx";
-
-type Base = string | ReadonlyMap<string, string>;
+import { Diagram, place, Spots, type Base } from "./Diagram.tsx";
+import { useFinder, usePanelPhoto, type PanelPhoto } from "./photo/photo.ts";
+import { PhotoFinder } from "./photo/PhotoFinder.tsx";
 
 export function Sources({ m, ids }: { m: PID; ids: string[] }) {
   return (
@@ -47,60 +36,25 @@ export function Sources({ m, ids }: { m: PID; ids: string[] }) {
   );
 }
 
-function place(c: Control): CSSProperties {
-  const r = project(c.bounds, { x: 0, y: 0, w: 100, h: 100 });
-  return {
-    left: r.x + "%",
-    top: r.y + "%",
-    width: r.w + "%",
-    height: r.h + "%",
-  };
-}
-
-function Diagram({
-  m,
-  p,
-  base,
-  zoom,
-  view,
-  children,
-}: {
-  m: PID;
-  p: PanelData;
-  base: Base;
-  zoom: boolean;
-  view?: RefObject<HTMLDivElement | null>;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={"viewport" + (zoom ? " close-up" : "")}
-      ref={view}
-      tabIndex={zoom ? 0 : undefined}
-      role="region"
-      aria-label={ui.figure}
-    >
-      <div
-        className="diagram"
-        style={{ "--ratio": p.width / p.height } as CSSProperties}
-      >
-        <img
-          src={typeof base === "string" ? base + p.asset : base.get(p.asset)}
-          alt={p.alt[m.device.defaultLocale]}
-          width={p.width}
-          height={p.height}
-        />
-        {children}
-      </div>
-    </div>
-  );
-}
-
 export function ZoomButton({ zoom, set }: { zoom: boolean; set: (v: boolean) => void }) {
   return (
     <button className="quiet" onClick={() => set(!zoom)}>
       {zoom ? ui.resetZoom : ui.zoom}
     </button>
+  );
+}
+
+/** Once there is a photo: go back to the drawing, or take another one. */
+export function PhotoChoice({ photo, onPhoto, set, replace }: {
+  photo: PanelPhoto; onPhoto: boolean; set: (v: boolean) => void; replace: () => void;
+}) {
+  return (
+    <>
+      <button className="quiet" onClick={() => set(!onPhoto)}>
+        {onPhoto ? photoUi.showDrawing : photo.sample ? photoUi.showSample : photoUi.showPhoto}
+      </button>
+      <button className="quiet" onClick={replace}>{photoUi.another}</button>
+    </>
   );
 }
 
@@ -136,7 +90,7 @@ export function ControlList({
   );
 }
 
-/** One guide step: the diagram with only this step's controls marked, and where to find them. */
+/** One guide step: the picture with only this step's controls marked, and where to find them. */
 export function StepPanel({
   m,
   p,
@@ -144,6 +98,7 @@ export function StepPanel({
   focus,
   showAll,
   zoom,
+  photo,
 }: {
   m: PID;
   p: PanelData;
@@ -151,6 +106,7 @@ export function StepPanel({
   focus: string[];
   showAll: boolean;
   zoom: boolean;
+  photo?: PanelPhoto | null;
 }) {
   const controls = m.controls.filter((c) => c.panelId === p.id);
   const view = useRef<HTMLDivElement>(null);
@@ -159,7 +115,7 @@ export function StepPanel({
   useEffect(() => {
     const box = view.current,
       found = [...(box?.querySelectorAll<HTMLElement>(".marked") ?? [])];
-    if (!zoom || !box || !found.length) return;
+    if (!zoom || photo || !box || !found.length) return;
     const middle = (from: number[], to: number[]) =>
       (Math.min(...from) + Math.max(...to)) / 2;
     box.scrollLeft =
@@ -168,28 +124,14 @@ export function StepPanel({
     box.scrollTop =
       middle(found.map((s) => s.offsetTop), found.map((s) => s.offsetTop + s.offsetHeight)) -
       box.clientHeight / 2;
-  }, [zoom, marks]);
+  }, [zoom, marks, photo]);
   return (
     <section
       className={"panel-section step-panel" + (p.height > p.width ? " tall" : "")}
       aria-label={p.label[m.device.defaultLocale]}
     >
-      <Diagram m={m} p={p} base={base} zoom={zoom} view={view}>
-        {controls.map((c, i) => {
-          const marked = focus.includes(c.id);
-          return (
-            (marked || showAll) && (
-              <div
-                key={c.id}
-                aria-hidden="true"
-                className={"spot" + (marked ? " marked" : "")}
-                style={place(c)}
-              >
-                <span>{i + 1}</span>
-              </div>
-            )
-          );
-        })}
+      <Diagram m={m} p={p} base={base} zoom={zoom} view={view} photo={photo ?? null} marked={focus}>
+        <Spots controls={controls} marked={focus} showAll={showAll} photo={photo ?? null} />
       </Diagram>
       <ControlList m={m} p={p} only={focus} label={ui.where} />
     </section>
@@ -201,15 +143,26 @@ export function Panel({
   p,
   base,
   collapseDirectory = false,
+  positions,
 }: {
   m: PID;
   p: PanelData;
   base: Base;
   collapseDirectory?: boolean;
+  /** Offers to find the controls on a photo, when this panel has checked positions. */
+  positions?: PhotoPositions | undefined;
 }) {
   const controls = m.controls.filter((c) => c.panelId === p.id);
   const [selected, select] = useState(controls[0]?.id);
   const [zoom, setZoom] = useState(false);
+  const [photo, setPhoto] = usePanelPhoto();
+  const [finding, find, stopFinding] = useFinder();
+  const [onPhoto, setOnPhoto] = useState(true);
+  const shown = onPhoto ? photo : null;
+  const view = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (photo) view.current?.focus();
+  }, [photo]);
   const t = (v: Localized) => v[m.device.defaultLocale];
   const current = controls.find((c) => c.id === selected);
   const directory = (
@@ -228,22 +181,51 @@ export function Panel({
     <section className="panel-section" aria-label={t(p.label)}>
       <div className="plate-head">
         <h2>{t(p.label)}</h2>
-        <ZoomButton zoom={zoom} set={setZoom} />
+        <div className="buttons">
+          <ZoomButton zoom={zoom} set={setZoom} />
+          {photo ? (
+            <PhotoChoice photo={photo} onPhoto={onPhoto} set={setOnPhoto} replace={find} />
+          ) : (
+            positions?.panelId === p.id && (
+              <button className="quiet" onClick={find}>{photoUi.openPanel}</button>
+            )
+          )}
+        </div>
       </div>
-      <Diagram m={m} p={p} base={base} zoom={zoom}>
-        {controls.map((c, i) => (
-          <button
-            type="button"
-            key={c.id}
-            className={"spot" + (selected === c.id ? " marked" : "")}
-            aria-pressed={selected === c.id}
-            aria-label={ui.control + " " + (i + 1) + ", " + t(c.label)}
-            onClick={() => select(c.id)}
-            style={place(c)}
-          >
-            <span>{i + 1}</span>
-          </button>
-        ))}
+      {finding > 0 && positions && (
+        <PhotoFinder
+          key={finding}
+          m={m}
+          p={p}
+          base={base}
+          positions={positions}
+          onUse={(found) => {
+            setPhoto(found);
+            setOnPhoto(true);
+            stopFinding();
+          }}
+          onClose={stopFinding}
+        />
+      )}
+      <Diagram m={m} p={p} base={base} zoom={zoom} photo={shown} view={view} marked={selected ? [selected] : []}>
+        {controls.map((c, i) => {
+          const style = place(c, shown);
+          return (
+            style && (
+              <button
+                type="button"
+                key={c.id}
+                className={"spot" + (selected === c.id ? " marked" : "")}
+                aria-pressed={selected === c.id}
+                aria-label={ui.control + " " + (i + 1) + ", " + t(c.label)}
+                onClick={() => select(c.id)}
+                style={style}
+              >
+                <span>{i + 1}</span>
+              </button>
+            )
+          );
+        })}
       </Diagram>
       {collapseDirectory
         ? <Disclosure title={ui.controls}>{directory}</Disclosure>

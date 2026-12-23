@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Find buttons on your own photo of the LG washer or the Voltas remote. Take one photo and tap four named spots. The app draws a box round the other buttons, asks whether the boxes fit, and shows your photo in the rest of the guide. It never saves or sends the photo, and a photo never answers a step. A sample lets anyone try it without the device. The washer's positions come from LG's product pictures and haven't been tried on the real washer yet.
 - Guide steps fit on one phone screen. Each step marks only its own controls, and a tall remote opens as a close-up on them. The answers now say **Yes, I see this** and **No, it looks different**.
 - While **Start guide** is unavailable, the page says what is still needed. The label check ignores spaces, and every letter, digit and suffix still has to match.
 - Catalog cards say what the appliance is and link straight to its guides. Model codes use a plain typeface, so they are easier to compare with a label.
@@ -40,11 +41,10 @@ An offline copy can miss a withdrawal until it reconnects. Clearing site storage
 
 1. Run Lighthouse checks on every pull request and once a week on a schedule.
 2. Add a QR code and a small sticker to the print sheet.
-3. Add point-and-find on phones only. Photograph the panel and tap four named controls. The app circles the control for the current step. The app never stores or sends the photo.
-4. Create a map-a-device Codex skill.
-5. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
-6. Warn when a saved guide has not been checked for withdrawals in 30 days.
-7. Add demo GIFs and new screenshots.
-8. Run a three-person user test.
+3. Create a map-a-device Codex skill.
+4. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
+5. Warn when a saved guide has not been checked for withdrawals in 30 days.
+6. Add demo GIFs and new screenshots.
+7. Run a three-person user test.
 
 A Tamil interface with Tamil LG guides and a third real device come after the challenge. The Tamil guides need a qualified language reviewer and the same evidence checks as the originals.

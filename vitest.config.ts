@@ -4,7 +4,7 @@ export default defineConfig({
     pool: "threads",
     include: [
       "packages/**/*.test.ts",
-      "apps/web/**/*.test.tsx",
+      "apps/web/**/*.test.{ts,tsx}",
       "tests/docs/**/*.test.ts",
     ],
     coverage: {
