@@ -27,6 +27,12 @@ On the LG washer and the Voltas remote, a guide step can point at the buttons on
 
 The photo stays in the page's memory. The app never saves it, sends it or uses it to answer a step. The boxes are approximate, so check the printed label. The washer's positions come from LG's product pictures and haven't been tried on the real washer yet. [What the positions are based on](registry/reviews/README.md#positions-on-a-photo)
 
+## Open a guide from a sticker
+
+**Print sheet** on a device page makes one A4 page with the diagram, every control and the steps. For a checked device, the sheet ends with a QR code sticker. Cut it out and stick it near the panel. Scanning it opens the device page on a phone, with the printed guide first. The model check still comes before the guide starts, and the page says so if the printed version was replaced or withdrawn. To hand a guide to another phone without printing, choose **Show the QR code**.
+
+The code holds only the public address of that page. The app draws it on your device, and no other service is involved. A browser test reads the printed code and follows it, but nobody has scanned one from paper with a real phone yet.
+
 ## Install as an app
 
 Open the production site over HTTPS, or use the localhost production preview for testing. The public name is “Physical Interface Kit”. The home-screen label is “Panel Kit”.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Print sheets for checked devices end with a QR code sticker. Scanning it opens the printed guide's device page on a phone, where the model check still comes first. The page says so if that version was replaced or withdrawn. **Show the QR code** shows the same code on screen. Nobody has scanned one from paper with a real phone yet.
 - Find buttons on your own photo of the LG washer or the Voltas remote. Take one photo and tap four named spots. The app draws a box round the other buttons, asks whether the boxes fit, and shows your photo in the rest of the guide. It never saves or sends the photo, and a photo never answers a step. A sample lets anyone try it without the device. The washer's positions come from LG's product pictures and haven't been tried on the real washer yet.
 - Guide steps fit on one phone screen. Each step marks only its own controls, and a tall remote opens as a close-up on them. The answers now say **Yes, I see this** and **No, it looks different**.
 - While **Start guide** is unavailable, the page says what is still needed. The label check ignores spaces, and every letter, digit and suffix still has to match.
@@ -40,11 +41,10 @@ An offline copy can miss a withdrawal until it reconnects. Clearing site storage
 ### Roadmap
 
 1. Run Lighthouse checks on every pull request and once a week on a schedule.
-2. Add a QR code and a small sticker to the print sheet.
-3. Create a map-a-device Codex skill.
-4. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
-5. Warn when a saved guide has not been checked for withdrawals in 30 days.
-6. Add demo GIFs and new screenshots.
-7. Run a three-person user test.
+2. Create a map-a-device Codex skill.
+3. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
+4. Warn when a saved guide has not been checked for withdrawals in 30 days.
+5. Add demo GIFs and new screenshots.
+6. Run a three-person user test.
 
 A Tamil interface with Tamil LG guides and a third real device come after the challenge. The Tamil guides need a qualified language reviewer and the same evidence checks as the originals.

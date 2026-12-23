@@ -10,6 +10,7 @@ import { Guide } from "./Guide.tsx";
 import { PrintSheet } from "./PrintSheet.tsx";
 import { RouteBoundary } from "./RouteBoundary.tsx";
 import { positionsFor } from "./photo/photo.ts";
+import { guideFirst, readHash, route } from "./links.ts";
 import { ui } from "./strings.ts";
 import "./style.css";
 
@@ -34,7 +35,6 @@ function latestPackages() {
   return latestByDevice;
 }
 const Editor = lazy(() => import("./editor/Editor.tsx"));
-const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
 const repository = "https://github.com/TamilvananK/physical-interface-kit";
 const capitalize = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 const plainName = ({ device }: PID) => device.manufacturer + " " + catalogUi.kind[device.category];
@@ -219,15 +219,19 @@ function Catalog({ unknown, currentEntries }: { unknown: boolean; currentEntries
 function Detail({
   entry,
   latest,
+  asked,
   online,
   blocked,
 }: {
   entry: Entry;
   latest: Entry | undefined;
+  /** The guide named by a scanned sticker, if this version has it. */
+  asked: string | undefined;
   online: boolean;
   blocked: boolean;
 }) {
   const { manifest: m, base } = entry;
+  const guides = [...m.workflows].sort((a, b) => Number(b.id === asked) - Number(a.id === asked));
   return (
     <>
       <p className="kicker">{plainName(m)}</p>
@@ -239,7 +243,7 @@ function Detail({
         <SavedPanel key={latest.digest} entry={latest} online={online}
           fallback={<p className="notice">{ui.reconnectForVersion(latest.manifest.packageVersion)}</p>}>
           <p className="notice">
-            <a href={route(latest.manifest)}>{ui.openNewerVersion(latest.manifest.packageVersion)}</a>
+            <a href={guideFirst(latest.manifest, asked)}>{ui.openNewerVersion(latest.manifest.packageVersion)}</a>
           </p>
         </SavedPanel>
       )}
@@ -250,8 +254,8 @@ function Detail({
           reviewStatus(entry) === "unreviewed" && !isWithdrawn(entry)
             ? <><strong>{catalogUi.locked}</strong><LockedHelp entry={entry} /></>
             : <p>{catalogUi.noSessions}</p>
-        ) : m.workflows.map(w => (
-          <a key={w.id} className="guide-link" href={route(m) + "/guide/" + w.id}>
+        ) : guides.map(w => (
+          <a key={w.id} className={w.id === asked ? "guide-link primary" : "guide-link"} href={route(m) + "/guide/" + w.id}>
             {w.title[m.device.defaultLocale]}
           </a>
         ))}
@@ -263,7 +267,7 @@ function Detail({
             positions={blocked ? undefined : positionsFor(entry)} />)}
         </div>
         <div>
-          <PrintSheet entry={entry} />
+          <PrintSheet key={asked} entry={entry} guide={asked} />
           {!isWithdrawn(entry) && reviewStatus(entry) !== "withdrawn" && <SaveOffline entry={entry} online={online} />}
           <CopyLink hash={route(m)} />
           <section className="sheet details-card">
@@ -299,9 +303,10 @@ export function App() {
       pointer();
     };
   }, []);
-  const home = ["", "#", "#/", "#/identify"].includes(hash);
-  const library = hash === "#/library",
-    contribute = hash === "#/contribute";
+  const { path, guide } = readHash(hash);
+  const home = ["", "#", "#/", "#/identify"].includes(path);
+  const library = path === "#/library",
+    contribute = path === "#/contribute";
   const [online, setOnline] = useState(navigator.onLine);
   const [feedError, setFeedError] = useState("");
   const [, invalidate] = useState(0);
@@ -336,21 +341,21 @@ export function App() {
   }, [hash]);
   const seed = entries.find(
     (e) =>
-      hash ===
+      path ===
       "#/editor/" + e.manifest.device.id + "/" + e.manifest.packageVersion,
   );
-  const editor = hash === "#/editor" || Boolean(seed);
+  const editor = path === "#/editor" || Boolean(seed);
   const entry = entries.find(
     (e) =>
-      hash === route(e.manifest) ||
-      hash.startsWith(route(e.manifest) + "/guide/"),
+      path === route(e.manifest) ||
+      path.startsWith(route(e.manifest) + "/guide/"),
   );
   const w = entry?.manifest.workflows.find(
-    (w) => hash === route(entry.manifest) + "/guide/" + w.id,
+    (w) => path === route(entry.manifest) + "/guide/" + w.id,
   );
-  const detail = entry && hash === route(entry.manifest);
+  const detail = entry && path === route(entry.manifest);
   // An old or mistyped version of a known device can still offer that device's current version.
-  const replacement = latestByDevice.get(hash.match(/^#\/device\/([^/]+)\//)?.[1] ?? "");
+  const replacement = latestByDevice.get(path.match(/^#\/device\/([^/]+)\//)?.[1] ?? "");
   const withdrawn = entry && isWithdrawn(entry);
   const review = entry && reviewStatus(entry);
   const blocked = Boolean(
@@ -433,7 +438,7 @@ export function App() {
         )}
         <RouteBoundary route={hash}>
         {home ? (
-          <Catalog unknown={hash === "#/identify"} currentEntries={[...latestByDevice.values()]} />
+          <Catalog unknown={path === "#/identify"} currentEntries={[...latestByDevice.values()]} />
         ) : library ? (
           <Library entries={entries} />
         ) : contribute ? (
@@ -454,7 +459,8 @@ export function App() {
           </Suspense>
         ) : detail ? (
           <SavedPanel key={entry.digest} entry={entry} online={online}>
-            <Detail entry={entry} latest={latestByDevice.get(entry.manifest.device.id)} online={online} blocked={blocked} />
+            <Detail entry={entry} latest={latestByDevice.get(entry.manifest.device.id)}
+              asked={entry.manifest.workflows.find(w => w.id === guide)?.id} online={online} blocked={blocked} />
           </SavedPanel>
         ) : w && entry && blocked && !withdrawn && review === "unreviewed" ? (
           <>
@@ -478,7 +484,7 @@ export function App() {
             <p>{ui.recovery}</p>
             {replacement && (
               <p>
-                <a href={route(replacement.manifest)}>
+                <a href={guideFirst(replacement.manifest, guide)}>
                   {ui.openCurrent(replacement.manifest.device.model, replacement.manifest.packageVersion)}
                 </a>
               </p>
