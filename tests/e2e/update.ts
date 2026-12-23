@@ -95,7 +95,7 @@ export async function updateSmoke() {
       await page.getByRole("checkbox", { name: /confirm the model/ }).check();
       await page.getByRole("button", { name: "Start guide" }).click();
       await page
-        .getByRole("button", { name: "I see this observation" })
+        .getByRole("button", { name: "Yes, I see this" })
         .click();
       await expect(
         page.getByRole("heading", { name: flow.steps[1]!.instruction.en }),

@@ -57,7 +57,7 @@ it("rejects a changed suffix and checks withdrawals again when the user starts",
   await screen.findByText(/Withdrawn version\./);
   expect(screen.queryByRole("button", { name: "Start guide" })).toBeNull();
   expect(
-    screen.queryByRole("button", { name: "I see this observation" }),
+    screen.queryByRole("button", { name: "Yes, I see this" }),
   ).toBeNull();
   expect(
     localStorage.getItem(

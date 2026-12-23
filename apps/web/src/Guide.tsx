@@ -16,7 +16,9 @@ import { exactLabel } from "../../../packages/core/src/catalog.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import { progressKey } from "./offline/shell.ts";
 import { allowSession } from "./offline/withdrawals.ts";
-import { Panel, Sources } from "./Panel.tsx";
+import { ControlList, Sources, StepPanel, ZoomButton } from "./Panel.tsx";
+import { startsClose } from "../../../packages/core/src/geometry.ts";
+import { Disclosure } from "./Disclosure.tsx";
 import { ui } from "./strings.ts";
 import { ScreenAwake } from "./ScreenAwake.tsx";
 import { MismatchHelp } from "./MismatchHelp.tsx";
@@ -79,6 +81,8 @@ export function Guide({
   }, [key, entry, session]);
   const [model, setModel] = useState(false),
     [state, setState] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [zoomChoice, setZoomChoice] = useState<boolean | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const send = (event: GuideEvent) => {
     const at = Date.now();
@@ -135,20 +139,64 @@ export function Guide({
   const history = session.history.map((h) =>
     w.steps.find((step) => step.id === h.stepId)!,
   );
+  const shown = useRef("");
   useEffect(() => {
-    title.current?.focus();
+    const view = session.status + " " + session.stepId;
+    const moved = shown.current !== "" && shown.current !== view;
+    shown.current = view;
+    // Focus alone leaves the new step in the middle of a phone screen, with its answer below the fold.
+    title.current?.focus({ preventScroll: moved });
+    if (moved) title.current?.scrollIntoView?.({ block: "start" });
   }, [session.status, session.stepId]);
+  const missingTicks = Number(!model) + Number(paused && !state);
+  const needed = [
+    needsLabel && !inputModel.trim() && ui.needModel,
+    needsLabel && !variant.trim() && ui.needVariant,
+    inputModel.trim() && variant.trim() && !matches && ui.needMatch,
+    missingTicks > 0 &&
+      (missingTicks === 2 ? ui.needBothTicks : ui.needTick),
+  ].filter(Boolean);
+  const stillNeeded = needed.length > 0 && (
+    <p id="still-needed" className="needed">
+      {ui.stillNeeded} {needed.join(", ")}.
+    </p>
+  );
+  const stepPanels = m.panels.filter((p) =>
+    m.controls.some((c) => c.panelId === p.id && s.controlIds.includes(c.id)),
+  );
+  const zoom =
+    zoomChoice ??
+    stepPanels.every((p) =>
+      startsClose(
+        p,
+        m.controls
+          .filter((c) => c.panelId === p.id && s.controlIds.includes(c.id))
+          .map((c) => c.bounds),
+      ),
+    );
+  const demo = m.device.category === "demo";
   return (
     <>
-      <p className="kicker">
-        {active ? ui.step(history.length + 1, w.steps.length) : ui.workflow}
-      </p>
-      <h1 ref={title} tabIndex={-1}>
+      {(active || demo) && (
+        <p className="kicker">
+          {active ? (
+            <>
+              {ui.step(history.length + 1, w.steps.length)}{" "}
+              <span>{m.device.model}</span>
+            </>
+          ) : (
+            ui.workflow
+          )}
+        </p>
+      )}
+      <h1 ref={title} tabIndex={-1} className={active ? "step-title" : undefined}>
         {heading}
       </h1>
-      <p className="identity">
-        {m.device.model} · {m.device.variant} · v{m.packageVersion}
-      </p>
+      {!active && (
+        <p className="identity">
+          {m.device.model} · {m.device.variant} · v{m.packageVersion}
+        </p>
+      )}
       {error && <p role="alert">{error}</p>}
       {(before || paused) && needsLabel && (
         <fieldset className="sheet" disabled={checking}>
@@ -188,7 +236,6 @@ export function Guide({
               <li key={i}>{t(v)}</li>
             ))}
           </ul>
-          <Sources m={m} ids={w.sourceIds} />
           <label>
             <input
               type="checkbox"
@@ -201,31 +248,36 @@ export function Guide({
           <button
             className="primary"
             disabled={!model || !matches || checking}
+            aria-describedby={needed.length ? "still-needed" : undefined}
             onClick={() => enter(false)}
           >
             {ui.start}
           </button>
+          {stillNeeded}
+          <Disclosure title={ui.guideSources} closed>
+            <Sources m={m} ids={w.sourceIds} />
+          </Disclosure>
         </section>
       )}
       {active && (
-        <div className="columns">
+        <div className="step">
+          <div>
+            {stepPanels.map((p) => (
+              <StepPanel
+                key={p.id}
+                m={m}
+                p={p}
+                base={base}
+                focus={s.controlIds}
+                showAll={showAll}
+                zoom={zoom}
+              />
+            ))}
+          </div>
           <section className="sheet guide-actions">
-            <ScreenAwake />
             <h2>{ui.expected}</h2>
             <p className="observation">{t(s.expectedObservation)}</p>
-            <h3>{ui.focus}</h3>
-            <ul>
-              {s.controlIds.map((id) => {
-                const c = m.controls.find((c) => c.id === id)!;
-                return (
-                  <li key={id}>
-                    <strong>{t(c.label)}</strong> · {t(c.location)}
-                  </li>
-                );
-              })}
-            </ul>
-            <Sources m={m} ids={s.sourceIds} />
-            <div className="buttons">
+            <div className="answers">
               <button
                 className="primary"
                 onClick={() => send({ type: "CONFIRM_OBSERVATION" })}
@@ -235,6 +287,8 @@ export function Guide({
               <button onClick={() => send({ type: "MISMATCH" })}>
                 {ui.mismatch}
               </button>
+            </div>
+            <div className="buttons">
               <button
                 onClick={() => {
                   setInputModel("");
@@ -248,25 +302,18 @@ export function Guide({
               </button>
               <button onClick={() => send({ type: "STOP" })}>{ui.stop}</button>
               <button onClick={restart}>{ui.restart}</button>
+              <ZoomButton zoom={zoom} set={setZoomChoice} />
             </div>
-          </section>
-          <div>
-            {m.panels
-              .filter((p) =>
-                m.controls.some(
-                  (c) => c.panelId === p.id && s.controlIds.includes(c.id),
-                ),
-              )
-              .map((p) => (
-                <Panel
-                  key={s.id + "/" + p.id}
-                  m={m}
-                  p={p}
-                  base={base}
-                  focus={s.controlIds}
-                />
+            <ScreenAwake />
+            <Disclosure title={ui.controls} closed onOpen={setShowAll}>
+              {stepPanels.map((p) => (
+                <ControlList key={p.id} m={m} p={p} label={t(p.label)} />
               ))}
-          </div>
+            </Disclosure>
+            <Disclosure title={ui.stepSource} closed>
+              <Sources m={m} ids={s.sourceIds} />
+            </Disclosure>
+          </section>
         </div>
       )}
       {paused && (
@@ -301,6 +348,7 @@ export function Guide({
             <button
               className="primary"
               disabled={!(model && state && matches) || checking}
+              aria-describedby={needed.length ? "still-needed" : undefined}
               onClick={() => enter(true)}
             >
               {ui.resume}
@@ -308,6 +356,7 @@ export function Guide({
             <button onClick={() => send({ type: "STOP" })}>{ui.stop}</button>
             <button onClick={restart}>{ui.restart}</button>
           </div>
+          {stillNeeded}
         </section>
       )}
       {!active && !before && !paused && (
@@ -332,10 +381,12 @@ export function Guide({
           ) : (
             <p>{ui.none}</p>
           )}
-          <Sources m={m} ids={w.sourceIds} />
           <button className="primary" onClick={restart}>
             {ui.restart}
           </button>
+          <Disclosure title={ui.guideSources} closed>
+            <Sources m={m} ids={w.sourceIds} />
+          </Disclosure>
         </section>
       )}
     </>

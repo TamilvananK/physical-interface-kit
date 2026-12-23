@@ -1,6 +1,8 @@
 # Owner review · LG T65SKSF4Z · package 0.1.0
 
-**Unreviewed.** The owner identified the 2021 washer from its energy sticker. Check the exact suffix and 6.5 kg marking. The manual LG lists for that model is a 2022 family revision. Compare the supplied original diagram with the physical fascia, including the order and positions of keys and lights. If anything differs, stop and record the discrepancy.
+**Reviewed 2026-12-06.** The owner filled in this checklist at the washer, and the result is in the [review index](../../registry/reviews/index.json). The instructions below are the ones the owner followed.
+
+The owner identified the 2021 washer from its energy sticker. Check the exact suffix and 6.5 kg marking. The manual LG lists for that model is a 2022 family revision. Compare the supplied original diagram with the physical fascia, including the order and positions of keys and lights. If anything differs, stop and record the discrepancy.
 
 Source: LG Electronics, *OWNER’S MANUAL — WASHING MACHINE*, English, MFL68486525 Rev.01_150722. Page 16 says the layout is representative. The T65SK* row on page 31 lists Normal and eight levels. [LG India exact-model listing](https://www.lg.com/in/support/product-support/cs-T65SKSF4Z.ASFQEIL/) · [PDF](https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q)
 

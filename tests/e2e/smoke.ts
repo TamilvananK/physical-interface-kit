@@ -181,11 +181,11 @@ try {
       path: "docs/screenshots/guide.png",
       fullPage: true,
     });
-    await keyTo(button("My observation differs"));
+    await keyTo(button("No, it looks different"));
     await expect(
-      page.getByRole("heading", { name: "Stopped on a mismatch" }),
+      page.getByRole("heading", { name: "Stopped: it looks different" }),
     ).toBeFocused();
-    await expect(button("I see this observation")).toHaveCount(0);
+    await expect(button("Yes, I see this")).toHaveCount(0);
     await audit("mismatch stop");
     await expect(page.getByText(guide.safeStop.text.en)).toBeVisible();
     await expect(page.getByText(first.ifDifferent.text.en)).toBeVisible();
@@ -193,7 +193,7 @@ try {
     await keyTo(button("Restart guide"));
     await expect(button("Start guide")).toBeDisabled();
     await begin();
-    await keyTo(button("I see this observation"));
+    await keyTo(button("Yes, I see this"));
     await expect(
       page.getByRole("heading", { name: second.instruction.en }),
     ).toBeFocused();
@@ -205,7 +205,7 @@ try {
       "Space",
     );
     await keyTo(button("Resume guide"));
-    await keyTo(button("I see this observation"));
+    await keyTo(button("Yes, I see this"));
     await expect(
       page.getByRole("heading", { name: "Guide complete" }),
     ).toBeFocused();
@@ -242,7 +242,7 @@ try {
       await expect(button("Print sheet")).toBeVisible();
       if (version.startsWith("lg."))
         await page
-          .getByLabel("Workflow to print")
+          .getByLabel("Guide to print")
           .selectOption("select-normal");
       await page.emulateMedia({ media: "print" });
       const sheet = page.locator(".print-sheet");

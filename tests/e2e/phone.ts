@@ -2,7 +2,7 @@ import { expect, type Browser } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 
 export async function phoneSmoke(browser: Browser, origin: string) {
-  const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true });
   try {
     const page = await context.newPage();
     const audit = async () => expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -50,14 +50,14 @@ export async function phoneSmoke(browser: Browser, origin: string) {
         await expect(guides.getByText("Guides locked until checked")).toHaveCount(0);
       }
       if (model === "T65SKSF4Z") {
-        const select = page.getByLabel("Workflow to print");
+        const select = page.getByLabel("Guide to print");
         expect(await select.evaluate((el) => {
           const card = el.closest("section")!.getBoundingClientRect();
           const box = el.getBoundingClientRect();
           return box.left >= card.left && box.right <= card.right;
         })).toBe(true);
         const directory = page.locator("details.disclosure").filter({
-          has: page.locator("summary", { hasText: "Control directory" }),
+          has: page.locator("summary", { hasText: "All controls" }),
         });
         const summary = directory.locator("summary");
         await expect(directory).toHaveJSProperty("open", false);
@@ -71,6 +71,33 @@ export async function phoneSmoke(browser: Browser, origin: string) {
       await audit();
       await page.getByRole("navigation").getByRole("link", { name: "Panel catalog" }).click();
     }
+    // On a phone, each step has to show where to look and take the answer without scrolling.
+    // 667 px is about what a 6-inch phone has left under the browser's own bars.
+    await page.setViewportSize({ width: 375, height: 667 });
+    for (const { route, labels, steps } of [
+      { route: "voltas.183inv-can/0.1.1/guide/find-buttons", labels: ["183INV CAN", "PUS000EF036U"], steps: 6 },
+      { route: "lg.t65sksf4z/0.1.1/guide/identify", labels: ["T65SKSF4Z", "6.5 kg"], steps: 4 },
+      { route: "lg.t65sksf4z/0.1.1/guide/select-normal", labels: ["T65SKSF4Z", "6.5 kg"], steps: 3 },
+    ]) {
+      await page.goto(origin + "#/device/" + route);
+      await page.getByLabel("Model on label").fill(labels[0]!);
+      await page.getByLabel("Variant on label").fill(labels[1]!);
+      await page.getByRole("checkbox", { name: /confirm the model/ }).check();
+      await page.getByRole("button", { name: "Start guide" }).tap();
+      const answer = page.getByRole("button", { name: "Yes, I see this" });
+      for (let step = 1; step <= steps; step++) {
+        await expect(page.getByText("Step " + step + " of " + steps)).toBeInViewport({ ratio: 1 });
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        const marks = page.locator(".spot.marked");
+        expect(await marks.count()).toBeGreaterThan(0);
+        for (const mark of await marks.all()) await expect(mark).toBeInViewport({ ratio: 1 });
+        await expect(answer).toBeInViewport({ ratio: 1 });
+        if (step === 1) await audit();
+        await answer.tap();
+      }
+      await expect(heading).toHaveText("Guide complete");
+    }
+    await page.goto(origin);
     await page.setViewportSize({ width: 1024, height: 768 });
     const models = page.locator(".catalog-card h3");
     await expect(models.nth(0)).toBeInViewport({ ratio: 1 });

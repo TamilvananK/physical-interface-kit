@@ -8,10 +8,12 @@ export const keyOf = (m: PID) => m.device.id + "/" + m.packageVersion;
 function normalize(s: string) {
   return s.normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
 }
+/** Ignores case and spacing, so "6.5kg" matches "6.5 kg". Every other character has to match. */
 export function exactLabel(m: PID, model: string, variant: string) {
+  const compact = (s: string) => normalize(s).replaceAll(" ", "");
   return (
-    normalize(model) === normalize(m.device.model) &&
-    normalize(variant) === normalize(m.device.variant)
+    compact(model) === compact(m.device.model) &&
+    compact(variant) === compact(m.device.variant)
   );
 }
 export function searchCatalog<T extends { manifest: PID; aliases?: string[] }>(

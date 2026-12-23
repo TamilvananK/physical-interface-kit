@@ -67,7 +67,7 @@ it("opens the saved digest offline, resumes the same confirmed history, and reco
   match();
   fireEvent.click(start);
   fireEvent.click(
-    await screen.findByRole("button", { name: "I see this observation" }),
+    await screen.findByRole("button", { name: "Yes, I see this" }),
   );
   await screen.findByRole("heading", { name: w.steps[1]!.instruction.en! });
   cleanup();

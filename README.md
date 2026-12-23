@@ -4,7 +4,7 @@ Explore an illustrated device panel, identify each control by position or text, 
 
 A static manual can identify a control without helping a reader decide when to stop. This prototype tests whether an exact-model map and a portable observation guide help with that decision. The comparison is a hypothesis awaiting user testing. [Related projects and limits](docs/research/competitive-gap.md)
 
-![Guide player on the fictional Practice Panel, step 1 of 2, with numbered controls and text directory](docs/screenshots/guide.png)
+![Step 1 of 2 on the fictional Practice Panel. The locator key is outlined in blue and numbered 1 on the diagram, next to what you should see and the two answers.](docs/screenshots/guide.png)
 
 *Practice Panel guide in a Chromium capture. The device page links to the package’s attribution.*
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. Under **Practice panels (fictional)**, select **Inspect panel** on the Practice Panel card. In **Available guides**, choose **Identify the panel controls**, confirm the model and variant, then start. Try **My observation differs** to stop the session. Reloading an active public guide pauses it. To resume, recheck the label and the last confirmed state.
+Open the local address printed by Vite. Under **Practice panels (fictional)**, select **Inspect panel** on the Practice Panel card. In **Available guides**, choose **Identify the panel controls**, confirm the model and variant, then start. Choose **No, it looks different** to stop the session. Reloading an active public guide pauses it. To resume, recheck the label and the last confirmed state.
 
 ## Install as an app
 
@@ -70,7 +70,7 @@ npm run preview
 
 The browser smoke starts its own loopback production preview. It exercises keyboard navigation, axe scans, model mismatch, ZIP exchange, verified offline reload and withdrawals. Release screenshot paths are in [the capture guide](docs/screenshots/README.md). A supported Chromium host is required.
 
-Search **LG 6.5 kg top load** for the T65SKSF4Z washer panel. Search **Voltas 1.5 ton inverter AC** for the remote diagram and its label-reading exercise. Confirm model **183INV CAN** and remote code **PUS000EF036U**. The owner (TamilvananK) device-tested both 0.1.0 packages on 2026-12-06, and their guides are unlocked. The Voltas review covers finding buttons only, because no official manual was found. See the [current review records](registry/reviews/index.json) and the owner's completed [LG checklist](docs/research/device-review-lg.t65sksf4z.md) and [Voltas checklist](docs/research/device-review-voltas.183inv-can.md). The [Milestone C report](docs/milestone-reports/C.md) is the historical record. The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+Search **LG 6.5 kg top load** for the T65SKSF4Z washer panel. Search **Voltas 1.5 ton inverter AC** for the remote diagram and its label-reading exercise. Confirm model **183INV CAN** and remote code **PUS000EF036U**. The owner (TamilvananK) checked both devices on 2026-12-06 and confirmed on 2026-12-08 that the check covers the current 0.1.1 packages, so their guides are unlocked. The Voltas review covers finding buttons only, because no official manual was found. See the [current review records](registry/reviews/index.json) and the owner's completed [LG checklist](docs/research/device-review-lg.t65sksf4z.md) and [Voltas checklist](docs/research/device-review-voltas.183inv-can.md). The [Milestone C report](docs/milestone-reports/C.md) is the historical record. The project has no account system, telemetry or connection to equipment. Original code and schema use Apache-2.0. Original docs, guide data and artwork use CC BY 4.0. See [NOTICE](NOTICE), [contribution instructions](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 ## Self-host the static build
 
@@ -91,7 +91,7 @@ Serve `manifest.webmanifest` beside `index.html` as `application/manifest+json`.
 ## Two-minute local walkthrough
 
 1. The appliance cards appear first. The LG washer and the Voltas remote are **Device-tested** by the owner (TamilvananK, 2026-12-06). Each device page shows what was checked. The Voltas review covers finding buttons only, because no official manual was found. An unreviewed package shows **Guides locked until checked**. You can inspect its controls, print an unreviewed sheet or save it offline. To try a session, search for **Practice Panel X**, open its guide and compare the suffix and **Studio 01-X** against the fictional plate. Try the unsuffixed model and observe that Start stays disabled.
-2. On the detail page choose **Print sheet** for a paper copy of the diagram, directory and selected workflow. Confirm the exact label to start the interactive guide. A supported browser can keep the screen on while you compare the rectangular key with its expected mark. Choose **My observation differs** to stop, read the cited help and inspect the note before choosing **Copy what happened**.
+2. On the detail page choose **Print sheet** for a paper copy of the diagram, directory and selected workflow. Confirm the exact label to start the interactive guide. A supported browser can keep the screen on while you compare the rectangular key with its expected mark. Choose **No, it looks different** to stop, read the cited help and inspect the note before choosing **Copy what happened**.
 3. Choose **Edit a local copy**, change a control label, validate and export. Import the ZIP in a fresh profile and see the changed label in Preview with an unreviewed status. Validate the original directory independently with the CLI above.
 4. Save the public guide and wait for verification. Check the library for the browser's storage retention decision. Disconnect, reopen the saved version and re-confirm the state before resuming. [Milestone D evidence](docs/milestone-reports/D.md)
 

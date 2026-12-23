@@ -51,7 +51,7 @@ export function PrintSheet({ entry }: { entry: Entry }) {
       <section className="sheet print-options">
         {m.workflows.length > 1 && status !== "withdrawn" && (
           <label>
-            Workflow to print
+            Guide to print
             <select value={w.id} onChange={(e) => setSelected(e.target.value)}>
               {m.workflows.map((flow) => (
                 <option key={flow.id} value={flow.id}>
@@ -156,7 +156,7 @@ export function PrintSheet({ entry }: { entry: Entry }) {
                         {i + 1}. {s.instruction[locale]}
                       </strong>
                       <div>
-                        Expected observation: {s.expectedObservation[locale]}
+                        You should see: {s.expectedObservation[locale]}
                       </div>
                     </td>
                   </tr>

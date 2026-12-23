@@ -8,6 +8,7 @@ import { Panel, Sources } from "./Panel.tsx";
 import { Disclosure, useNarrowScreen } from "./Disclosure.tsx";
 import { Guide } from "./Guide.tsx";
 import { PrintSheet } from "./PrintSheet.tsx";
+import { RouteBoundary } from "./RouteBoundary.tsx";
 import { ui } from "./strings.ts";
 import "./style.css";
 
@@ -33,6 +34,13 @@ function latestPackages() {
 }
 const Editor = lazy(() => import("./editor/Editor.tsx"));
 const route = (m: PID) => "#/device/" + m.device.id + "/" + m.packageVersion;
+const repository = "https://github.com/TamilvananK/physical-interface-kit";
+const capitalize = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+const plainName = ({ device }: PID) => device.manufacturer + " " + catalogUi.kind[device.category];
+
+function CurrentPage({ href, current, children }: { href: string; current: boolean; children: string }) {
+  return <a href={href} aria-current={current ? "page" : undefined}>{children}</a>;
+}
 
 function ReviewNote({ entry }: { entry: Entry }) {
   const record = reviewRecord(entry);
@@ -120,21 +128,27 @@ function CatalogGroup({ title, entries, practice = false }: {
   return (
     <section aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
-      {practice && <p>Try these fictional guides without operating an appliance.</p>}
+      {practice && <p>{catalogUi.practiceHelp}</p>}
       <div className="catalog-grid">
         {entries.map(entry => {
           const m = entry.manifest;
+          const locked = reviewStatus(entry) === "unreviewed";
           return (
             <article key={route(m)} className="catalog-card">
               <Thumbnail key={String(navigator.onLine)} entry={entry} />
               <div className="catalog-data">
-                <p className="kicker">{m.device.manufacturer}</p>
-                <h3>{m.device.model}</h3>
+                <p className="kicker">{plainName(m)}</p>
+                <h3 className="model">{m.device.model}</h3>
                 <p>{m.device.variant} · v{m.packageVersion}</p>
                 <DeviceStatus entry={entry} compact />
-                {reviewStatus(entry) === "unreviewed" && <p>{catalogUi.locked}</p>}
-                <p className="facts">{ui.counts(m.panels.length, m.controls.length, m.workflows.length)}</p>
-                <a className="primary" href={route(m)}>{ui.open} <span aria-hidden="true">→</span></a>
+                {locked && <p>{catalogUi.locked}</p>}
+                <ul className="card-guides" aria-label={catalogUi.guides}>
+                  {m.workflows.map(w => {
+                    const title = w.title[m.device.defaultLocale];
+                    return <li key={w.id}>{locked ? title : <a href={route(m) + "/guide/" + w.id}>{title}</a>}</li>;
+                  })}
+                </ul>
+                <a className="primary" href={route(m)}>{ui.open}</a>
               </div>
             </article>
           );
@@ -186,18 +200,18 @@ function Catalog({ unknown, currentEntries }: { unknown: boolean; currentEntries
             <option value="">{catalogUi.allCategories}</option>
             {categories.map((x) => (
               <option key={x} value={x}>
-                {x}
+                {capitalize(catalogUi.kind[x])}
               </option>
             ))}
           </select>
         </label>
       </div>
       {!matches.length && <p role="status">{catalogUi.noResults}</p>}
+      <CatalogGroup title={catalogUi.appliances} entries={matches.filter(e => e.manifest.device.category !== "demo")} />
+      <CatalogGroup title={catalogUi.practice} entries={matches.filter(e => e.manifest.device.category === "demo")} practice />
       <p>
         <a href="#/contribute">{catalogUi.contributeMissing}</a>
       </p>
-      <CatalogGroup title="Appliances" entries={matches.filter(e => e.manifest.device.category !== "demo")} />
-      <CatalogGroup title="Practice panels (fictional)" entries={matches.filter(e => e.manifest.device.category === "demo")} practice />
     </>
   );
 }
@@ -215,10 +229,10 @@ function Detail({
   const { manifest: m, base } = entry;
   return (
     <>
-      <p className="kicker">{ui.details}</p>
-      <h1 aria-describedby={reviewStatus(entry) === "unreviewed" ? "device-warning" : undefined}>{m.device.model}</h1>
+      <p className="kicker">{plainName(m)}</p>
+      <h1 className="model" aria-describedby={reviewStatus(entry) === "unreviewed" ? "device-warning" : undefined}>{m.device.model}</h1>
       <p className="identity">
-        {m.device.manufacturer} · {m.device.variant} · v{m.packageVersion}
+        {m.device.variant} · v{m.packageVersion}
       </p>
       {latest && compareVersions(latest, entry) > 0 && (
         <SavedPanel key={latest.digest} entry={latest} online={online}
@@ -237,7 +251,7 @@ function Detail({
             : <p>{catalogUi.noSessions}</p>
         ) : m.workflows.map(w => (
           <a key={w.id} className="guide-link" href={route(m) + "/guide/" + w.id}>
-            {w.title[m.device.defaultLocale]} <span aria-hidden="true">→</span>
+            {w.title[m.device.defaultLocale]}
           </a>
         ))}
         <p>{catalogUi.compareLabel} <a href="#/identify">{catalogUi.unknownModel}</a></p>
@@ -250,7 +264,7 @@ function Detail({
           <PrintSheet entry={entry} />
           {!isWithdrawn(entry) && reviewStatus(entry) !== "withdrawn" && <SaveOffline entry={entry} online={online} />}
           <CopyLink hash={route(m)} />
-          <section className="sheet">
+          <section className="sheet details-card">
             <Disclosure title={ui.sources}>
               <Sources m={m} ids={m.sources.map(s => s.id)} />
             </Disclosure>
@@ -333,6 +347,8 @@ export function App() {
     (w) => hash === route(entry.manifest) + "/guide/" + w.id,
   );
   const detail = entry && hash === route(entry.manifest);
+  // An old or mistyped version of a known device can still offer that device's current version.
+  const replacement = latestByDevice.get(hash.match(/^#\/device\/([^/]+)\//)?.[1] ?? "");
   const withdrawn = entry && isWithdrawn(entry);
   const review = entry && reviewStatus(entry);
   const blocked = Boolean(
@@ -361,8 +377,8 @@ export function App() {
       ui.name;
     const heading = document.querySelector<HTMLElement>("h1");
     heading?.setAttribute("tabindex", "-1");
-    heading?.focus();
-    if (detail || home) document.documentElement.scrollTop = 0;
+    heading?.focus({ preventScroll: true });
+    document.documentElement.scrollTop = 0;
   }, [hash, entry, home, detail, w, editor, library, contribute]);
   return (
     <>
@@ -386,10 +402,10 @@ export function App() {
             </span>
             {ui.name}
           </a>
-          <nav aria-label={ui.catalog}>
-            <a href="#/">{ui.catalog}</a>
-            <a href="#/library">{catalogUi.library}</a>
-            <a href="#/editor">{ui.editor}</a>
+          <nav aria-label={ui.menu}>
+            <CurrentPage href="#/" current={home}>{ui.catalog}</CurrentPage>
+            <CurrentPage href="#/library" current={library}>{catalogUi.library}</CurrentPage>
+            <CurrentPage href="#/editor" current={editor}>{ui.editor}</CurrentPage>
           </nav>
         </div>
       </header>
@@ -413,6 +429,7 @@ export function App() {
             ← {w ? ui.back : ui.catalog}
           </a>
         )}
+        <RouteBoundary route={hash}>
         {home ? (
           <Catalog unknown={hash === "#/identify"} currentEntries={[...latestByDevice.values()]} />
         ) : library ? (
@@ -420,8 +437,14 @@ export function App() {
         ) : contribute ? (
           <>
             <h1>{catalogUi.contributeTitle}</h1>
-            <p>{catalogUi.contributeHelp}</p>
-            <a href="#/editor">{catalogUi.createDraft}</a>
+            <p className="intro">{catalogUi.contributeHelp}</p>
+            <ol className="steps">
+              {catalogUi.contributeSteps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+            <p className="buttons">
+              <a className="primary" href="#/editor">{catalogUi.createDraft}</a>
+              <a href={repository + "/blob/main/docs/contributor-guide.md"}>{catalogUi.contributorGuide}</a>
+            </p>
           </>
         ) : editor ? (
           <Suspense fallback={<p role="status">{ui.loadingEditor}</p>}>
@@ -451,14 +474,27 @@ export function App() {
           <>
             <h1>{ui.unavailable}</h1>
             <p>{ui.recovery}</p>
+            {replacement && (
+              <p>
+                <a href={route(replacement.manifest)}>
+                  {ui.openCurrent(replacement.manifest.device.model, replacement.manifest.packageVersion)}
+                </a>
+              </p>
+            )}
             <a href="#/">{ui.recover}</a>
             <p>
               <a href="#/contribute">{catalogUi.contributeMissing}</a>
             </p>
           </>
         )}
+        </RouteBoundary>
       </main>
       </GuideActivityContext.Provider>
+      <footer>
+        <div className="wrap">
+          {ui.footer.map(([label, path]) => <a key={label} href={repository + path}>{label}</a>)}
+        </div>
+      </footer>
     </>
   );
 }

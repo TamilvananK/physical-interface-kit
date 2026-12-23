@@ -38,6 +38,9 @@ it("searches manufacturer and aliases offline, folds case and whitespace and kee
   expect(
     exactLabel(second.manifest, " practice  panel x ", "studio 01-x"),
   ).toBe(true);
+  // A label can print "6.5 kg" and a person can type "6.5kg". Every other character still counts.
+  expect(exactLabel(second.manifest, "PracticePanelX", "Studio01-X")).toBe(true);
+  expect(exactLabel(second.manifest, "Practice Panel X", "Studio 01X")).toBe(false);
 });
 it("requires exact versioned withdrawal identities and rejects malformed feeds", () => {
   expect(
