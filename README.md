@@ -4,7 +4,7 @@
 
 **[Open the live app](https://tamilvanank.github.io/physical-interface-kit/)** · **[How it was built with Codex](docs/codex-evidence.md)** · [What's new](CHANGELOG.md)
 
-![The guide for the LG T65SKSF4Z washer on a phone. While the last letter of the model is missing, the guide can't start. With the right model, step 1 marks Power and Start/Pause on the drawing, and step 2 marks Water Level, Process and Program. After the answer “No, it looks different”, the guide stops.](docs/demo.gif)
+<img src="docs/demo.gif" width="640" alt="The guide for the LG T65SKSF4Z washer on a phone. While the last letter of the model is missing, the guide can't start. With the right model, step 1 marks Power and Start/Pause on the drawing, and step 2 marks Water Level, Process and Program. After the answer “No, it looks different”, the guide stops.">
 
 *Recorded from the app in Chromium at phone size, not on a real phone.*
 
