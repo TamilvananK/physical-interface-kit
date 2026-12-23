@@ -830,6 +830,19 @@ footer a {
   .mast nav {
     font-size: 0.95rem;
   }
+  /* A scanned sticker opens a device page. Its guide has to show without scrolling, in a phone's wider font too. */
+  main {
+    padding-top: 14px;
+  }
+  .back {
+    margin-bottom: 8px;
+  }
+  .identity {
+    margin-bottom: 0.9rem;
+  }
+  .review-scope > p {
+    margin-bottom: 0.5rem;
+  }
   .columns {
     gap: 0;
   }
