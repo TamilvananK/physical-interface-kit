@@ -14,7 +14,7 @@
 | --- | --- |
 | Lifecycle Coverage and Depth | [Lifecycle stages](#lifecycle-stages), with the files behind each stage |
 | Codex Capability Use and Fit | [Codex capabilities used](#codex-capabilities-used) |
-| Model and Reasoning-Effort Discipline | [Models and how they were used](#models-and-how-they-were-used), then the model, effort and reason for each pull request [after the submission](#after-submission) |
+| Model and Reasoning-Effort Discipline | [Why this split](#why-this-split) for the entry, the [table in AGENTS.md](../AGENTS.md#model-and-effort-by-task) that set model and effort for pull requests 1 and 2, and the model and effort of [each later pull request](#after-submission) |
 | Working Result and Engineering Craft | The [live app](https://tamilvanank.github.io/physical-interface-kit/), the [results at submission](#results-at-submission) and the [results on 2026-12-23](#results-on-2026-12-23) |
 | Problem Worth Solving and Originality | The [product vision](product-spec.md#1-product-vision), and [what already existed](research/competitive-gap.md) |
 

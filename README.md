@@ -6,7 +6,7 @@
 
 <img src="docs/demo.gif" width="640" alt="The guide for the LG T65SKSF4Z washer on a phone. While the last letter of the model is missing, the guide can't start. With the right model, step 1 marks Power and Start/Pause on the drawing, and step 2 marks Water Level, Process and Program. After the answer “No, it looks different”, the guide stops.">
 
-*Recorded from the app in Chromium at phone size, not on a real phone.*
+*Recorded in Chromium at phone size, not on a real phone. This is the current app, which has changed since the contest entry.*
 
 ## What you can open
 
@@ -50,7 +50,9 @@ The app has no accounts, no tracking and no connection to any appliance.
 
 ## How it was built
 
-Codex CLI (`gpt-6.2-astra`, high effort) built the contest entry, [v0.1.0](https://github.com/TamilvananK/physical-interface-kit/releases/tag/v0.1.0), from 1 to 6 December 2026. Claude Code reviewed each Codex change and made seven commits itself. Since 23 December, Claude Code builds the later work, and no second model reviews it. The [Codex Evidence Pack](docs/codex-evidence.md) lists every stage and pull request with the model, the effort and the reason.
+Codex CLI (`gpt-6.2-astra`, high effort) built the contest entry, [v0.1.0](https://github.com/TamilvananK/physical-interface-kit/releases/tag/v0.1.0), from 1 to 6 December 2026. Claude Code reviewed each Codex change and made seven commits itself. After the entry, Codex built pull request 1 and most of 2.
+
+Since 23 December, Claude Code builds the later work, and no second model reviews it. That includes the phone layout in the demo above, finding buttons on a photo, the QR code sticker and the weekly check. The [Codex Evidence Pack](docs/codex-evidence.md) lists every stage and pull request with its model and effort.
 
 ## Run it yourself
 
@@ -75,7 +77,7 @@ npm run test:e2e
 
 The browser tests start the built app themselves. They cover keyboard use, accessibility scans, phone screens, photos, printing, offline use and updates.
 
-Every Monday, GitHub repeats these checks, follows every guide in the live app and opens the links in the contest submission. If something is wrong, it opens an issue. [Weekly runs](https://github.com/TamilvananK/physical-interface-kit/actions/workflows/weekly.yml) · To check the live app yourself, use `npm run test:live`.
+Every Monday, GitHub repeats these checks, follows the washer's and the remote's guides in the live app, and opens the links in the contest submission. If something is wrong, it opens an issue. [Weekly runs](https://github.com/TamilvananK/physical-interface-kit/actions/workflows/weekly.yml) · To check the live app yourself, use `npm run test:live`.
 
 ## Read more
 
