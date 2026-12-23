@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- LG and Voltas 0.1.1 correct the credit text and carry over the owner's 2026-12-06 device checks. The catalog lists 0.1.1 for both devices. Each 0.1.0 page links to its newer version.
 - Refresh the README and changelog, record the Codex capabilities used for the submission, and document the pull request process in AGENTS.md.
 
 ## 0.1.0 · 2026-12-06
@@ -30,18 +31,15 @@ The contest submission for PID schema 0.1.0 is tagged [v0.1.0](https://github.co
 
 An offline copy can miss a withdrawal until it reconnects. Clearing site storage can erase drafts and saved packages. Keep exported ZIPs. Imports, source licences and observations still require human review. The Voltas Cool-mode workflow awaits an official manual. Manual assistive-technology coverage, a physical-phone performance trace and formative user outcomes remain outstanding.
 
-The credit files (`ATTRIBUTION.md`) in the LG and Voltas 0.1.0 packages still call them unreviewed because the files predate the owner's review. The review record on each device page is current. The 0.1.1 packages will correct the credit text.
-
 ### Roadmap
 
-1. Release LG and Voltas 0.1.1 with corrected credit text. The credit edits change the package digests, so release requires new review records for the new digests with the owner's approval. A test will verify that only the credit line changes in each package apart from the version bump. The owner will then confirm that the 2026-12-06 device check still applies. See the [schema notes](docs/schema.md).
-2. Run Lighthouse checks on every pull request and once a week on a schedule.
-3. Add a QR code and a small sticker to the print sheet.
-4. Add point-and-find on phones only. Photograph the panel and tap four named controls. The app circles the control for the current step. The app never stores or sends the photo.
-5. Create a map-a-device Codex skill.
-6. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
-7. Warn when a saved guide has not been checked for withdrawals in 30 days.
-8. Add demo GIFs and new screenshots.
-9. Run a three-person user test.
+1. Run Lighthouse checks on every pull request and once a week on a schedule.
+2. Add a QR code and a small sticker to the print sheet.
+3. Add point-and-find on phones only. Photograph the panel and tap four named controls. The app circles the control for the current step. The app never stores or sends the photo.
+4. Create a map-a-device Codex skill.
+5. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
+6. Warn when a saved guide has not been checked for withdrawals in 30 days.
+7. Add demo GIFs and new screenshots.
+8. Run a three-person user test.
 
 A Tamil interface with Tamil LG guides and a third real device come after the challenge. The Tamil guides need a qualified language reviewer and the same evidence checks as the originals.

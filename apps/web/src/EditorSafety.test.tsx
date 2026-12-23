@@ -4,7 +4,7 @@ import { afterEach, it, expect } from "vitest";
 import { Preview } from "./editor/Preview.tsx";
 import { Panel } from "./Panel.tsx";
 import type { PID } from "../../../packages/schema/types.ts";
-import washer from "../../../registry/devices/lg.t65sksf4z/0.1.0/device.json";
+import washer from "../../../registry/devices/lg.t65sksf4z/0.1.1/device.json";
 import sample from "../../../registry/devices/demo.example.practice-panel/0.1.1/device.json";
 afterEach(cleanup);
 it("renders markup in an imported control label as text", () => {

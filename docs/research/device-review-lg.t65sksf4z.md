@@ -29,3 +29,11 @@ Fill both columns with yes, no or unknown. For a step, check both its action and
 | select-normal / select-level · Use Water Level to select the intended level. Read the number while the water-level indicator is lit. Finish here, leaving Start/Pause untouched. Expect: The level indicator is lit and the displayed level matches the selection you intended. | 12, 16, 31 | yes | yes | |
 
 After the owner completes this sheet, a reviewer can decide the scope supported by the evidence and bind that decision to the checked digest. Changed content needs another check.
+
+## Package 0.1.1 carry-over
+
+Package version **0.1.1** · Digest `b61c5f53df7127ba70317cd9bfe07589250037592b9a8281c7a126f16bd03461`
+
+Apart from the version number, 0.1.1 changes only lines 3 and 7 of its credit file, `ATTRIBUTION.md`. The test `packages/catalog-tools/credit-carry-over.test.ts` confirms that the guide, controls and images match 0.1.0.
+
+Owner confirmation: TamilvananK confirmed on 2026-12-08 that the 2026-12-06 device check applies to package 0.1.1 ("Yes, I confirm").

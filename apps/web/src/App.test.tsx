@@ -136,12 +136,12 @@ it.each([
   {
     model: "T65SKSF4Z",
     alias: "LG 6.5 kg top load",
-    guide: "lg.t65sksf4z/0.1.0/guide/select-normal",
+    guide: "lg.t65sksf4z/0.1.1/guide/select-normal",
   },
   {
     model: "183INV CAN",
     alias: "Voltas 1.5 ton inverter AC",
-    guide: "voltas.183inv-can/0.1.0/guide/find-buttons",
+    guide: "voltas.183inv-can/0.1.1/guide/find-buttons",
   },
 ])(
   "finds $model by alias and keeps its preview out of public sessions",
@@ -176,7 +176,7 @@ it.each([
 it.each([true, false])("puts guides before the panel and adapts disclosures (narrow=%s)", async narrow => {
   vi.stubGlobal("matchMedia", () => ({ matches: narrow, addEventListener() {}, removeEventListener() {} }));
   vi.stubGlobal("fetch", async () => Response.json([]));
-  const route = "#/device/lg.t65sksf4z/0.1.0";
+  const route = "#/device/lg.t65sksf4z/0.1.1";
   window.history.replaceState(null, "", route);
   const user = userEvent.setup();
   const { container } = render(<App />);

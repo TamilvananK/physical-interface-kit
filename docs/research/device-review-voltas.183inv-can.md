@@ -58,3 +58,11 @@ The owner photographed the front of the remote. The photo is not stored in the r
 - Row: TEMP, AQi, WiFi/ADJ.
 
 A second search on 2026-12-02 for the remote code and the AQi and WiFi/ADJ labels found only retailer listings and third-party manual mirrors. No official Voltas manual was found, so meanings and the Cool-mode steps remain unsourced.
+
+## Package 0.1.1 carry-over
+
+Package version **0.1.1** · Digest `7036673a207076aa3e0dd8dceca01dddc1c455b98ad7e050d13a5cf8545961f1`
+
+Apart from the version number, 0.1.1 changes only lines 5 and 7 of its credit file, `ATTRIBUTION.md`. The test `packages/catalog-tools/credit-carry-over.test.ts` confirms that the guide, controls and images match 0.1.0.
+
+Owner confirmation: TamilvananK confirmed on 2026-12-08 that the 2026-12-06 device check applies to package 0.1.1 ("Yes, I confirm").

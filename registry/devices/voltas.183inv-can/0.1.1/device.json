@@ -1,0 +1,677 @@
+{
+  "schemaVersion": "0.1.0",
+  "packageVersion": "0.1.1",
+  "device": {
+    "id": "voltas.183inv-can",
+    "manufacturer": "Voltas",
+    "model": "183INV CAN",
+    "variant": "PUS000EF036U",
+    "category": "remote",
+    "locales": [
+      "en"
+    ],
+    "defaultLocale": "en"
+  },
+  "sources": [
+    {
+      "id": "owner-front",
+      "kind": "device-observation",
+      "title": "Owner observation of the supplied remote",
+      "locator": "Owner photo of the remote front, 2026-12-02, not redistributed.",
+      "license": "Owner observation. The source photograph is not redistributed."
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": {
+        "en": "Supplied remote · approximate front view"
+      },
+      "asset": "assets/front.png",
+      "width": 680,
+      "height": 1480,
+      "alt": {
+        "en": "Approximate diagram with an LCD above six rows of buttons. The orange round key sits between MODE and FAN. The LCD reading is illustrative."
+      },
+      "license": "CC-BY-4.0",
+      "sourceIds": [
+        "owner-front"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "lcd",
+      "panelId": "front",
+      "kind": "display",
+      "label": {
+        "en": "LCD"
+      },
+      "location": {
+        "en": "Upper section, above the TEMP pair."
+      },
+      "description": {
+        "en": "Rectangular window in the dark upper face. The diagram shows 27 °C as an example."
+      },
+      "bounds": {
+        "x": 0.2705882,
+        "y": 0.1054054,
+        "w": 0.4588235,
+        "h": 0.277027
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "temp-minus",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "TEMP −"
+      },
+      "location": {
+        "en": "Left key in button row 1, counting down from the LCD."
+      },
+      "description": {
+        "en": "The − mark is under the shared TEMP heading."
+      },
+      "bounds": {
+        "x": 0.2088235,
+        "y": 0.5195946,
+        "w": 0.2735294,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "temp-plus",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "TEMP +"
+      },
+      "location": {
+        "en": "Right key in button row 1, counting down from the LCD."
+      },
+      "description": {
+        "en": "The + mark is under the shared TEMP heading."
+      },
+      "bounds": {
+        "x": 0.5176471,
+        "y": 0.5195946,
+        "w": 0.2735294,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "mode",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "MODE"
+      },
+      "location": {
+        "en": "Left key in button row 2, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed MODE."
+      },
+      "bounds": {
+        "x": 0.1647059,
+        "y": 0.5932432,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "power",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "power (round)"
+      },
+      "location": {
+        "en": "Middle key in button row 2, counting down from the LCD."
+      },
+      "description": {
+        "en": "Orange round key with a power symbol, between MODE and FAN."
+      },
+      "bounds": {
+        "x": 0.4323529,
+        "y": 0.5817568,
+        "w": 0.1352941,
+        "h": 0.0621622
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "fan",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "FAN"
+      },
+      "location": {
+        "en": "Right key in button row 2, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed FAN."
+      },
+      "bounds": {
+        "x": 0.6294118,
+        "y": 0.5932432,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "v-swing",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "V.SWING"
+      },
+      "location": {
+        "en": "Left key in button row 3, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed V.SWING."
+      },
+      "bounds": {
+        "x": 0.1647059,
+        "y": 0.6574324,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "sleep",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "SLEEP"
+      },
+      "location": {
+        "en": "Middle key in button row 3, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed SLEEP."
+      },
+      "bounds": {
+        "x": 0.3970588,
+        "y": 0.6574324,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "h-swing",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "H.SWING"
+      },
+      "location": {
+        "en": "Right key in button row 3, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed H.SWING."
+      },
+      "bounds": {
+        "x": 0.6294118,
+        "y": 0.6574324,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "saver",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "SAVER"
+      },
+      "location": {
+        "en": "Left key in button row 4, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed SAVER."
+      },
+      "bounds": {
+        "x": 0.1647059,
+        "y": 0.7182432,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "lamp",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "LAMP"
+      },
+      "location": {
+        "en": "Middle key in button row 4, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed LAMP."
+      },
+      "bounds": {
+        "x": 0.3970588,
+        "y": 0.7182432,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "turbo",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "TURBO"
+      },
+      "location": {
+        "en": "Right key in button row 4, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed TURBO."
+      },
+      "bounds": {
+        "x": 0.6294118,
+        "y": 0.7182432,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "timer-on",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "TIMER ON"
+      },
+      "location": {
+        "en": "Left key in button row 5, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed TIMER ON."
+      },
+      "bounds": {
+        "x": 0.1647059,
+        "y": 0.7790541,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "set",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "SET"
+      },
+      "location": {
+        "en": "Middle key in button row 5, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed SET."
+      },
+      "bounds": {
+        "x": 0.3970588,
+        "y": 0.7790541,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "timer-off",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "TIMER OFF"
+      },
+      "location": {
+        "en": "Right key in button row 5, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed TIMER OFF."
+      },
+      "bounds": {
+        "x": 0.6294118,
+        "y": 0.7790541,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "temp",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "TEMP"
+      },
+      "location": {
+        "en": "Left key in button row 6, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed TEMP."
+      },
+      "bounds": {
+        "x": 0.1647059,
+        "y": 0.8398649,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "aqi",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "AQi"
+      },
+      "location": {
+        "en": "Middle key in button row 6, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed AQi."
+      },
+      "bounds": {
+        "x": 0.3970588,
+        "y": 0.8398649,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    },
+    {
+      "id": "wifi-adj",
+      "panelId": "front",
+      "kind": "button",
+      "label": {
+        "en": "WiFi/ADJ"
+      },
+      "location": {
+        "en": "Right key in button row 6, counting down from the LCD."
+      },
+      "description": {
+        "en": "Printed WiFi/ADJ."
+      },
+      "bounds": {
+        "x": 0.6294118,
+        "y": 0.8398649,
+        "w": 0.2058824,
+        "h": 0.0391892
+      },
+      "sourceIds": [
+        "owner-front"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "ready",
+      "label": {
+        "en": "Ready to read the remote face"
+      }
+    },
+    {
+      "id": "temp-pair-read",
+      "label": {
+        "en": "Row 1 labels identified"
+      }
+    },
+    {
+      "id": "mode-row-read",
+      "label": {
+        "en": "Row 2 labels identified"
+      }
+    },
+    {
+      "id": "swing-row-read",
+      "label": {
+        "en": "Row 3 labels identified"
+      }
+    },
+    {
+      "id": "saver-row-read",
+      "label": {
+        "en": "Row 4 labels identified"
+      }
+    },
+    {
+      "id": "timer-row-read",
+      "label": {
+        "en": "Row 5 labels identified"
+      }
+    },
+    {
+      "id": "bottom-row-read",
+      "label": {
+        "en": "Row 6 labels identified"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "find-buttons",
+      "title": {
+        "en": "Find buttons by their printed labels (press nothing)."
+      },
+      "risk": "routine-low-risk",
+      "prerequisites": [
+        {
+          "en": "Compare the AC model 183INV CAN (product code 4504114) and the supplied remote code PUS000EF036U. Read the face without pressing any keys."
+        }
+      ],
+      "sourceIds": [
+        "owner-front"
+      ],
+      "initialState": "ready",
+      "startStepId": "temp-pair",
+      "steps": [
+        {
+          "id": "temp-pair",
+          "fromState": "ready",
+          "toState": "temp-pair-read",
+          "controlIds": [
+            "temp-minus",
+            "temp-plus"
+          ],
+          "instruction": {
+            "en": "Row 1 below the LCD: read the labels in this row, without pressing."
+          },
+          "expectedObservation": {
+            "en": "Under TEMP, the marks are − and +, from left to right."
+          },
+          "sourceIds": [
+            "owner-front"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "mode-row"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "mode-row",
+          "fromState": "temp-pair-read",
+          "toState": "mode-row-read",
+          "controlIds": [
+            "mode",
+            "power",
+            "fan"
+          ],
+          "instruction": {
+            "en": "Row 2 below the LCD: read the labels in this row, without pressing."
+          },
+          "expectedObservation": {
+            "en": "MODE, the power symbol on a round orange key, then FAN."
+          },
+          "sourceIds": [
+            "owner-front"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "swing-row"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "swing-row",
+          "fromState": "mode-row-read",
+          "toState": "swing-row-read",
+          "controlIds": [
+            "v-swing",
+            "sleep",
+            "h-swing"
+          ],
+          "instruction": {
+            "en": "Row 3 below the LCD: read the labels in this row, without pressing."
+          },
+          "expectedObservation": {
+            "en": "V.SWING, SLEEP, H.SWING."
+          },
+          "sourceIds": [
+            "owner-front"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "saver-row"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "saver-row",
+          "fromState": "swing-row-read",
+          "toState": "saver-row-read",
+          "controlIds": [
+            "saver",
+            "lamp",
+            "turbo"
+          ],
+          "instruction": {
+            "en": "Row 4 below the LCD: read the labels in this row, without pressing."
+          },
+          "expectedObservation": {
+            "en": "SAVER, LAMP, TURBO."
+          },
+          "sourceIds": [
+            "owner-front"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "timer-row"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "timer-row",
+          "fromState": "saver-row-read",
+          "toState": "timer-row-read",
+          "controlIds": [
+            "timer-on",
+            "set",
+            "timer-off"
+          ],
+          "instruction": {
+            "en": "Row 5 below the LCD: read the labels in this row, without pressing."
+          },
+          "expectedObservation": {
+            "en": "TIMER ON, SET, TIMER OFF."
+          },
+          "sourceIds": [
+            "owner-front"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "bottom-row"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "bottom-row",
+          "fromState": "timer-row-read",
+          "toState": "bottom-row-read",
+          "controlIds": [
+            "temp",
+            "aqi",
+            "wifi-adj"
+          ],
+          "instruction": {
+            "en": "Row 6 below the LCD: read the labels in this row, without pressing."
+          },
+          "expectedObservation": {
+            "en": "TEMP, AQi, WiFi/ADJ."
+          },
+          "sourceIds": [
+            "owner-front"
+          ],
+          "onConfirmed": {
+            "kind": "finish"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        }
+      ]
+    }
+  ]
+}

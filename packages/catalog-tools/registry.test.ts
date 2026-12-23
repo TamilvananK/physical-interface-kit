@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { loadCatalog } from "./registry.ts";
+import { readPackage } from "../package-io/read.ts";
 let root: string;
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), "pik-registry-"));
@@ -83,6 +84,8 @@ it("marks only the exact revoked version and serves its withdrawal feed", async 
     "demo",
     "device-tested",
     "device-tested",
+    "device-tested",
+    "device-tested",
   ]);
   expect(
     JSON.parse(result.files.get("registry/withdrawals.json")!.toString()),
@@ -92,13 +95,13 @@ it("marks only the exact revoked version and serves its withdrawal feed", async 
 it("binds the owner's device-tested reviews to the LG and Voltas digests", async () => {
   const result = await loadCatalog(root);
   for (const model of ["T65SKSF4Z", "183INV CAN"]) {
-    const entry = result.catalog.find(
-      ({ manifest }) => manifest.device.model === model,
-    );
-    expect(entry).toMatchObject({
-      status: "device-tested",
-      reviewedAt: "2026-12-06",
-    });
+    // 0.1.1 was confirmed on 2026-12-08, but the owner checked the devices on 2026-12-06.
+    for (const version of ["0.1.0", "0.1.1"]) {
+      const entry = result.catalog.find(
+        ({ manifest }) => manifest.device.model === model && manifest.packageVersion === version,
+      );
+      expect(entry).toMatchObject({ status: "device-tested", reviewedAt: "2026-12-06" });
+    }
   }
   await appendFile(
     join(root, "devices", "lg.t65sksf4z/0.1.0", "ATTRIBUTION.md"),
@@ -111,10 +114,14 @@ it("binds the owner's device-tested reviews to the LG and Voltas digests", async
 
 it("lists the LG washer only as a pinned contributor preview without a review", async () => {
   const key = "lg.t65sksf4z/0.1.0";
-  await writeFile(join(root, "reviews", "index.json"), "{}");
+  const path = join(root, "reviews", "index.json");
+  const reviews = JSON.parse(await readFile(path, "utf8"));
+  const { digest } = await readPackage(join(root, "devices", key));
+  delete reviews[digest];
+  await writeFile(path, JSON.stringify(reviews));
   const result = await loadCatalog(root);
   const entry = result.catalog.find(
-    ({ manifest }) => manifest.device.model === "T65SKSF4Z",
+    (entry) => entry.digest === digest,
   );
   expect(entry).toMatchObject({
     status: "unreviewed",
@@ -127,5 +134,29 @@ it("lists the LG washer only as a pinned contributor preview without a review", 
   );
   await expect(loadCatalog(root)).rejects.toMatchObject({
     issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST" })],
+  });
+});
+
+it.each(["lg.t65sksf4z", "voltas.183inv-can"])("rejects %s 0.1.1 with only its previous edition reviewed", async id => {
+  const key = id + "/0.1.1";
+  const { digest } = await readPackage(join(root, "devices", key));
+  const path = join(root, "reviews", "index.json");
+  const reviews = JSON.parse(await readFile(path, "utf8"));
+  delete reviews[digest];
+  await writeFile(path, JSON.stringify(reviews));
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST", path: key })],
+  });
+});
+
+it.each(["2026-12-09", "last week", 20261206])("rejects a review whose device check is dated %s", async checkedOn => {
+  const { digest } = await readPackage(join(root, "devices", "lg.t65sksf4z/0.1.1"));
+  const path = join(root, "reviews", "index.json");
+  const reviews = JSON.parse(await readFile(path, "utf8"));
+  expect(reviews[digest]).toMatchObject({ checkedOn: "2026-12-06", date: "2026-12-08" });
+  reviews[digest].checkedOn = checkedOn;
+  await writeFile(path, JSON.stringify(reviews));
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST", path: "lg.t65sksf4z/0.1.1" })],
   });
 });

@@ -1,0 +1,504 @@
+{
+  "schemaVersion": "0.1.0",
+  "packageVersion": "0.1.1",
+  "device": {
+    "id": "lg.t65sksf4z",
+    "manufacturer": "LG",
+    "model": "T65SKSF4Z",
+    "variant": "6.5 kg",
+    "category": "washer",
+    "locales": [
+      "en"
+    ],
+    "defaultLocale": "en"
+  },
+  "sources": [
+    {
+      "id": "panel",
+      "kind": "manufacturer-manual",
+      "title": "OWNER’S MANUAL — WASHING MACHINE",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q#page=16",
+      "locator": "MFL68486525 Rev.01_150722, p. 16, Control Panel, diagram and items 1–6 (representative layout).",
+      "license": "© 2022 LG Electronics Inc. All rights reserved. Reference only."
+    },
+    {
+      "id": "water",
+      "kind": "manufacturer-manual",
+      "title": "OWNER’S MANUAL — WASHING MACHINE",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q#page=12",
+      "locator": "MFL68486525 Rev.01_150722, p. 12, Using Water, Amount of WATER LEVEL (WL).",
+      "license": "© 2022 LG Electronics Inc. All rights reserved. Reference only."
+    },
+    {
+      "id": "normal",
+      "kind": "manufacturer-manual",
+      "title": "OWNER’S MANUAL — WASHING MACHINE",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q#page=17",
+      "locator": "MFL68486525 Rev.01_150722, p. 17, Washing Programs, steps 1 and 3 and Normal notes.",
+      "license": "© 2022 LG Electronics Inc. All rights reserved. Reference only."
+    },
+    {
+      "id": "features",
+      "kind": "manufacturer-manual",
+      "title": "OWNER’S MANUAL — WASHING MACHINE",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=gydHNnVnVWJSha0dn5Q#page=31",
+      "locator": "MFL68486525 Rev.01_150722, p. 31, Features & Specifications, T65SK* row.",
+      "license": "© 2022 LG Electronics Inc. All rights reserved. Reference only."
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": {
+        "en": "Approximate washer control panel"
+      },
+      "asset": "assets/front.png",
+      "width": 1200,
+      "height": 470,
+      "alt": {
+        "en": "Approximate front view. The indicator window sits above a row of selection keys. Power and Start/Pause are to the right. The owner must compare the layout with the physical panel."
+      },
+      "sourceIds": [
+        "panel"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "controls": [
+    {
+      "id": "power",
+      "kind": "button",
+      "panelId": "front",
+      "label": {
+        "en": "Power"
+      },
+      "location": {
+        "en": "Upper right, above and to the right of Start/Pause."
+      },
+      "description": {
+        "en": "Turns on the control panel."
+      },
+      "sourceIds": [
+        "panel"
+      ],
+      "bounds": {
+        "x": 0.8325,
+        "y": 0.276596,
+        "w": 0.101667,
+        "h": 0.208511
+      }
+    },
+    {
+      "id": "start-pause",
+      "kind": "button",
+      "panelId": "front",
+      "label": {
+        "en": "Start/Pause"
+      },
+      "location": {
+        "en": "Lower right, below Power."
+      },
+      "description": {
+        "en": "Starts a wash or pauses one in progress. Leave it untouched in these exercises."
+      },
+      "sourceIds": [
+        "panel"
+      ],
+      "bounds": {
+        "x": 0.719167,
+        "y": 0.602128,
+        "w": 0.186667,
+        "h": 0.217021
+      }
+    },
+    {
+      "id": "program",
+      "kind": "button",
+      "panelId": "front",
+      "label": {
+        "en": "Program"
+      },
+      "location": {
+        "en": "Lower row, between Process and Start/Pause."
+      },
+      "description": {
+        "en": "Selects the wash program. During selection the program lamp and number identify the choice."
+      },
+      "sourceIds": [
+        "panel",
+        "normal"
+      ],
+      "bounds": {
+        "x": 0.4925,
+        "y": 0.614894,
+        "w": 0.145833,
+        "h": 0.187234
+      }
+    },
+    {
+      "id": "water-level",
+      "kind": "button",
+      "panelId": "front",
+      "label": {
+        "en": "Water Level"
+      },
+      "location": {
+        "en": "Leftmost button on the lower row."
+      },
+      "description": {
+        "en": "Selects a water level manually. Check the level indicator and number as the selection changes."
+      },
+      "sourceIds": [
+        "panel",
+        "water"
+      ],
+      "bounds": {
+        "x": 0.099167,
+        "y": 0.614894,
+        "w": 0.171667,
+        "h": 0.187234
+      }
+    },
+    {
+      "id": "process",
+      "kind": "button",
+      "panelId": "front",
+      "label": {
+        "en": "Process"
+      },
+      "location": {
+        "en": "Lower row, between Water Level and Program."
+      },
+      "description": {
+        "en": "Selects stages of a wash. The stage lamps identify the selection."
+      },
+      "sourceIds": [
+        "panel"
+      ],
+      "bounds": {
+        "x": 0.3125,
+        "y": 0.614894,
+        "w": 0.136667,
+        "h": 0.187234
+      }
+    },
+    {
+      "id": "process-lamps",
+      "kind": "indicator",
+      "panelId": "front",
+      "label": {
+        "en": "Wash, Rinse and Spin lamps"
+      },
+      "location": {
+        "en": "Upper display, to the left of the number window."
+      },
+      "description": {
+        "en": "These lamps identify selected stages. Their printed names can be located with power off."
+      },
+      "sourceIds": [
+        "panel"
+      ],
+      "bounds": {
+        "x": 0.211667,
+        "y": 0.195745,
+        "w": 0.1275,
+        "h": 0.329787
+      }
+    },
+    {
+      "id": "readout",
+      "kind": "display",
+      "panelId": "front",
+      "label": {
+        "en": "Number display"
+      },
+      "location": {
+        "en": "Upper display, between the stage lamps and the program list."
+      },
+      "description": {
+        "en": "The number changes meaning with the selection lamp. Check whether it represents program or water level."
+      },
+      "sourceIds": [
+        "panel",
+        "water"
+      ],
+      "bounds": {
+        "x": 0.359167,
+        "y": 0.240426,
+        "w": 0.183333,
+        "h": 0.242553
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "ready",
+      "label": {
+        "en": "Ready for owner comparison"
+      }
+    },
+    {
+      "id": "find-power-checked",
+      "label": {
+        "en": "The power symbol is above the large start/pause key."
+      }
+    },
+    {
+      "id": "find-selectors-checked",
+      "label": {
+        "en": "Water Level, Process and Program appear in that order."
+      }
+    },
+    {
+      "id": "find-display-checked",
+      "label": {
+        "en": "Wash, Rinse and Spin are grouped to the left of the numeric readout."
+      }
+    },
+    {
+      "id": "find-start-checked",
+      "label": {
+        "en": "The combined play and pause marking is on the large lower-right key."
+      }
+    },
+    {
+      "id": "power-on-checked",
+      "label": {
+        "en": "The display lights up with its initial settings."
+      }
+    },
+    {
+      "id": "select-normal-checked",
+      "label": {
+        "en": "The number for Normal on the panel is 1. The program readout agrees."
+      }
+    },
+    {
+      "id": "select-level-checked",
+      "label": {
+        "en": "The level indicator is lit and the displayed level matches the selection you intended."
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "identify",
+      "title": {
+        "en": "Identify controls without pressing them"
+      },
+      "risk": "routine-low-risk",
+      "prerequisites": [
+        {
+          "en": "Compare the exact model and 6.5 kg label. Leave the washer idle. Use only printed markings for this exercise."
+        }
+      ],
+      "sourceIds": [
+        "panel"
+      ],
+      "initialState": "ready",
+      "startStepId": "find-power",
+      "steps": [
+        {
+          "id": "find-power",
+          "fromState": "ready",
+          "toState": "find-power-checked",
+          "controlIds": [
+            "power",
+            "start-pause"
+          ],
+          "instruction": {
+            "en": "Locate the power control without pressing it."
+          },
+          "expectedObservation": {
+            "en": "The power symbol is above the large start/pause key."
+          },
+          "sourceIds": [
+            "panel"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "find-selectors"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "find-selectors",
+          "fromState": "find-power-checked",
+          "toState": "find-selectors-checked",
+          "controlIds": [
+            "water-level",
+            "process",
+            "program"
+          ],
+          "instruction": {
+            "en": "Read the three selection-key labels from left to right."
+          },
+          "expectedObservation": {
+            "en": "Water Level, Process and Program appear in that order."
+          },
+          "sourceIds": [
+            "panel"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "find-display"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "find-display",
+          "fromState": "find-selectors-checked",
+          "toState": "find-display-checked",
+          "controlIds": [
+            "process-lamps",
+            "readout"
+          ],
+          "instruction": {
+            "en": "Find the three stage names and the number window."
+          },
+          "expectedObservation": {
+            "en": "Wash, Rinse and Spin are grouped to the left of the numeric readout."
+          },
+          "sourceIds": [
+            "panel"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "find-start"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "find-start",
+          "fromState": "find-display-checked",
+          "toState": "find-start-checked",
+          "controlIds": [
+            "start-pause"
+          ],
+          "instruction": {
+            "en": "Point to the key for starting or pausing a cycle. Leave it untouched."
+          },
+          "expectedObservation": {
+            "en": "The combined play and pause marking is on the large lower-right key."
+          },
+          "sourceIds": [
+            "panel"
+          ],
+          "onConfirmed": {
+            "kind": "finish"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-normal",
+      "title": {
+        "en": "Check Normal and water level before Start"
+      },
+      "risk": "routine-low-risk",
+      "prerequisites": [
+        {
+          "en": "Owner check only. Begin with the exact model idle and powered off. Compare the panel first. End the check before starting a cycle."
+        }
+      ],
+      "sourceIds": [
+        "panel",
+        "normal",
+        "water",
+        "features"
+      ],
+      "initialState": "ready",
+      "startStepId": "power-on",
+      "steps": [
+        {
+          "id": "power-on",
+          "fromState": "ready",
+          "toState": "power-on-checked",
+          "controlIds": [
+            "power",
+            "readout"
+          ],
+          "instruction": {
+            "en": "Press Power once and look at the panel."
+          },
+          "expectedObservation": {
+            "en": "The display lights up with its initial settings."
+          },
+          "sourceIds": [
+            "panel",
+            "normal"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "select-normal"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "select-normal",
+          "fromState": "power-on-checked",
+          "toState": "select-normal-checked",
+          "controlIds": [
+            "program",
+            "readout"
+          ],
+          "instruction": {
+            "en": "Find Normal in the printed program list. Use Program to select its number and check it while the program indicator is lit."
+          },
+          "expectedObservation": {
+            "en": "The number for Normal on the panel is 1. The program readout agrees."
+          },
+          "sourceIds": [
+            "panel",
+            "normal"
+          ],
+          "onConfirmed": {
+            "kind": "step",
+            "stepId": "select-level"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        },
+        {
+          "id": "select-level",
+          "fromState": "select-normal-checked",
+          "toState": "select-level-checked",
+          "controlIds": [
+            "water-level",
+            "readout",
+            "start-pause"
+          ],
+          "instruction": {
+            "en": "Use Water Level to select the intended level. Read the number while the water-level indicator is lit. Finish here, leaving Start/Pause untouched."
+          },
+          "expectedObservation": {
+            "en": "The level indicator is lit and the displayed level matches the selection you intended."
+          },
+          "sourceIds": [
+            "water",
+            "panel",
+            "features"
+          ],
+          "onConfirmed": {
+            "kind": "finish"
+          },
+          "onMismatch": {
+            "kind": "stop"
+          }
+        }
+      ]
+    }
+  ]
+}

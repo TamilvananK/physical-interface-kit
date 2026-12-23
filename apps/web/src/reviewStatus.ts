@@ -4,6 +4,7 @@ type ReviewRecord = {
   status: string;
   reviewer?: string;
   date?: string;
+  checkedOn?: string;
   scope?: string;
   summary?: string;
 };
