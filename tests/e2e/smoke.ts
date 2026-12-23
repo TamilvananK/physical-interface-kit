@@ -192,6 +192,14 @@ try {
     await expect(page.getByText(guide.safeStop.text.en)).toBeVisible();
     await expect(page.getByText(first.ifDifferent.text.en)).toBeVisible();
     await expect(button("Copy what happened")).toBeVisible();
+    const copy = await button("Copy what happened").boundingBox();
+    const below = await page
+      .getByRole("heading", { name: "Observations you confirmed" })
+      .boundingBox();
+    assert(
+      copy && below && below.y - (copy.y + copy.height) >= 16,
+      "On the stopped screen, the heading sits too close to the button above it",
+    );
     await keyTo(button("Restart guide"));
     await expect(button("Start guide")).toBeDisabled();
     await begin();

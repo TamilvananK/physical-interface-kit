@@ -22,6 +22,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* This heading follows a button, which leaves no space of its own. */
+.stop-note ~ h2 {
+  margin-top: 1.5rem;
+}
 body {
   margin: 0;
   color: var(--ink);
