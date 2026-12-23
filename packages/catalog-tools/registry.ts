@@ -100,7 +100,7 @@ export async function loadCatalog(root = "registry") {
               ? "unreviewed"
               : review.status,
         aliases: names,
-        ...(approved && !demo ? { reviewedAt: review.date } : {}),
+        ...(approved && !demo ? { reviewedAt: review.checkedOn ?? review.date } : {}),
         base,
       });
       for (const [name, data] of pkg.files) files.set(base + name, data);

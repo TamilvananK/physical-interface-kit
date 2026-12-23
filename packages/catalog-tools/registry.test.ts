@@ -95,11 +95,12 @@ it("marks only the exact revoked version and serves its withdrawal feed", async 
 it("binds the owner's device-tested reviews to the LG and Voltas digests", async () => {
   const result = await loadCatalog(root);
   for (const model of ["T65SKSF4Z", "183INV CAN"]) {
-    for (const [version, date] of [["0.1.0", "2026-12-06"], ["0.1.1", "2026-12-08"]]) {
+    // 0.1.1 was confirmed on 2026-12-08, but the owner checked the devices on 2026-12-06.
+    for (const version of ["0.1.0", "0.1.1"]) {
       const entry = result.catalog.find(
         ({ manifest }) => manifest.device.model === model && manifest.packageVersion === version,
       );
-      expect(entry).toMatchObject({ status: "device-tested", reviewedAt: date });
+      expect(entry).toMatchObject({ status: "device-tested", reviewedAt: "2026-12-06" });
     }
   }
   await appendFile(

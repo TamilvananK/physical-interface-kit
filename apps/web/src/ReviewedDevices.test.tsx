@@ -26,6 +26,7 @@ it.each([
   expect(await screen.findByRole("heading", { name: model, level: 1 })).toBeTruthy();
   expect(screen.getByText("Checked by TamilvananK on 2026-12-06.")).toBeTruthy();
   expect(screen.getByText("Confirmed for version 0.1.1 on 2026-12-08.")).toBeTruthy();
+  expect(screen.getByText(/^Last review:/).textContent).toBe("Last review: 2026-12-06");
   expect(screen.getAllByText(summary).length).toBeGreaterThan(0);
   expect(screen.queryByRole("heading", { name: "Guides locked until checked" })).toBeNull();
   expect(screen.getAllByRole("link").some(a => a.getAttribute("href")?.startsWith(route + "/guide/"))).toBe(true);
