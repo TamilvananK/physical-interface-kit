@@ -102,7 +102,8 @@ export async function phoneSmoke(browser: Browser, origin: string) {
     const models = page.locator(".catalog-card h3");
     await expect(models.nth(0)).toBeInViewport({ ratio: 1 });
     await expect(models.nth(1)).toBeInViewport({ ratio: 1 });
-    const inspect = page.getByRole("article").first().getByRole("link", { name: "Inspect panel" });
+    const inspect = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "T65SKSF4Z", exact: true }) })
+      .getByRole("link", { name: "Inspect panel" });
     await inspect.focus();
     await inspect.press("Enter");
     await expect(heading).toHaveText("T65SKSF4Z");

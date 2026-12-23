@@ -8,6 +8,8 @@ The catalog pin covers the manifest, image and attribution. A package-level vali
 
 ## Author from a blank draft
 
+A coding agent can prepare the draft with the [map-a-device skill](../.agents/skills/map-a-device/SKILL.md). It stops at a blank checklist, because the check belongs to a person at the device. To draft by hand:
+
 1. Open **Editor**. Enter a stable device ID, exact model and variant. Give the source a title, locator and rights statement. Write the credit that should travel in ATTRIBUTION.md.
 2. In **Panel and controls**, choose an original or permitted image after checking the visible content for private information. Supply its label, alternative text and license. Add a control, draw its rectangle or enter left, top, width and height. Choose its kind, describe its physical location and attach evidence.
 3. In **Workflows**, add any observable states, a workflow and its prerequisites. Give each step an instruction, expected observation, evidence and control selection. A new step follows the previous finishing step by default. Use the state and confirmation selectors to adjust the path. Mismatch always stops.

@@ -8,7 +8,7 @@ Keep the repository, docs/codex-evidence.md on main and the live app at their cu
 
 Use npm ci, npm run lint, npm run typecheck, npm test, npm run validate:catalog, npm run build and npm run test:e2e. Install Chromium with npx playwright install chromium. Start interactive development with npm run dev. npm run test:live checks the published app, so it sees a change only after the merge.
 
-Keep packages/schema authoritative, reducers pure, and package input untrusted. Write failure cases before fixes. Use original or permitted media and record attribution. Real guidance requires exact identity, evidence and trusted review. Mismatch stops the guide. Never infer observations, operate equipment or publish a self-asserted badge.
+Keep packages/schema authoritative, reducers pure, and package input untrusted. Write failure cases before fixes. Use original or permitted media and record attribution. Real guidance requires exact identity, evidence and trusted review. Mismatch stops the guide. Never infer observations, operate equipment or publish a self-asserted badge. To add a real device, follow [map-a-device](.agents/skills/map-a-device/SKILL.md).
 
 Record actual command results, review limitations and gate outcomes in your final message and the pull request description. The reports in docs/milestone-reports stay as the record of Milestones A–D. Inspect the UI and complete a keyboard walkthrough. Do not invent sources, devices, user feedback or test results.
 

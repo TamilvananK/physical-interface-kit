@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A skill for coding agents, [map-a-device](.agents/skills/map-a-device/SKILL.md), covers adding a real device: exact model, evidence, measured drawing, guides that start nothing, and a blank checklist for the owner. Claude Code tried it on an invented remote. Codex hasn't run it yet.
 - Every Monday, GitHub repeats all tests and the dependency audit, goes through the live app like a visitor on a phone, and opens the links in the contest submission. A problem opens one issue, and the next clean run closes it. A dead link to a manufacturer's manual is only a warning.
 - Print sheets for checked devices end with a QR code sticker. Scanning it opens the printed guide's device page on a phone, where the model check still comes first. The page says so if that version was replaced or withdrawn. **Show the QR code** shows the same code on screen. Nobody has scanned one from paper with a real phone yet.
 - Find buttons on your own photo of the LG washer or the Voltas remote. Take one photo and tap four named spots. The app draws a box round the other buttons, asks whether the boxes fit, and shows your photo in the rest of the guide. It never saves or sends the photo, and a photo never answers a step. A sample lets anyone try it without the device. The washer's positions come from LG's product pictures and haven't been tried on the real washer yet.
@@ -42,10 +43,9 @@ An offline copy can miss a withdrawal until it reconnects. Clearing site storage
 ### Roadmap
 
 1. Run Lighthouse checks on every pull request.
-2. Create a map-a-device Codex skill.
-3. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
-4. Warn when a saved guide has not been checked for withdrawals in 30 days.
-5. Add demo GIFs and new screenshots.
-6. Run a three-person user test.
+2. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
+3. Warn when a saved guide has not been checked for withdrawals in 30 days.
+4. Add demo GIFs and new screenshots.
+5. Run a three-person user test.
 
 A Tamil interface with Tamil LG guides and a third real device come after the challenge. The Tamil guides need a qualified language reviewer and the same evidence checks as the originals.
