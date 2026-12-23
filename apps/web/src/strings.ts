@@ -86,7 +86,7 @@ export const photoUi = {
   openPanel: "Find buttons on a photo",
   title: "Find buttons on your photo",
   close: "Close",
-  advice: "Take one photo of the whole panel, close up and from straight in front. It stays on this device: the app never saves it or sends it anywhere.",
+  advice: "Take one photo from straight in front, close enough for the buttons and lamps to fill the picture. It stays on this device: the app never saves it or sends it anywhere.",
   take: "Take a photo",
   choose: "Choose a photo",
   sample: "Try it with a sample",

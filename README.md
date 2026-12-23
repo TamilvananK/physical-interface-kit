@@ -23,9 +23,9 @@ Open the local address printed by Vite. Under **Practice panels (fictional)**, s
 
 ## Find buttons on your own photo
 
-On the LG washer and the Voltas remote, a guide step can point at the buttons on your own photo. Choose **Can't find it? Use a photo**, take one photo of the panel and tap the four spots it names. The app works out the angle, draws a box round the other buttons and asks whether the boxes fit. No device nearby? Choose **Try it with a sample**.
+On the LG washer and the Voltas remote, a guide step can point at the buttons on your own photo. Choose **Can't find it? Use a photo**, fill one photo with the buttons and lamps, and tap the four spots the app names. The app works out the angle, draws a box round the other buttons and asks whether the boxes fit. No device nearby? Choose **Try it with a sample**.
 
-The photo stays in the page's memory. The app never saves it, sends it or uses it to answer a step. The boxes are a rough guide, so check the printed label. [What the positions are based on](registry/reviews/README.md#positions-on-a-photo)
+The photo stays in the page's memory. The app never saves it, sends it or uses it to answer a step. The boxes are approximate, so check the printed label. The washer's positions come from LG's product pictures and haven't been tried on the real washer yet. [What the positions are based on](registry/reviews/README.md#positions-on-a-photo)
 
 ## Install as an app
 

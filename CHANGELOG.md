@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Find buttons on your own photo of the LG washer or the Voltas remote. Take one photo and tap four named spots. The app draws a box round the other buttons, asks whether the boxes fit, and shows your photo in the rest of the guide. It never saves or sends the photo, and a photo never answers a step. A sample lets anyone try it without the device.
+- Find buttons on your own photo of the LG washer or the Voltas remote. Take one photo and tap four named spots. The app draws a box round the other buttons, asks whether the boxes fit, and shows your photo in the rest of the guide. It never saves or sends the photo, and a photo never answers a step. A sample lets anyone try it without the device. The washer's positions come from LG's product pictures and haven't been tried on the real washer yet.
 - Guide steps fit on one phone screen. Each step marks only its own controls, and a tall remote opens as a close-up on them. The answers now say **Yes, I see this** and **No, it looks different**.
 - While **Start guide** is unavailable, the page says what is still needed. The label check ignores spaces, and every letter, digit and suffix still has to match.
 - Catalog cards say what the appliance is and link straight to its guides. Model codes use a plain typeface, so they are easier to compare with a label.
