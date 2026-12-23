@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The README is shorter and opens with a demo of the washer's guide. [Using the app](docs/using-the-app.md) and [hosting it](docs/hosting.md) have their own pages. The evidence page starts with what Codex built, and a test follows every link between the documents.
 - When a guide stops, the heading below **Copy what happened** no longer touches the button.
 - A skill for coding agents, [map-a-device](.agents/skills/map-a-device/SKILL.md), covers adding a real device: exact model, evidence, measured drawing, guides that start nothing, and a blank checklist for the owner. Claude Code tried it on an invented remote. Codex hasn't run it yet.
 - Every Monday, GitHub repeats all tests and the dependency audit, goes through the live app like a visitor on a phone, and opens the links in the contest submission. A problem opens one issue, and the next clean run closes it. A dead link to a manufacturer's manual is only a warning.
@@ -46,7 +47,6 @@ An offline copy can miss a withdrawal until it reconnects. Clearing site storage
 1. Run Lighthouse checks on every pull request.
 2. Add assist mode. It shows one step per screen, reads it aloud and never advances on its own.
 3. Warn when a saved guide has not been checked for withdrawals in 30 days.
-4. Add demo GIFs and new screenshots.
-5. Run a three-person user test.
+4. Run a three-person user test.
 
 A Tamil interface with Tamil LG guides and a third real device come after the challenge. The Tamil guides need a qualified language reviewer and the same evidence checks as the originals.

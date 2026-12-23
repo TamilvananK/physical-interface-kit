@@ -117,7 +117,7 @@ const report = [
   "",
   "The [architecture diagram](architecture.svg) is an original hand-drawn SVG by Physical Interface Kit contributors, licensed under CC BY 4.0.",
   "",
-  "The README uses the Playwright capture [guide.png](screenshots/guide.png). It reproduces the project interface and Practice Panel drawing. Credit Physical Interface Kit contributors under CC BY 4.0. Future documentation captures from the fictional smoke scenarios use the same original artwork. [Capture provenance](screenshots/README.md)",
+  "The README shows [demo.gif](demo.gif), which `node scripts/make-demo.mjs` records from the built app. It reproduces the project interface and the original, approximate drawing of the LG washer's panel, without manufacturer artwork. [Credit of that drawing](../registry/devices/lg.t65sksf4z/0.1.1/ATTRIBUTION.md) The Playwright captures in [screenshots](screenshots/README.md) reproduce the project interface and its original drawings. Credit Physical Interface Kit contributors under CC BY 4.0.",
   "",
   "## Installed npm packages",
   "",
