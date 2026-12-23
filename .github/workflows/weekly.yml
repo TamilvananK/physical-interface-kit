@@ -1,0 +1,76 @@
+name: Weekly check
+on:
+  schedule:
+    - cron: "23 3 * * 1" # Monday, 08:53 in India
+  workflow_dispatch:
+  # A change to the check itself has to work on GitHub's machines before it is merged.
+  pull_request:
+    paths:
+      - .github/workflows/weekly.yml
+      - tests/e2e/published-links.ts
+      - tests/e2e/live.ts
+permissions:
+  contents: read
+concurrency:
+  group: weekly-${{ github.ref }}
+jobs:
+  tests:
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/ci.yml
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      problems: ${{ steps.check.outputs.problems }}
+      unclear: ${{ steps.check.outputs.unclear }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - id: check
+        run: npm run test:live
+  # A problem opens one issue. Later ones are added to it, and the next clean run closes it.
+  report:
+    needs: [tests, live]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Only this job may write, so it installs nothing and runs no code from the repository.
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The weekly check found a problem
+          TESTS: ${{ needs.tests.result }}
+          LIVE: ${{ needs.live.result }}
+          PROBLEMS: ${{ needs.live.outputs.problems }}
+          UNCLEAR: ${{ needs.live.outputs.unclear }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list --limit 200 --json number,title,author --jq "map(select(.title == \"$TITLE\" and .author.login == \"app/github-actions\"))[0].number // empty")
+          if [ "$TESTS" = success ] && [ "$LIVE" = success ]; then
+            # The issue may be about a link that couldn't be checked this time, so it stays open then.
+            if [ -n "$issue" ] && [ -z "$UNCLEAR" ]; then
+              gh issue close "$issue" --comment "Everything passes again: $RUN"
+            fi
+            exit
+          fi
+          body="- Tests and dependency audit: $TESTS
+          - Live app and submitted links: $LIVE
+
+          $PROBLEMS
+
+          Details: $RUN"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body"
+          fi

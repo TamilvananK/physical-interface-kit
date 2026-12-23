@@ -3,10 +3,10 @@ import { expect, type Browser } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import jsQR from "jsqr";
 import sharp from "sharp";
+import { LIVE } from "./published-links.ts";
 import lg from "../../registry/devices/lg.t65sksf4z/0.1.1/device.json" with { type: "json" };
 import voltas from "../../registry/devices/voltas.183inv-can/0.1.1/device.json" with { type: "json" };
 
-const LIVE = "https://tamilvanank.github.io/physical-interface-kit/";
 const MM = 96 / 25.4;
 
 /** The address in a picture of a QR code. Only black on white counts, because many phones can't read the reverse. */

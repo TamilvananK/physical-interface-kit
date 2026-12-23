@@ -4,7 +4,9 @@ Use Node 24 and npm workspaces. Read sections 0, 13 and 20 of docs/product-spec.
 
 Main is protected. Changes arrive only through a pull request after the `verify` check passes, and every merge deploys the public app to GitHub Pages. Work on a side branch. The owner agreed on 2026-12-08 that side branches may be pushed without asking. Ask the owner before each merge into main, each tag, any other publication and any destructive action.
 
-Use npm ci, npm run lint, npm run typecheck, npm test, npm run validate:catalog, npm run build and npm run test:e2e. Install Chromium with npx playwright install chromium. Start interactive development with npm run dev.
+Keep the repository, docs/codex-evidence.md on main and the live app at their current addresses. The contest form links to all three.
+
+Use npm ci, npm run lint, npm run typecheck, npm test, npm run validate:catalog, npm run build and npm run test:e2e. Install Chromium with npx playwright install chromium. Start interactive development with npm run dev. npm run test:live checks the published app, so it sees a change only after the merge.
 
 Keep packages/schema authoritative, reducers pure, and package input untrusted. Write failure cases before fixes. Use original or permitted media and record attribution. Real guidance requires exact identity, evidence and trusted review. Mismatch stops the guide. Never infer observations, operate equipment or publish a self-asserted badge.
 
