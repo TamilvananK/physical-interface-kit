@@ -10,6 +10,7 @@ import { installSmoke } from "./install.ts";
 import { checkPrintBadges } from "./print.ts";
 import { phoneSmoke } from "./phone.ts";
 import { photoSmoke } from "./photo.ts";
+import { stickerSmoke } from "./sticker.ts";
 import sample from "../../registry/devices/demo.example.practice-panel/0.1.1/device.json" with { type: "json" };
 
 let interruptImage = false,
@@ -282,7 +283,7 @@ try {
     );
     await context.close();
     // Each has its own browser context, so they can run side by side.
-    await Promise.all([phoneSmoke(browser, origin), photoSmoke(browser, origin)]);
+    await Promise.all([phoneSmoke(browser, origin), photoSmoke(browser, origin), stickerSmoke(browser, origin)]);
     await editorSmoke(browser, origin);
     await installSmoke();
     await updateSmoke();

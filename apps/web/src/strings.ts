@@ -81,6 +81,15 @@ export const ui = {
   package: "Device package",
 };
 
+export const stickerUi = {
+  note: "The sheet ends with a QR code sticker. Scanning it opens this guide on a phone.",
+  show: "Show the QR code",
+  code: "QR code that opens this guide",
+  scan: "Scan to open this guide on a phone.",
+  cut: "Cut along the dashed line and stick it near the panel. Keep vents, sensors and printed labels clear.",
+  onlyHere: "This copy of the app only runs on this computer, so a phone can't open this code.",
+};
+
 export const photoUi = {
   open: "Can't find it? Use a photo",
   openPanel: "Find buttons on a photo",

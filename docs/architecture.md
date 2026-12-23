@@ -35,6 +35,12 @@ A flat panel looks different from every angle, but four known points settle the 
 
 A package's drawing is only approximate, so the real positions come from [`photo-positions.json`](../registry/photo-positions.json), bound to one package digest. [How a record works](../registry/reviews/README.md#positions-on-a-photo). The dialog and the picture are in `apps/web/src/photo/`. They sit outside the guide reducer and can't send it an event, so a photo can't answer a step.
 
+### Sticker links
+
+A printed QR code opens `#/device/<id>/<version>?guide=<guide id>`. [`links.ts`](../apps/web/src/links.ts) makes and reads that address. The device page puts the named guide first and selects it for printing. It ignores a guide ID it doesn't know. From a replaced version, the link to the newer one keeps the guide.
+
+A printed address can't be corrected later. Keep this route working, keep published versions in the registry, and keep a guide's ID when it moves to a new version. The code itself comes from the `uqr` library. The tests read it back with a different one, `jsqr`, which isn't part of the app.
+
 ### Installing under a subpath
 
 Vite copies the contents of `apps/web/install/` beside the built index. The web app manifest supplies both working names and a stable app ID. Its relative start URL and scope follow the host directory, including deployments below the origin root. The app keeps its header, back links and versioned hash routes in the standalone window.

@@ -1,14 +1,17 @@
 import { useState, useEffect } from "react";
 import { createPortal, flushSync } from "react-dom";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
-import { ui } from "./strings.ts";
+import { keyOf } from "../../../packages/core/src/catalog.ts";
+import { stickerUi, ui } from "./strings.ts";
+import { Disclosure } from "./Disclosure.tsx";
 import { isWithdrawn } from "./offline/withdrawals.ts";
 import { reviewStatus } from "./reviewStatus.ts";
+import { onlyHere, QrCode, Sticker, stickerAddress } from "./Sticker.tsx";
 import "./print.css";
 
-export function PrintSheet({ entry }: { entry: Entry }) {
+export function PrintSheet({ entry, guide }: { entry: Entry; guide: string | undefined }) {
   const { manifest: m, digest } = entry;
-  const [selected, setSelected] = useState(m.workflows[0]!.id);
+  const [selected, setSelected] = useState(guide ?? m.workflows[0]!.id);
   const [date, setDate] = useState(() => new Date().toLocaleDateString());
   useEffect(() => {
     const stamp = () =>
@@ -20,12 +23,6 @@ export function PrintSheet({ entry }: { entry: Entry }) {
   const w = m.workflows.find((flow) => flow.id === selected) ?? m.workflows[0]!;
   const status = isWithdrawn(entry) ? "withdrawn" : reviewStatus(entry);
   const reviewed = status === "device-tested" || status === "source-reviewed";
-  const path =
-    window.location.pathname +
-    "#/device/" +
-    m.device.id +
-    "/" +
-    m.packageVersion;
   const identity = [
     m.device.model,
     m.device.variant,
@@ -33,7 +30,6 @@ export function PrintSheet({ entry }: { entry: Entry }) {
     digest.slice(0, 12),
     status === "demo" ? "DEMO" : ui.reviewStatus[status],
     date,
-    path,
   ].join(" · ");
   // The validator guarantees a single acyclic path. Follow transitions even if the array was reordered.
   const steps = [];
@@ -64,13 +60,23 @@ export function PrintSheet({ entry }: { entry: Entry }) {
         <button type="button" onClick={() => window.print()}>
           Print sheet
         </button>
+        {reviewed && (
+          <>
+            <p>{stickerUi.note}</p>
+            {onlyHere() && <p><strong>{stickerUi.onlyHere}</strong></p>}
+            <Disclosure title={stickerUi.show} closed>
+              <QrCode address={stickerAddress(m, w)} />
+              <p className="address">{stickerAddress(m, w)}</p>
+            </Disclosure>
+          </>
+        )}
       </section>
       {createPortal(
         <table className="print-sheet">
           <thead>
             <tr>
               <td>
-                <strong>{identity}</strong>
+                <strong>{identity + " · " + keyOf(m)}</strong>
                 {!reviewed && (
                   <strong className="print-warning">
                     UNREVIEWED — not checked against the device
@@ -162,6 +168,13 @@ export function PrintSheet({ entry }: { entry: Entry }) {
                   </tr>
                 ))}
               </>
+            )}
+            {reviewed && (
+              <tr>
+                <td>
+                  <Sticker m={m} w={w} />
+                </td>
+              </tr>
             )}
           </tbody>
           <tfoot>

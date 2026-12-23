@@ -15,7 +15,7 @@ it("prints the selected flow with identity and the unreviewed warning on paper",
     (e) => e.manifest.device.model === "T65SKSF4Z",
   )!;
   const print = vi.spyOn(window, "print").mockImplementation(() => {});
-  render(<PrintSheet entry={entry} />);
+  render(<PrintSheet entry={entry} guide={undefined} />);
   const workflow = entry.manifest.workflows[1]!;
   fireEvent.change(screen.getByLabelText("Guide to print"), {
     target: { value: workflow.id },
@@ -43,4 +43,9 @@ it("prints the selected flow with identity and the unreviewed warning on paper",
   expect(sheet.textContent).not.toContain(
     entry.manifest.workflows[0]!.steps[0]!.instruction.en,
   );
+  // The folder that hosts the app must not decide how long the header is: the sheet has to stay on one page.
+  expect(sheet.querySelector("thead strong")!.textContent).toMatch(/ · lg\.t65sksf4z\/0\.1\.\d+$/);
+  // Nobody has checked this guide, so nothing should lead people to it.
+  expect(sheet.querySelector(".sticker")).toBeNull();
+  expect(screen.queryByText(/QR code/)).toBeNull();
 });

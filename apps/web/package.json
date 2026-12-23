@@ -8,6 +8,7 @@
     "@pik/core": "0.1.0",
     "@pik/package-io": "0.1.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "uqr": "0.1.3"
   }
 }

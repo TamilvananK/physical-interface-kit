@@ -1,6 +1,6 @@
 # Dependency and asset licenses
 
-Generated with `node scripts/license-inventory.mjs` after a lockfile install on win32 x64. The table reads manifests and notice filenames on disk for 229 external installation paths. It omits workspace links and 53 uninstalled optional paths. Nested installations appear separately. The role comes from the lockfile. Runtime / build includes tools that execute only on Node.
+Generated with `node scripts/license-inventory.mjs` after a lockfile install on win32 x64. The table reads manifests and notice filenames on disk for 231 external installation paths. It omits workspace links and 53 uninstalled optional paths. Nested installations appear separately. The role comes from the lockfile. Runtime / build includes tools that execute only on Node.
 
 ## Redistribution
 
@@ -186,6 +186,7 @@ The README uses the Playwright capture [guide.png](screenshots/guide.png). It re
 | node_modules/json-schema-to-typescript | 15.0.4 | MIT | dev | LICENCE.md |
 | node_modules/json-schema-traverse | 0.4.1 | MIT | dev | LICENSE |
 | node_modules/json-stable-stringify-without-jsonify | 1.0.1 | MIT | dev | LICENSE |
+| node_modules/jsqr | 1.4.0 | Apache-2.0 | dev | LICENSE |
 | node_modules/keyv | 5.6.0 | MIT | dev | LICENSE |
 | node_modules/levn | 0.4.1 | MIT | dev | LICENSE |
 | node_modules/lightningcss | 1.33.0 | MPL-2.0 | dev | LICENSE |
@@ -253,6 +254,7 @@ The README uses the Playwright capture [guide.png](screenshots/guide.png). It re
 | node_modules/typescript-eslint | 8.74.0 | MIT | dev | LICENSE |
 | node_modules/undici | 8.14.0 | MIT | dev | LICENSE |
 | node_modules/undici-types | 7.24.6 | MIT | dev | LICENSE |
+| node_modules/uqr | 0.1.3 | MIT | runtime / build | LICENSE |
 | node_modules/uri-js | 4.4.1 | BSD-2-Clause | dev | LICENSE |
 | node_modules/vite | 8.4.0 | MIT | dev | LICENSE.md |
 | node_modules/vitest | 4.1.12 | MIT | dev | LICENSE.md |

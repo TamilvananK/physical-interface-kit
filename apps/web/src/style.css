@@ -299,6 +299,21 @@ summary {
   white-space: normal;
   font: inherit;
 }
+.print-options > p {
+  margin: 0.75rem 0 0;
+}
+.print-options .qr {
+  display: block;
+  width: 196px;
+  max-width: 100%;
+}
+.address {
+  overflow-wrap: anywhere;
+}
+.print-options .address {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
 .back {
   display: inline-block;
   margin-bottom: 18px;
@@ -739,6 +754,10 @@ summary {
   align-items: center;
   min-height: 48px;
   font-weight: 650;
+}
+.guide-link.primary {
+  width: fit-content;
+  margin-block: 0.6rem 0.4rem;
 }
 .observation {
   font-size: 1.25rem;

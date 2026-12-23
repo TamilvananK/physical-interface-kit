@@ -118,4 +118,29 @@
     padding-left: 6mm;
     font-size: 9pt;
   }
+  .sticker-row {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    padding-top: 2mm;
+  }
+  .sticker {
+    display: grid;
+    grid-template-columns: 26mm minmax(0, 1fr);
+    align-items: center;
+    flex: none;
+    width: 100mm;
+    border: 0.75pt dashed black;
+    font-size: 8pt;
+    line-height: 1.2;
+  }
+  .sticker strong {
+    font-size: 9pt;
+  }
+  .print-sheet .sticker p {
+    margin: 0.6mm 1.5mm 0 0;
+  }
+  .sticker .address {
+    font-size: 7pt;
+  }
 }
