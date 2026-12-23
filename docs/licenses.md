@@ -21,7 +21,9 @@ aom 3.15.3, archive 3.8.11, cairo 1.18.6, cgif 0.5.4, exif 0.6.26, expat 2.11.0,
 | [Practice Panel 0.1.1](../registry/devices/demo.example.practice-panel/0.1.1/ATTRIBUTION.md) | assets/front.png | 1200 × 600 | 15743 | ef0c3b3013839e9074b0b7c509126cca9dfe387f5135c037089633123c9627ed | CC-BY-4.0 |
 | [Practice Panel X 0.1.1](../registry/devices/demo.example.practice-panel-x/0.1.1/ATTRIBUTION.md) | assets/front.png | 1200 × 600 | 32001 | e5cecf8d755a6860e5ee8536b3b6352a18df046bdcd9d1771ec1676d747da702 | CC-BY-4.0 |
 | [T65SKSF4Z 0.1.0](../registry/devices/lg.t65sksf4z/0.1.0/ATTRIBUTION.md) | assets/front.png | 1200 × 470 | 34890 | 483677ef5871ce13eb212b1f6c6409fc12446e171d706b79f1fd40a299c7479a | CC-BY-4.0 |
+| [T65SKSF4Z 0.1.1](../registry/devices/lg.t65sksf4z/0.1.1/ATTRIBUTION.md) | assets/front.png | 1200 × 470 | 34890 | 483677ef5871ce13eb212b1f6c6409fc12446e171d706b79f1fd40a299c7479a | CC-BY-4.0 |
 | [183INV CAN 0.1.0](../registry/devices/voltas.183inv-can/0.1.0/ATTRIBUTION.md) | assets/front.png | 680 × 1480 | 37969 | ff5b2607ea79d027b1c94356636a175eb64e6e354a3895257726f34df9d0e35b | CC-BY-4.0 |
+| [183INV CAN 0.1.1](../registry/devices/voltas.183inv-can/0.1.1/ATTRIBUTION.md) | assets/front.png | 680 × 1480 | 37969 | ff5b2607ea79d027b1c94356636a175eb64e6e354a3895257726f34df9d0e35b | CC-BY-4.0 |
 
 ## App icons
 
@@ -31,7 +33,7 @@ The panel motif is original artwork by Physical Interface Kit contributors, lice
 
 The [architecture diagram](architecture.svg) is an original hand-drawn SVG by Physical Interface Kit contributors, licensed under CC BY 4.0.
 
-The README uses the Milestone D Playwright capture [guide.png](screenshots/guide.png). It reproduces the project interface and Practice Panel drawing. Credit Physical Interface Kit contributors under CC BY 4.0. Future documentation captures from the fictional smoke scenarios use the same original artwork. [Capture provenance](screenshots/README.md)
+The README uses the Playwright capture [guide.png](screenshots/guide.png). It reproduces the project interface and Practice Panel drawing. Credit Physical Interface Kit contributors under CC BY 4.0. Future documentation captures from the fictional smoke scenarios use the same original artwork. [Capture provenance](screenshots/README.md)
 
 ## Installed npm packages
 

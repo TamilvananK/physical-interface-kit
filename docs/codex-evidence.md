@@ -11,7 +11,7 @@
 
 | Role | Model and setting | What it did |
 | --- | --- | --- |
-| **Builder** | **Codex CLI, `gpt-6.2-astra`, reasoning effort `high`**, sandbox `workspace-write` | Wrote the code, tests and docs for the milestone and feature batches, using one resumed Codex session from Milestone A through the 2026-12-05 follow-ups. It ran lint, typecheck, unit tests, catalog validation and the build inside its sandbox. Each pull request after the submission uses a fresh session. See [After submission](#after-submission). |
+| **Builder** | **Codex CLI, `gpt-6.2-astra`, reasoning effort `high`**, sandbox `workspace-write` | Wrote the code, tests and docs for the milestone and feature batches, using one resumed Codex session from Milestone A through the 2026-12-05 follow-ups. It ran lint, typecheck, unit tests, catalog validation and the build inside its sandbox. Pull requests 1 and 2, after the submission, each used a fresh session. See [After submission](#after-submission). |
 | **Reviewer** | **Claude Code, Claude Opus 5.5** | Reviewed every Codex diff and ran the full check suite, including the Playwright browser tests that Codex's sandbox cannot launch. It checked the UI in a browser at desktop and phone sizes before each batch was accepted. It also made the seven commits listed under "Commits not built by Codex". |
 | **Outside design review** | Google AI Studio chat | Critiqued reliability and suggested features once, mid-project. The useful points became Codex briefs. |
 | **Human owner** | TamilvananK | Chose the devices, supplied the product spec and device photos, approved every push, and checked both real devices against their checklists. |
@@ -30,7 +30,7 @@
 - In `workspace-write` mode, Codex edited the repository and ran lint, typecheck, unit tests, catalog validation and the build. The sandbox could not launch Playwright's browser, so Claude Code ran the browser tests.
 - AGENTS.md held the standing project instructions for every run.
 
-From 2026-12-08, each pull request uses a fresh `codex exec` session, with the model and effort chosen for the task using the [table in AGENTS.md](../AGENTS.md#model-and-effort-by-task). Codex reviews each pull request with `@codex review` on GitHub or `codex review` locally. Claude Code also reviews each pull request.
+Pull requests 1 and 2 each used a fresh `codex exec` session, with the model and effort chosen from the [table in AGENTS.md](../AGENTS.md#model-and-effort-by-task). `@codex review` did not run on GitHub, because this repository has no Codex environment. Codex reviewed both branches locally with `codex review` instead and fixed what it found.
 
 ## Lifecycle stages
 
@@ -65,10 +65,13 @@ These commits through v0.1.0 were made by Claude Code. Every other commit throug
 
 The official submission form says to start and submit the project within one month of the workshop date. The owner entered 2026-11-28 as the workshop date. Tag v0.1.0 marks the submitted state. Each pull request after the submission gets one row here.
 
+**Who builds now.** On 2026-12-23 the owner's Codex account no longer accepted the planned models. The owner then asked Claude Code to build the remaining work. Everything from pull request 3 on is built by Claude Code (Claude Opus 5.6) and has no review by a second model. The owner approves each merge.
+
 | Date | Pull request | Change | Model · effort | Why |
 | --- | --- | --- | --- | --- |
 | 2026-12-08 | [#1](https://github.com/TamilvananK/physical-interface-kit/pull/1) | Docs refresh. Updated README and CHANGELOG, added the Codex capabilities section and documented the pull request process in AGENTS.md. | `gpt-6.2-sol` · medium | A fast model at medium effort is enough for docs and saves usage for risky code. |
 | 2026-12-08 | [#2](https://github.com/TamilvananK/physical-interface-kit/pull/2) | LG and Voltas 0.1.1 with corrected credit text and carried-over reviews | `gpt-6.2-astra` · high | It changes package versions and review records, where a mistake could unlock unreviewed content. Codex built the packages, the review fixes and the tests. On 2026-12-23 the Codex account no longer accepted the planned models, so Claude Code finished the LG credit line, recorded the owner's confirmation and corrected the check date shown on both device pages. |
+| 2026-12-23 | [#3](https://github.com/TamilvananK/physical-interface-kit/pull/3) | Clearer guide steps on phones, simpler wording, plain error pages and corrected docs | Claude Opus 5.6 (Claude Code) | The owner asked for every part of the project to improve. On a 375 × 667 phone screen, the old answer button ended 912 to 1,381 px down on the nine steps measured, so each one needed scrolling. A browser check now fails if any step on the two real devices needs it. |
 
 ## Results at submission
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Guide steps fit on one phone screen. Each step marks only its own controls, and a tall remote opens as a close-up on them. The answers now say **Yes, I see this** and **No, it looks different**.
+- While **Start guide** is unavailable, the page says what is still needed. The label check ignores spaces, and every letter, digit and suffix still has to match.
+- Catalog cards say what the appliance is and link straight to its guides. Model codes use a plain typeface, so they are easier to compare with a label.
+- Every page links to the problem form, the source code and the privacy and accessibility notes. A page that fails to load says so and offers a reload. A link to an unknown version of a known device offers the current one.
+- Correct outdated statements in the contributing, security, review and research docs.
 - LG and Voltas 0.1.1 correct the credit text and carry over the owner's 2026-12-06 device checks. The catalog lists 0.1.1 for both devices. Each 0.1.0 page links to its newer version.
 - Refresh the README and changelog, record the Codex capabilities used for the submission, and document the pull request process in AGENTS.md.
 

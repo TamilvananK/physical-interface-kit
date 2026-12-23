@@ -17,7 +17,9 @@ For the default CSS colors, a relative-luminance calculation gave ink, muted tex
 
 **Evidence boundary.** The external reviewer ran the Chromium keyboard/axe smoke for A–C. The same agent that implemented the software reviewed the code at D and ran the DOM keyboard test. Browser launch failed locally at D. There is no independent D accessibility review, screen-reader user study or conformance certification. [C review](milestone-reports/C.md) · [D results](milestone-reports/D.md)
 
-For an accessibility issue, tell the owner the route, input method, browser/assistive technology if you wish, action and observed result. A device serial or personal image is unnecessary.
+For an accessibility problem, [open an issue](https://github.com/TamilvananK/physical-interface-kit/issues/new/choose). Say which page you were on, how you were using it (keyboard, touch or screen reader), what you did and what happened. Leave out serial numbers and personal pictures.
+
+In a guide, each step marks only its own controls on the diagram. The marks are hidden from screen readers, because the list next to the diagram gives the same controls as text: number, name and position. The step's instruction is the page heading, and it takes focus when the step changes. On a phone, a tall panel opens as a close-up on the step's controls, and **Show whole panel** shows all of it. White numbers on the blue marks measure 7.46:1.
 
 While a step awaits confirmation, the guide requests a screen wake lock when the page is visible. A polite inline announcement reports a held lock. Pausing, stopping, completing or leaving the guide releases it. The guide still accepts observations if the browser declines.
 
@@ -25,4 +27,4 @@ While a step awaits confirmation, the guide requests a screen wake lock when the
 
 On device pages, the model and variant come before **Available guides**, followed by the diagram. Below 768 CSS pixels, the control directory, source evidence and attribution start collapsed. Tab to a summary and press Enter or Space to toggle it. The compact **Why?** notice and the focused model heading reference the full unreviewed warning as their accessible description. Guide links for unreviewed models open a locked-state explanation with the full warning visible.
 
-Route changes focus the page heading. Keyboard navigation keeps the focus ring. The phone browser test checks the first viewport, disclosure keys, the print selector and search field, and runs axe on the catalog and device pages. Results for this revision are tracked in the [Milestone D report](milestone-reports/D.md#ux-batch-after-external-site-review).
+Route changes focus the page heading. Keyboard navigation keeps the focus ring. The phone browser test checks the first viewport, disclosure keys, the print selector and search field, and runs axe on the catalog, device pages and guide steps. It also walks through both LG guides and the Voltas guide at 375 × 667 CSS pixels. It fails if the step number, the instruction, a marked control or **Yes, I see this** is off the screen. The [Milestone D report](milestone-reports/D.md#ux-batch-after-external-site-review) has the results at submission.

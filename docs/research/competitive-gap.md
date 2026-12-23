@@ -14,4 +14,4 @@ Primary materials checked during A. The comparison is a reading of published des
 
 The experiment pairs exact-model geometry with source-linked instructions and a portable confirmation contract. These sources establish overlap with each ingredient. They do not establish uniqueness, unmet demand or support for lossless exchange. If another tool can consume the full fixture and preserve its stop behavior, evaluate an adapter or upstream contribution before expanding the format. No conformance claim or third-party code/content reuse follows from this comparison.
 
-**Contest submission blocked.** The owner supplied a workshop checklist description and no official rules. Eligibility, attribution requirements, AI disclosures, licensing conditions and submission format remain unknown.
+**Contest submission.** When this note was written, the owner had a workshop checklist and no official rules. The project was submitted on 2026-12-06. The [evidence pack](../codex-evidence.md) records how AI was used.

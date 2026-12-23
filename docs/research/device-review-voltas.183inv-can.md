@@ -1,6 +1,8 @@
 # Owner checklist · Voltas 183INV CAN · 4504114
 
-**Unreviewed contributor preview, 2026-12-02.** The owner identifies a 2026 1.5 ton, 3-star inverter split AC. The guide maps the **remote supplied with Voltas 183INV CAN**, code **PUS000EF036U**. The owner authorized a visual identification exercise from the front photo. The Cool-mode workflow awaits an official manual for this combination.
+**Reviewed 2026-12-06, for finding buttons only.** The owner filled in this checklist with the remote in hand, and the result is in the [review index](../../registry/reviews/index.json). The text below was written for the preview on 2026-12-02.
+
+The owner identifies a 2026 1.5 ton, 3-star inverter split AC. The guide maps the **remote supplied with Voltas 183INV CAN**, code **PUS000EF036U**. The owner authorized a visual identification exercise from the front photo. The Cool-mode workflow awaits an official manual for this combination.
 
 Voltas’s contact page lists product support. Searching its public site for product code 4504114 returned no product, article or page suggestions. Searching for 183INV CAN suggested other named models. Searches of the manufacturer domain for the exact model, code and manual did not establish a manual covering this remote. No retailer or different-model manual was used. [Voltas product support](https://www.voltas.com/pages/contact)
 
