@@ -29,6 +29,12 @@ The catalog compiler reads a directory under `registry/devices/<id>/<version>/`.
 
 The guide reducer accepts explicit observations. The public player stores a replayable sequence for pause/resume and rechecks the exact label and current state. Editor preview uses the same panel and player with local blob URLs. Saving a draft, exporting or reopening a ZIP stays on the contributor side of the review boundary. [Architecture decisions](adr/0001-architecture.md) · [Review policy](verification-policy.md)
 
+### Finding buttons on a photo
+
+A flat panel looks different from every angle, but four known points settle the angle. [`pointing.ts`](../packages/core/src/pointing.ts) takes four taps on named controls and works out where the others must be. It refuses taps that are out of order or almost in a line, photos taken from too far to one side, and buttons too small to tap reliably. It gives no position for a control outside the photo or far from the four taps.
+
+A package's drawing is only approximate, so the real positions come from [`photo-positions.json`](../registry/photo-positions.json), bound to one package digest. [How a record works](../registry/reviews/README.md#positions-on-a-photo). The dialog and the picture are in `apps/web/src/photo/`. They sit outside the guide reducer and can't send it an event, so a photo can't answer a step.
+
 ### Installing under a subpath
 
 Vite copies the contents of `apps/web/install/` beside the built index. The web app manifest supplies both working names and a stable app ID. Its relative start URL and scope follow the host directory, including deployments below the origin root. The app keeps its header, back links and versioned hash routes in the standalone window.

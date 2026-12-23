@@ -21,6 +21,12 @@ npm run dev
 
 Open the local address printed by Vite. Under **Practice panels (fictional)**, select **Inspect panel** on the Practice Panel card. In **Available guides**, choose **Identify the panel controls**, confirm the model and variant, then start. Choose **No, it looks different** to stop the session. Reloading an active public guide pauses it. To resume, recheck the label and the last confirmed state.
 
+## Find buttons on your own photo
+
+On the LG washer and the Voltas remote, a guide step can point at the buttons on your own photo. Choose **Can't find it? Use a photo**, take one photo of the panel and tap the four spots it names. The app works out the angle, draws a box round the other buttons and asks whether the boxes fit. No device nearby? Choose **Try it with a sample**.
+
+The photo stays in the page's memory. The app never saves it, sends it or uses it to answer a step. The boxes are a rough guide, so check the printed label. [What the positions are based on](registry/reviews/README.md#positions-on-a-photo)
+
 ## Install as an app
 
 Open the production site over HTTPS, or use the localhost production preview for testing. The public name is “Physical Interface Kit”. The home-screen label is “Panel Kit”.

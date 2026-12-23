@@ -16,6 +16,22 @@ The compiler validates each package and computes its SHA-256 digest from the can
 
 Changing package bytes requires a new version and digest review. The viewer resolves review badges against the registry digest. Imports and edited copies open as unreviewed in the editor.
 
+## Positions on a photo
+
+`../photo-positions.json` says where the controls really are, so that the app can find them on a reader's own photo. Each record is bound to one package digest, like a review.
+
+| Field | Meaning |
+| --- | --- |
+| package | Device ID and version. They have to match the package with this digest |
+| panelId | The panel these positions are for |
+| source | Where the numbers came from and what they were checked against |
+| anchors | Four controls to tap, clockwise from the top left. `tap` says exactly what to tap. `at` is optional and gives the exact spot when it isn't the middle of the control |
+| controls | Optional. The measured `centre` and `size` of every control on the panel, in any unit. Without it, the app uses the drawing's positions |
+
+The compiler rejects an unknown digest, a wrong name, a missing control or a wrong order. It can't tell whether the numbers are right, so check them against pictures of the real panel.
+
+**The device-tested reviews don't cover these positions.** LG's were measured on 2026-12-23 from a picture on LG India's product page and checked against two more pictures there. Nobody has tried them on the real washer yet. Voltas uses the drawing's positions, checked against the owner's photo of the remote.
+
 ## Withdrawals and aliases
 
 Each item in `../withdrawals.json` has a `deviceId` and a `packageVersion`. The production build emits that list at `registry/withdrawals.json` under the app scope. Retain withdrawn identities after removing packages. A browser that learns about a withdrawal blocks that version even if the next visit is offline. A browser that has stayed disconnected can miss a withdrawal.

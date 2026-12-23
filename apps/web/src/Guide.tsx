@@ -16,10 +16,12 @@ import { exactLabel } from "../../../packages/core/src/catalog.ts";
 import type { Entry } from "../../../packages/catalog-tools/registry.ts";
 import { progressKey } from "./offline/shell.ts";
 import { allowSession } from "./offline/withdrawals.ts";
-import { ControlList, Sources, StepPanel, ZoomButton } from "./Panel.tsx";
+import { ControlList, PhotoChoice, Sources, StepPanel, ZoomButton } from "./Panel.tsx";
 import { startsClose } from "../../../packages/core/src/geometry.ts";
 import { Disclosure } from "./Disclosure.tsx";
-import { ui } from "./strings.ts";
+import { photoUi, ui } from "./strings.ts";
+import { PhotoFinder } from "./photo/PhotoFinder.tsx";
+import { positionsFor, usePanelPhoto } from "./photo/photo.ts";
 import { ScreenAwake } from "./ScreenAwake.tsx";
 import { MismatchHelp } from "./MismatchHelp.tsx";
 
@@ -83,6 +85,9 @@ export function Guide({
     [state, setState] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [zoomChoice, setZoomChoice] = useState<boolean | null>(null);
+  const [photo, setPhoto] = usePanelPhoto();
+  const [finding, setFinding] = useState(false),
+    [onPhoto, setOnPhoto] = useState(true);
   const title = useRef<HTMLHeadingElement>(null);
   const send = (event: GuideEvent) => {
     const at = Date.now();
@@ -148,6 +153,12 @@ export function Guide({
     title.current?.focus({ preventScroll: moved });
     if (moved) title.current?.scrollIntoView?.({ block: "start" });
   }, [session.status, session.stepId]);
+  // Once a photo is in place, start again from the top of the step, where the picture is.
+  useEffect(() => {
+    if (!photo) return;
+    title.current?.focus({ preventScroll: true });
+    title.current?.scrollIntoView?.({ block: "start" });
+  }, [photo]);
   const missingTicks = Number(!model) + Number(paused && !state);
   const needed = [
     needsLabel && !inputModel.trim() && ui.needModel,
@@ -175,6 +186,13 @@ export function Guide({
       ),
     );
   const demo = m.device.category === "demo";
+  const positions = entry && positionsFor(entry);
+  const photoPanel = stepPanels.find((p) => p.id === positions?.panelId);
+  // Someone who can already find all four spots to tap needs no help on a step about only those.
+  const canHelp = photoPanel && s.controlIds.some((id) =>
+    positions!.anchors.every(({ control }) => control !== id),
+  );
+  const usable = photo && s.controlIds.some((id) => photo.found.marks[id]) ? photo : null;
   return (
     <>
       {(active || demo) && (
@@ -271,6 +289,7 @@ export function Guide({
                 focus={s.controlIds}
                 showAll={showAll}
                 zoom={zoom}
+                photo={onPhoto && p === photoPanel ? usable : null}
               />
             ))}
           </div>
@@ -287,6 +306,11 @@ export function Guide({
               <button onClick={() => send({ type: "MISMATCH" })}>
                 {ui.mismatch}
               </button>
+              {canHelp && !usable && (
+                <button className="find" onClick={() => setFinding(true)}>
+                  {photoUi.open}
+                </button>
+              )}
             </div>
             <div className="buttons">
               <button
@@ -303,6 +327,9 @@ export function Guide({
               <button onClick={() => send({ type: "STOP" })}>{ui.stop}</button>
               <button onClick={restart}>{ui.restart}</button>
               <ZoomButton zoom={zoom} set={setZoomChoice} />
+              {usable && (
+                <PhotoChoice photo={usable} onPhoto={onPhoto} set={setOnPhoto} replace={() => setFinding(true)} />
+              )}
             </div>
             <ScreenAwake />
             <Disclosure title={ui.controls} closed onOpen={setShowAll}>
@@ -315,6 +342,20 @@ export function Guide({
             </Disclosure>
           </section>
         </div>
+      )}
+      {active && finding && photoPanel && (
+        <PhotoFinder
+          m={m}
+          p={photoPanel}
+          base={base}
+          positions={positions!}
+          onUse={(found) => {
+            setPhoto(found);
+            setOnPhoto(true);
+            setFinding(false);
+          }}
+          onClose={() => setFinding(false)}
+        />
       )}
       {paused && (
         <section className="sheet">

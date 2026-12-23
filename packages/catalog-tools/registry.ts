@@ -4,6 +4,7 @@ import { readPackage, fail } from "../package-io/read.ts";
 import type { PID } from "../schema/types.ts";
 
 import { keyOf, parseWithdrawals } from "../core/src/catalog.ts";
+import { photoPositionProblem, type PhotoPositions } from "../core/src/photo-positions.ts";
 export interface Entry {
   manifest: PID;
   digest: string;
@@ -107,6 +108,16 @@ export async function loadCatalog(root = "registry") {
     }
   }
   if (!catalog.length) fail("E_REF", "/registry", "Supply at least one demo.");
+  const positions: Record<string, PhotoPositions> = JSON.parse(
+    await readFile(join(root, "photo-positions.json"), "utf8"),
+  );
+  for (const [digest, record] of Object.entries(positions)) {
+    const problem = photoPositionProblem(
+      record,
+      catalog.find((entry) => entry.digest === digest)?.manifest,
+    );
+    if (problem) fail("E_REF", "photo-positions.json", record.package + ": " + problem);
+  }
   return {
     catalog: catalog.sort(
       (a, b) =>
