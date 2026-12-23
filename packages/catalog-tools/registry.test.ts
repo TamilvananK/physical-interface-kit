@@ -147,3 +147,15 @@ it.each(["lg.t65sksf4z", "voltas.183inv-can"])("rejects %s 0.1.1 with only its p
     issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST", path: key })],
   });
 });
+
+it.each(["2026-12-09", "last week", 20261206])("rejects a review whose device check is dated %s", async checkedOn => {
+  const { digest } = await readPackage(join(root, "devices", "lg.t65sksf4z/0.1.1"));
+  const path = join(root, "reviews", "index.json");
+  const reviews = JSON.parse(await readFile(path, "utf8"));
+  expect(reviews[digest]).toMatchObject({ checkedOn: "2026-12-06", date: "2026-12-08" });
+  reviews[digest].checkedOn = checkedOn;
+  await writeFile(path, JSON.stringify(reviews));
+  await expect(loadCatalog(root)).rejects.toMatchObject({
+    issues: [expect.objectContaining({ code: "E_REVIEW_DIGEST", path: "lg.t65sksf4z/0.1.1" })],
+  });
+});

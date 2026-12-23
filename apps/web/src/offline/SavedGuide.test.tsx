@@ -119,7 +119,7 @@ it.each(["missing", "damaged", "intact"])("checks the %s newer edition before of
   if (state === "intact") {
     const link = await screen.findByRole("link", { name: "Open newer version 0.1.1" });
     fireEvent.click(link);
-    await screen.findByText("Checked by TamilvananK on 2026-12-08.");
+    await screen.findByText("Confirmed for version 0.1.1 on 2026-12-08.");
     expect(window.location.hash).toBe(route + "0.1.1");
   } else {
     await screen.findByText("Version 0.1.1 is available. Reconnect to open it.");

@@ -18,6 +18,7 @@ export const ui = {
     withdrawn: "Withdrawn",
   },
   reviewedBy: (reviewer: string, date: string) => "Checked by " + reviewer + " on " + date + ".",
+  confirmedForVersion: (version: string, date: string) => "Confirmed for version " + version + " on " + date + ".",
   openNewerVersion: (version: string) => "Open newer version " + version,
   reconnectForVersion: (version: string) => "Version " + version + " is available. Reconnect to open it.",
   reviewDetails: "What was checked",

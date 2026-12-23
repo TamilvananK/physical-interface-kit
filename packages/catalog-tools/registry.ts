@@ -14,6 +14,14 @@ export interface Entry {
   base: string;
 }
 
+function isDate(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value))
+  );
+}
+
 export async function loadCatalog(root = "registry") {
   const registry = join(root, "devices");
   const pins: Record<string, string> = JSON.parse(
@@ -63,8 +71,9 @@ export async function loadCatalog(root = "registry") {
         ["reviewer", "scope", "evidence", "date"].every(
           (field) => typeof review[field] === "string" && review[field].trim(),
         ) &&
-        /^\d{4}-\d{2}-\d{2}$/.test(review.date) &&
-        Number.isFinite(Date.parse(review.date));
+        isDate(review.date) &&
+        (review.checkedOn === undefined ||
+          (isDate(review.checkedOn) && review.checkedOn <= review.date));
       const preview =
         !demo && review === undefined && previews[key] === pkg.digest;
       if (demo ? pins[key] !== pkg.digest : !approved && !preview)

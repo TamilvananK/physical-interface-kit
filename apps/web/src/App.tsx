@@ -49,7 +49,10 @@ function ReviewScope({ entry }: { entry: Entry }) {
   if (!record || isWithdrawn(entry)) return null;
   return (
     <div className="review-scope">
-      {record.reviewer && record.date && <p><strong>{ui.reviewedBy(record.reviewer, record.date)}</strong></p>}
+      {record.reviewer && record.date && <p>
+        <strong>{ui.reviewedBy(record.reviewer, record.checkedOn ?? record.date)}</strong>
+        {record.checkedOn && <> <span>{ui.confirmedForVersion(entry.manifest.packageVersion, record.date)}</span></>}
+      </p>}
       {record.scope && (
         <details className="review-details">
           <summary>{ui.reviewDetails}</summary>
