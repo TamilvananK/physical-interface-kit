@@ -1,17 +1,16 @@
 # Codex Evidence Pack
 
-**Project:** Physical Interface Kit. It turns an appliance's real control panel into a step-by-step guide that you can check, print and use offline.
-**Repository:** https://github.com/TamilvananK/physical-interface-kit
-**Live app:** https://tamilvanank.github.io/physical-interface-kit/
-**Built:** 2026-12-01 to 2026-12-06 · solo entry (TamilvananK)
-
-**Submitted:** 2026-12-06, tag [v0.1.0](https://github.com/TamilvananK/physical-interface-kit/releases/tag/v0.1.0)
+- **Project:** Physical Interface Kit. It turns an appliance's real control panel into a step-by-step guide that you can check, print and use offline.
+- **Repository:** https://github.com/TamilvananK/physical-interface-kit
+- **Live app:** https://tamilvanank.github.io/physical-interface-kit/
+- **Built:** 2026-12-01 to 2026-12-06 · solo entry (TamilvananK)
+- **Submitted:** 2026-12-06, tag [v0.1.0](https://github.com/TamilvananK/physical-interface-kit/releases/tag/v0.1.0)
 
 **Codex built the entry, v0.1.0.** Claude Code reviewed it and made the [seven commits](#commits-not-built-by-codex) listed below. This page describes the entry first, down to [Results at submission](#results-at-submission). Later work is under [After submission](#after-submission), with the model that built each part. Since 2026-12-23 that is Claude Code.
 
 ## Where to look
 
-| The contest scores | Where this project shows it |
+| What the contest scores | Where to find it here |
 | --- | --- |
 | Lifecycle Coverage and Depth | [Lifecycle stages](#lifecycle-stages), with the files behind each stage |
 | Codex Capability Use and Fit | [Codex capabilities used](#codex-capabilities-used) |
