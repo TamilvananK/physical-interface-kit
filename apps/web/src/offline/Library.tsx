@@ -32,10 +32,10 @@ export function CopyLink({ hash }: { hash: string }) {
     }
   }
   return (
-    <>
+    <p className="buttons copy-link">
       <button onClick={copy}>{catalogUi.copy}</button>
       <span role="status">{message}</span>
-    </>
+    </p>
   );
 }
 export function SaveOffline({
@@ -186,7 +186,7 @@ export function Library({ entries }: { entries: Entry[] }) {
         const { model, variant } = entry.manifest.device;
         return (
           <article key={entry.digest} className="sheet">
-            <h2>{model}</h2>
+            <h2 className="model">{model}</h2>
             <p>
               {variant} · v{entry.manifest.packageVersion} ·{" "}
               {formatBytes(bytes)}

@@ -75,9 +75,9 @@ it("stops a local preview at the differing step and labels the local digest unre
   render(<Guide m={m} w={w} base="" previewDigest={digest} />);
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(screen.getByText("Start guide"));
-  fireEvent.click(await screen.findByText("I see this observation"));
-  fireEvent.click(screen.getByText("My observation differs"));
-  expect(await screen.findByText("Stopped on a mismatch")).toBeTruthy();
+  fireEvent.click(await screen.findByText("Yes, I see this"));
+  fireEvent.click(screen.getByText("No, it looks different"));
+  expect(await screen.findByText("Stopped: it looks different")).toBeTruthy();
   expect(screen.getByText(w.steps[1]!.ifDifferent!.text.en!)).toBeTruthy();
   await screen.findByText("Copy what happened");
   const note = document.querySelector("pre")!.textContent;
@@ -85,5 +85,5 @@ it("stops a local preview at the differing step and labels the local digest unre
   expect(note).toContain(
     "Step: 2\nExpected observation: " + w.steps[1]!.expectedObservation.en,
   );
-  expect(screen.queryByText("I see this observation")).toBeNull();
+  expect(screen.queryByText("Yes, I see this")).toBeNull();
 });

@@ -235,7 +235,7 @@ export async function editorSmoke(browser: Browser, origin: string) {
       .getByRole("button", { name: "Start guide", exact: true })
       .click();
     await imported
-      .getByRole("button", { name: "My observation differs", exact: true })
+      .getByRole("button", { name: "No, it looks different", exact: true })
       .click();
     await expect(
       imported.getByText(/Stop here\. Don't press more buttons/),
@@ -256,7 +256,7 @@ export async function editorSmoke(browser: Browser, origin: string) {
         imported.getByRole("heading", { name: instruction }),
       ).toBeVisible();
       await imported
-        .getByRole("button", { name: "I see this observation", exact: true })
+        .getByRole("button", { name: "Yes, I see this", exact: true })
         .click();
     }
     await imported

@@ -129,7 +129,7 @@ export async function offlineSmoke(
     await page.goto(route);
     await label();
     await button("Start guide").click();
-    await button("I see this observation").click();
+    await button("Yes, I see this").click();
     await expect(
       page.getByRole("heading", { name: guide.steps[1]!.instruction.en }),
     ).toBeVisible();
@@ -140,7 +140,7 @@ export async function offlineSmoke(
       .getByRole("checkbox", { name: /confirm the current state/ })
       .check();
     await button("Resume guide").click();
-    await button("I see this observation").click();
+    await button("Yes, I see this").click();
     await expect(
       page.getByRole("heading", { name: "Guide complete" }),
     ).toBeVisible();

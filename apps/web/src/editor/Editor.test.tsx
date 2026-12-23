@@ -176,7 +176,7 @@ it("authors three regions and two steps, saves, exports and imports into a fresh
   click("Start guide");
   for (const label of ["Locator", "Signal"]) {
     expect(screen.getByRole("heading", { name: "Find " + label })).toBeTruthy();
-    click("I see this observation");
+    click("Yes, I see this");
   }
   expect(screen.getByRole("heading", { name: "Guide complete" })).toBeTruthy();
   click("Identity and sources");

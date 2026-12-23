@@ -4,9 +4,9 @@ Run `npm run build` and `npm run test:e2e` from the repository root on a host wh
 
 | File | State |
 | --- | --- |
-| `catalog.png` | The two fictional models after the catalog accessibility scan |
-| `guide.png` | The first observation after exact model confirmation |
+| `catalog.png` | All four panels after the catalog accessibility scan |
+| `guide.png` | Step 1 of the Practice Panel guide, after the exact model is confirmed |
 | `editor.png` | The contributor’s three-control map before creating the workflow |
 | `library.png` | A verified saved version in the phone-width library |
 
-The external reviewer captured all four images with `npm run test:e2e` on Chromium 159.0.8154.6 on 2026-12-01, because Chromium launch was blocked in the agent's sandbox. The README uses `guide.png`.
+Claude Code last wrote all four images with `npm run test:e2e` on 2026-12-23, on Windows with Chromium 159.0.8154.6. The README uses `guide.png`.

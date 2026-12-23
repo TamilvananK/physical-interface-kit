@@ -17,7 +17,7 @@ it("prints the selected flow with identity and the unreviewed warning on paper",
   const print = vi.spyOn(window, "print").mockImplementation(() => {});
   render(<PrintSheet entry={entry} />);
   const workflow = entry.manifest.workflows[1]!;
-  fireEvent.change(screen.getByLabelText("Workflow to print"), {
+  fireEvent.change(screen.getByLabelText("Guide to print"), {
     target: { value: workflow.id },
   });
   fireEvent.click(screen.getByText("Print sheet"));

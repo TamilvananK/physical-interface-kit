@@ -36,7 +36,7 @@ it("offers only categories present in the catalog, in stable order", async () =>
   render(<App />);
   await waitFor(() => expect(screen.getByRole("combobox")).toBeTruthy());
   expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual([
-    "All categories", "demo", "remote", "washer",
+    "All categories", "Practice panel", "Remote", "Washer",
   ]);
   expect(screen.getAllByRole("article").map((card) => within(card).getByRole("heading").textContent))
     .toEqual(["T65SKSF4Z", "183INV CAN", "Practice Panel", "Practice Panel X"]);
@@ -93,13 +93,13 @@ it("follows the generated catalog, verifies the variant and completes by keyboar
   await activate(start);
   expect(demoNotice()).toBeTruthy();
   await activate(
-    screen.getByRole("button", { name: "My observation differs" }),
+    screen.getByRole("button", { name: "No, it looks different" }),
   );
-  expect(screen.getByRole("heading", { name: "Stopped on a mismatch" })).toBe(
+  expect(screen.getByRole("heading", { name: "Stopped: it looks different" })).toBe(
     document.activeElement,
   );
   expect(
-    screen.queryByRole("button", { name: "I see this observation" }),
+    screen.queryByRole("button", { name: "Yes, I see this" }),
   ).toBeNull();
   await activate(screen.getByRole("button", { name: "Restart guide" }));
   const restart = screen.getByRole<HTMLButtonElement>("button", {
@@ -115,7 +115,7 @@ it("follows the generated catalog, verifies the variant and completes by keyboar
     expect(document.activeElement).toBe(instruction);
     expect(screen.getByText(step.expectedObservation.en)).toBeTruthy();
     await activate(
-      screen.getByRole("button", { name: "I see this observation" }),
+      screen.getByRole("button", { name: "Yes, I see this" }),
     );
   }
   await waitFor(() =>
@@ -189,7 +189,7 @@ it.each([true, false])("puts guides before the panel and adapts disclosures (nar
   expect(guides.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const sections = Array.from(container.querySelectorAll<HTMLDetailsElement>("details.disclosure"));
   expect(sections.map(el => el.querySelector("summary")?.textContent)).toEqual([
-    "Control directory", "Source evidence", "Attribution",
+    "All controls", "Sources", "Attribution",
   ]);
   expect(sections.every(el => el.open === !narrow)).toBe(true);
   if (narrow) {
@@ -201,7 +201,7 @@ it.each([true, false])("puts guides before the panel and adapts disclosures (nar
     expect(sections[0]!.open).toBe(false);
     expect(container.querySelector(".compact-notice")).toBeTruthy();
   }
-  expect(screen.getByLabelText("Workflow to print").closest(".print-options")).toBeTruthy();
+  expect(screen.getByLabelText("Guide to print").closest(".print-options")).toBeTruthy();
   window.location.hash = route + "/guide/select-normal";
   await screen.findByRole("heading", { name: "Guides locked until checked" });
   expect(container.querySelector(".compact-notice")).toBeNull();

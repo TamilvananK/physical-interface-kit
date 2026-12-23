@@ -39,7 +39,7 @@ afterEach(() => {
 it.each([
   "Pause guide",
   "Stop guide",
-  "My observation differs",
+  "No, it looks different",
   "complete",
   "unmount",
 ])("releases the screen lock on %s", async (action) => {
@@ -53,7 +53,7 @@ it.each([
       expect(
         screen.getByRole("heading", { name: step.instruction.en! }),
       ).toBeTruthy();
-      fireEvent.click(screen.getByText("I see this observation"));
+      fireEvent.click(screen.getByText("Yes, I see this"));
     }
   } else fireEvent.click(screen.getByText(action));
   await waitFor(() => expect(sentinel.release).toHaveBeenCalledOnce());
@@ -92,7 +92,7 @@ it.each(["unsupported", "denied"])(
     if (mode === "denied")
       mockLock().request.mockRejectedValue(Error("denied"));
     start();
-    expect(await screen.findByText("I see this observation")).toBeTruthy();
+    expect(await screen.findByText("Yes, I see this")).toBeTruthy();
     expect(screen.queryByText("Screen stays on during this guide.")).toBeNull();
     expect(screen.queryByRole("alert")).toBeNull();
   },

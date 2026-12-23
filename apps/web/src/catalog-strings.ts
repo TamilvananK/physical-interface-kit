@@ -12,6 +12,11 @@ export const catalogUi = {
   searchHint: "Manufacturer, model or alias",
   category: "Category",
   allCategories: "All categories",
+  kind: { demo: "practice panel", remote: "remote", printer: "printer", washer: "washer" },
+  guides: "Guides",
+  appliances: "Appliances",
+  practice: "Practice panels (fictional)",
+  practiceHelp: "Try these fictional guides without operating an appliance.",
   noResults:
     "No matching panels. Check every letter and suffix on the model label.",
   contributeMissing: "Contribute a missing model",
@@ -29,8 +34,14 @@ export const catalogUi = {
   savedOnly: "Only saved panels are available in full.",
   withdrawnVersion:
     "Withdrawn version. Return to the catalog to choose another verified label.",
-  contributeHelp:
-    "Record the exact model and variant from the label. Omit serial numbers. Use permitted images and cite the evidence for each step. A local draft needs independent review before catalog inclusion.",
+  contributeHelp: "Add your appliance so other people can follow its panel.",
+  contributeSteps: [
+    "Copy the exact model and variant from the printed label. Leave out serial numbers.",
+    "Draw the panel, or take a front photo you have the right to share.",
+    "Mark each control in the editor, then write the steps. Give a source for each one.",
+    "Export the package and open a pull request. The guides stay locked until someone checks them on the device.",
+  ],
+  contributorGuide: "Read the contributor guide",
   createDraft: "Create a local draft",
   progressUnavailable: "Local progress could not be saved. Keep this tab open.",
   verificationFailed: "Unable to verify this version.",

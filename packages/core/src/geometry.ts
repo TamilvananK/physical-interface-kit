@@ -31,3 +31,14 @@ export function project(bounds: Rect, image: Rect): Rect {
     h: bounds.h * image.h,
   };
 }
+/** A whole remote is too small to read on a phone. Start close when a tall panel's marks sit together. */
+export function startsClose(
+  panel: { width: number; height: number },
+  marks: Rect[],
+) {
+  const top = Math.min(...marks.map((r) => r.y)),
+    bottom = Math.max(...marks.map((r) => r.y + r.h));
+  return (
+    marks.length > 0 && panel.height > panel.width && bottom - top < 0.25
+  );
+}
