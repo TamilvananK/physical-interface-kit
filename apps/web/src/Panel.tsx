@@ -4,7 +4,7 @@ import type { PhotoPositions } from "../../../packages/core/src/photo-positions.
 import { photoUi, ui } from "./strings.ts";
 import { Disclosure } from "./Disclosure.tsx";
 import { Diagram, place, Spots, type Base } from "./Diagram.tsx";
-import { usePanelPhoto, type PanelPhoto } from "./photo/photo.ts";
+import { useFinder, usePanelPhoto, type PanelPhoto } from "./photo/photo.ts";
 import { PhotoFinder } from "./photo/PhotoFinder.tsx";
 
 export function Sources({ m, ids }: { m: PID; ids: string[] }) {
@@ -156,7 +156,8 @@ export function Panel({
   const [selected, select] = useState(controls[0]?.id);
   const [zoom, setZoom] = useState(false);
   const [photo, setPhoto] = usePanelPhoto();
-  const [finding, setFinding] = useState(false), [onPhoto, setOnPhoto] = useState(true);
+  const [finding, find, stopFinding] = useFinder();
+  const [onPhoto, setOnPhoto] = useState(true);
   const shown = onPhoto ? photo : null;
   const view = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -183,16 +184,17 @@ export function Panel({
         <div className="buttons">
           <ZoomButton zoom={zoom} set={setZoom} />
           {photo ? (
-            <PhotoChoice photo={photo} onPhoto={onPhoto} set={setOnPhoto} replace={() => setFinding(true)} />
+            <PhotoChoice photo={photo} onPhoto={onPhoto} set={setOnPhoto} replace={find} />
           ) : (
             positions?.panelId === p.id && (
-              <button className="quiet" onClick={() => setFinding(true)}>{photoUi.openPanel}</button>
+              <button className="quiet" onClick={find}>{photoUi.openPanel}</button>
             )
           )}
         </div>
       </div>
-      {finding && positions && (
+      {finding > 0 && positions && (
         <PhotoFinder
+          key={finding}
           m={m}
           p={p}
           base={base}
@@ -200,9 +202,9 @@ export function Panel({
           onUse={(found) => {
             setPhoto(found);
             setOnPhoto(true);
-            setFinding(false);
+            stopFinding();
           }}
-          onClose={() => setFinding(false)}
+          onClose={stopFinding}
         />
       )}
       <Diagram m={m} p={p} base={base} zoom={zoom} photo={shown} view={view} marked={selected ? [selected] : []}>

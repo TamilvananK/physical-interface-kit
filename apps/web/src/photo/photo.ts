@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Entry } from "../../../../packages/catalog-tools/registry.ts";
 import type { Rect } from "../../../../packages/core/src/geometry.ts";
 import type { PhotoPositions } from "../../../../packages/core/src/photo-positions.ts";
@@ -29,6 +29,15 @@ export function usePanelPhoto() {
     [photo],
   );
   return [photo, setPhoto] as const;
+}
+
+/**
+ * Opens and closes the photo dialog. Browsers report a closed dialog a frame late, so each opening has its own number.
+ * As the dialog's key, it keeps a late report from closing a dialog that was opened again in the meantime.
+ */
+export function useFinder() {
+  const [opening, setOpening] = useState(0), last = useRef(0);
+  return [opening, () => setOpening(++last.current), () => setOpening(0)] as const;
 }
 
 /** Opens a picture the right way up, or fails if the browser can't read it. */

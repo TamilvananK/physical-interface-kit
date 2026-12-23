@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App.tsx";
@@ -258,6 +258,31 @@ describe("finding buttons on a photo", () => {
     finish();
     await within(dialog()).findByText("Tap 1 of 4");
     expect(within(dialog()).queryByRole("status")).toBeNull();
+  });
+
+  // Browsers report a closed dialog a frame late. On a busy phone, that's after the next press on the button.
+  it.each(["guide", "device page"])("opens again on the %s before the browser has reported the last close", async (page) => {
+    let name = OPEN;
+    if (page === "guide") await start(LG, "identify", 2);
+    else {
+      name = "Find buttons on a photo";
+      window.history.replaceState(null, "", LG.route);
+      render(<App />);
+    }
+    fireEvent.click(await screen.findByRole("button", { name }));
+    let report = () => {};
+    HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+      report = () => void this.dispatchEvent(new Event("close"));
+    };
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name }));
+    act(() => report());
+    expect(within(dialog()).getByRole("button", { name: "Try it with a sample" })).toBeTruthy();
+    // The new dialog still closes as usual.
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Close" }));
+    act(() => report());
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("forgets the photo when the person closes it halfway", async () => {

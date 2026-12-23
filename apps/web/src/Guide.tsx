@@ -21,7 +21,7 @@ import { startsClose } from "../../../packages/core/src/geometry.ts";
 import { Disclosure } from "./Disclosure.tsx";
 import { photoUi, ui } from "./strings.ts";
 import { PhotoFinder } from "./photo/PhotoFinder.tsx";
-import { positionsFor, usePanelPhoto } from "./photo/photo.ts";
+import { positionsFor, useFinder, usePanelPhoto } from "./photo/photo.ts";
 import { ScreenAwake } from "./ScreenAwake.tsx";
 import { MismatchHelp } from "./MismatchHelp.tsx";
 
@@ -86,8 +86,8 @@ export function Guide({
   const [showAll, setShowAll] = useState(false);
   const [zoomChoice, setZoomChoice] = useState<boolean | null>(null);
   const [photo, setPhoto] = usePanelPhoto();
-  const [finding, setFinding] = useState(false),
-    [onPhoto, setOnPhoto] = useState(true);
+  const [finding, find, stopFinding] = useFinder();
+  const [onPhoto, setOnPhoto] = useState(true);
   const title = useRef<HTMLHeadingElement>(null);
   const send = (event: GuideEvent) => {
     const at = Date.now();
@@ -307,7 +307,7 @@ export function Guide({
                 {ui.mismatch}
               </button>
               {canHelp && !usable && (
-                <button className="find" onClick={() => setFinding(true)}>
+                <button className="find" onClick={find}>
                   {photoUi.open}
                 </button>
               )}
@@ -328,7 +328,7 @@ export function Guide({
               <button onClick={restart}>{ui.restart}</button>
               <ZoomButton zoom={zoom} set={setZoomChoice} />
               {usable && (
-                <PhotoChoice photo={usable} onPhoto={onPhoto} set={setOnPhoto} replace={() => setFinding(true)} />
+                <PhotoChoice photo={usable} onPhoto={onPhoto} set={setOnPhoto} replace={find} />
               )}
             </div>
             <ScreenAwake />
@@ -343,8 +343,9 @@ export function Guide({
           </section>
         </div>
       )}
-      {active && finding && photoPanel && (
+      {active && finding > 0 && photoPanel && (
         <PhotoFinder
+          key={finding}
           m={m}
           p={photoPanel}
           base={base}
@@ -352,9 +353,9 @@ export function Guide({
           onUse={(found) => {
             setPhoto(found);
             setOnPhoto(true);
-            setFinding(false);
+            stopFinding();
           }}
-          onClose={() => setFinding(false)}
+          onClose={stopFinding}
         />
       )}
       {paused && (
